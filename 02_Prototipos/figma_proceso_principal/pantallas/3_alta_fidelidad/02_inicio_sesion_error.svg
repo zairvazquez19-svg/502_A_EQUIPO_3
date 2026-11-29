@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<title>Inicio de sesión</title>
+<rect id="fondo" x="0" y="0" width="1280" height="800" fill="#eef2f4"/>
+<g id="encabezado">
+<rect x="0" y="0" width="1280" height="60" rx="0" fill="#17313b"/>
+<text x="24" y="37" font-family="Bitter" font-size="20" font-weight="700" fill="#eef2f4">Seguimiento de Tutorías</text>
+</g>
+<g id="tarjeta-inicio-sesion">
+<rect x="430" y="110" width="420" height="386" rx="10" fill="#ffffff" stroke="#d3dce1"/>
+<text x="462" y="162" font-family="Bitter" font-size="26" font-weight="700" fill="#17313b">Iniciar sesión</text>
+<text x="462" y="190" font-family="Figtree" font-size="14" font-weight="400" fill="#587079">Usa tu cuenta institucional de prueba.</text>
+<g id="mensaje-error">
+<rect x="462" y="210" width="356" height="62" rx="6" fill="#fbe1df"/>
+<text x="476" y="236" font-family="Figtree" font-size="14" font-weight="700" fill="#b3261e">Correo o contraseña incorrectos.</text>
+<text x="476" y="258" font-family="Figtree" font-size="14" font-weight="400" fill="#b3261e">Revisa los datos e inténtalo de nuevo.</text>
+</g>
+<g id="campo-correo">
+<text x="462" y="298" font-family="Figtree" font-size="12" font-weight="400" fill="#587079">Correo institucional</text>
+<rect x="462" y="304" width="356" height="36" rx="6" fill="#ffffff" stroke="#d3dce1"/>
+<text x="472" y="327" font-family="Figtree" font-size="15" font-weight="400" fill="#17313b">lucia.herrera@tutorias.test</text>
+</g>
+<g id="campo-contrasena">
+<text x="462" y="368" font-family="Figtree" font-size="12" font-weight="400" fill="#587079">Contraseña</text>
+<rect x="462" y="374" width="356" height="36" rx="6" fill="#ffffff" stroke="#d3dce1"/>
+<text x="472" y="397" font-family="Figtree" font-size="15" font-weight="400" fill="#17313b">••••••••</text>
+</g>
+<g id="boton-entrar">
+<rect x="462" y="432" width="356" height="40" rx="6" fill="#b5235a" stroke="#b5235a"/>
+<text x="640.0" y="458" font-family="Figtree" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Entrar</text>
+</g>
+</g>
+<g id="cuentas-de-prueba">
+<rect x="430" y="516" width="420" height="196" rx="10" fill="#ffffff" stroke="#d3dce1"/>
+<text x="454" y="546" font-family="Figtree" font-size="15" font-weight="700" fill="#17313b">Cuentas de prueba (fase 1, sin SSO)</text>
+<text x="454" y="576" font-family="Figtree" font-size="13" font-weight="400" fill="#17313b">Coordinación de campus OAX</text>
+<text x="826" y="576" font-family="Figtree" font-size="13" font-weight="400" fill="#587079" text-anchor="end">coord.oax@tutorias.test</text>
+<text x="454" y="602" font-family="Figtree" font-size="13" font-weight="400" fill="#17313b">Coordinación nacional</text>
+<text x="826" y="602" font-family="Figtree" font-size="13" font-weight="400" fill="#587079" text-anchor="end">coord.nacional@tutorias.test</text>
+<text x="454" y="628" font-family="Figtree" font-size="13" font-weight="400" fill="#17313b">Tutora · Lucía Herrera (OAX)</text>
+<text x="826" y="628" font-family="Figtree" font-size="13" font-weight="400" fill="#587079" text-anchor="end">lucia.herrera@tutorias.test</text>
+<text x="454" y="654" font-family="Figtree" font-size="13" font-weight="400" fill="#17313b">Tutor · Raúl Mendoza (OAX)</text>
+<text x="826" y="654" font-family="Figtree" font-size="13" font-weight="400" fill="#587079" text-anchor="end">raul.mendoza@tutorias.test</text>
+<text x="454" y="680" font-family="Figtree" font-size="13" font-weight="400" fill="#17313b">Estudiante · Paula Ortega Ruiz</text>
+<text x="826" y="680" font-family="Figtree" font-size="13" font-weight="400" fill="#587079" text-anchor="end">00260106@tutorias.test</text>
+</g>
+</svg>

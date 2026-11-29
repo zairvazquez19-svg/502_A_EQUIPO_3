@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<title>Expediente · evaluación aún no aplicable (RN-07)</title>
+<rect id="fondo" x="0" y="0" width="1280" height="800" fill="#eef2f4"/>
+<g id="encabezado">
+<rect x="0" y="0" width="1280" height="60" rx="0" fill="#17313b"/>
+<text x="24" y="37" font-family="Bitter" font-size="20" font-weight="700" fill="#eef2f4">Seguimiento de Tutorías</text>
+<text x="1130" y="36" font-family="Figtree" font-size="14" font-weight="400" fill="#eef2f4" text-anchor="end">Lucía Herrera · Tutora · OAX</text>
+<rect x="1148" y="14" width="108" height="32" rx="6" fill="#17313b" stroke="#587079"/>
+<text x="1202" y="35" font-family="Figtree" font-size="13" font-weight="600" fill="#eef2f4" text-anchor="middle">Cerrar sesión</text>
+</g>
+<g id="barra-periodo">
+<rect x="0" y="60" width="1280" height="34" rx="0" fill="#ffffff"/>
+<rect x="0" y="93" width="1280" height="1" rx="0" fill="#d3dce1"/>
+<text x="24" y="82" font-family="Figtree" font-size="13" font-weight="400" fill="#587079">Periodo actual: 2026-2 · Último periodo concluido: 2026-1 · Fecha vigente: 3 nov 2026 (calculado con el catálogo, RNF-08)</text>
+</g>
+<g id="pestanas">
+<text x="36" y="124" font-family="Figtree" font-size="15" font-weight="600" fill="#17313b">Mis estudiantes</text>
+<rect x="24" y="134" width="145.5" height="3" rx="0" fill="#b5235a"/>
+<rect x="0" y="137" width="1280" height="1" rx="0" fill="#d3dce1"/>
+</g>
+<text x="90" y="176" font-family="Figtree" font-size="14" font-weight="600" fill="#b5235a">← Mis estudiantes</text>
+<text x="90" y="216" font-family="Bitter" font-size="26" font-weight="700" fill="#17313b">Gabriela Ramos Torres</text>
+<text x="90" y="242" font-family="Figtree" font-size="14" font-weight="400" fill="#587079">Matrícula 00260102 · Campus OAX · Computación · Ingreso 2026-2 · ACTIVO · Tutora: Lucía Herrera</text>
+<rect x="90" y="254" width="257.76" height="22" rx="11" fill="#fbecd2"/>
+<text x="99" y="269" font-family="Figtree" font-size="12" font-weight="600" fill="#9a5b00">Evaluación académica aún no aplicable</text>
+<g id="situacion-actual">
+<rect x="90" y="292" width="1100" height="142" rx="8" fill="#ffffff" stroke="#d3dce1"/>
+<text x="106" y="322" font-family="Bitter" font-size="17" font-weight="700" fill="#17313b">Situación actual</text>
+<g id="regla-aplicada">
+<rect x="106" y="336" width="1068" height="84" rx="6" fill="#fbecd2"/>
+<text x="120" y="362" font-family="Figtree" font-size="14" font-weight="700" fill="#9a5b00">Evaluación académica aún no aplicable (RN-07)</text>
+<text x="120" y="384" font-family="Figtree" font-size="14" font-weight="400" fill="#9a5b00">Ingresó en 2026-2, después del último periodo concluido (2026-1). No le falta información:</text>
+<text x="120" y="406" font-family="Figtree" font-size="14" font-weight="400" fill="#9a5b00">todavía no tiene periodos concluidos. Inasistencias y acuerdos vencidos sí se evalúan: sin motivos.</text>
+</g>
+</g>
+<g id="antecedentes">
+<rect x="90" y="450" width="1100" height="125" rx="8" fill="#ffffff" stroke="#d3dce1"/>
+<text x="106" y="480" font-family="Bitter" font-size="17" font-weight="700" fill="#17313b">Antecedentes académicos</text>
+<text x="114" y="512" font-family="Figtree" font-size="12" font-weight="600" fill="#587079">Periodo</text>
+<text x="274" y="512" font-family="Figtree" font-size="12" font-weight="600" fill="#587079">Promedio</text>
+<text x="434" y="512" font-family="Figtree" font-size="12" font-weight="600" fill="#587079">Materias cursadas</text>
+<text x="634" y="512" font-family="Figtree" font-size="12" font-weight="600" fill="#587079">Materias reprobadas</text>
+<text x="834" y="512" font-family="Figtree" font-size="12" font-weight="600" fill="#587079"></text>
+<rect x="106" y="522" width="1068" height="1" rx="0" fill="#d3dce1"/>
+<text x="114" y="547" font-family="Figtree" font-size="14" font-weight="400" fill="#587079">Aún no tiene periodos concluidos.</text>
+<text x="274" y="547" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b"></text>
+<text x="434" y="547" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b"></text>
+<text x="634" y="547" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b"></text>
+<text x="834" y="547" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b"></text>
+<rect x="106" y="561" width="1068" height="1" rx="0" fill="#d3dce1"/>
+</g>
+<g id="indicadores">
+<rect x="90" y="591" width="1100" height="150" rx="8" fill="#ffffff" stroke="#d3dce1"/>
+<text x="106" y="621" font-family="Bitter" font-size="17" font-weight="700" fill="#17313b">Indicadores</text>
+<rect x="106.0" y="635" width="259.5" height="92" rx="8" fill="#ffffff" stroke="#d3dce1"/>
+<text x="118.0" y="659" font-family="Figtree" font-size="12" font-weight="600" fill="#587079">Evolución del promedio</text>
+<text x="118.0" y="689" font-family="Bitter" font-size="15" font-weight="700" fill="#17313b">Sin información suficiente</text>
+<text x="118.0" y="713" font-family="Figtree" font-size="12" font-weight="400" fill="#587079">Requiere dos periodos</text>
+<rect x="375.5" y="635" width="259.5" height="92" rx="8" fill="#ffffff" stroke="#d3dce1"/>
+<text x="387.5" y="659" font-family="Figtree" font-size="12" font-weight="600" fill="#587079">Evolución de reprobadas</text>
+<text x="387.5" y="689" font-family="Bitter" font-size="15" font-weight="700" fill="#17313b">Sin información suficiente</text>
+<text x="387.5" y="713" font-family="Figtree" font-size="12" font-weight="400" fill="#587079">Requiere dos periodos</text>
+<rect x="645.0" y="635" width="259.5" height="92" rx="8" fill="#ffffff" stroke="#d3dce1"/>
+<text x="657.0" y="659" font-family="Figtree" font-size="12" font-weight="600" fill="#587079">Asistencia (2026-2)</text>
+<text x="657.0" y="689" font-family="Bitter" font-size="15" font-weight="700" fill="#17313b">Sin sesiones celebradas</text>
+<text x="657.0" y="713" font-family="Figtree" font-size="12" font-weight="400" fill="#587079">Sin datos, no es cero</text>
+<rect x="914.5" y="635" width="259.5" height="92" rx="8" fill="#ffffff" stroke="#d3dce1"/>
+<text x="926.5" y="659" font-family="Figtree" font-size="12" font-weight="600" fill="#587079">Cumplimiento de acuerdos</text>
+<text x="926.5" y="689" font-family="Bitter" font-size="18" font-weight="700" fill="#17313b">No aplica</text>
+<text x="926.5" y="713" font-family="Figtree" font-size="12" font-weight="400" fill="#587079">Sin acuerdos vencidos</text>
+</g>
+</svg>

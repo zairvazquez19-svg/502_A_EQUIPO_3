@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<title>Coordinación OAX · Estudiantes</title>
+<rect id="fondo" x="0" y="0" width="1280" height="800" fill="#f2f2f2"/>
+<g id="encabezado">
+<rect x="0" y="0" width="1280" height="60" rx="0" fill="#222222"/>
+<text x="24" y="37" font-family="Inter" font-size="20" font-weight="700" fill="#f2f2f2">Seguimiento de Tutorías</text>
+<text x="1130" y="36" font-family="Inter" font-size="14" font-weight="400" fill="#f2f2f2" text-anchor="end">Coordinación OAX · Coordinación de campus</text>
+<rect x="1148" y="14" width="108" height="32" rx="6" fill="#222222" stroke="#6b6b6b"/>
+<text x="1202" y="35" font-family="Inter" font-size="13" font-weight="600" fill="#f2f2f2" text-anchor="middle">Cerrar sesión</text>
+</g>
+<g id="barra-periodo">
+<rect x="0" y="60" width="1280" height="34" rx="0" fill="#ffffff"/>
+<rect x="0" y="93" width="1280" height="1" rx="0" fill="#c9c9c9"/>
+<text x="24" y="82" font-family="Inter" font-size="13" font-weight="400" fill="#6b6b6b">Periodo actual: 2026-2 · Último periodo concluido: 2026-1 · Fecha vigente: 3 nov 2026 (calculado con el catálogo, RNF-08)</text>
+</g>
+<g id="pestanas">
+<text x="36" y="124" font-family="Inter" font-size="15" font-weight="600" fill="#222222">Estudiantes</text>
+<rect x="24" y="134" width="113.10000000000001" height="3" rx="0" fill="#3d3d3d"/>
+<text x="153.10000000000002" y="124" font-family="Inter" font-size="15" font-weight="400" fill="#6b6b6b">Importar CSV</text>
+<rect x="0" y="137" width="1280" height="1" rx="0" fill="#c9c9c9"/>
+</g>
+<text x="90" y="186" font-family="Inter" font-size="24" font-weight="700" fill="#222222">Estudiantes · Campus OAX</text>
+<text x="90" y="212" font-family="Inter" font-size="14" font-weight="400" fill="#6b6b6b">8 estudiantes. Solo ves los estudiantes de tu sede.</text>
+<g id="tabla-estudiantes">
+<rect x="90" y="234" width="1100" height="363" rx="8" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="114" y="268" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Matrícula</text>
+<text x="224" y="268" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Nombre</text>
+<text x="444" y="268" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Ingreso</text>
+<text x="524" y="268" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Estado</text>
+<text x="614" y="268" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Tutor</text>
+<text x="754" y="268" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Situación</text>
+<rect x="106" y="278" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="303" font-family="Inter" font-size="14" font-weight="400" fill="#222222">00260101</text>
+<text x="224" y="303" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Carla Jiménez Ríos</text>
+<text x="444" y="303" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2025-1</text>
+<text x="524" y="303" font-family="Inter" font-size="14" font-weight="400" fill="#222222">ACTIVO</text>
+<text x="614" y="303" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Raúl Mendoza</text>
+<rect x="754" y="287" width="167.04000000000002" height="22" rx="11" fill="#f2f2f2"/>
+<text x="763" y="302" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Sin motivos de atención</text>
+<rect x="106" y="317" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="341" font-family="Inter" font-size="14" font-weight="400" fill="#222222">00260102</text>
+<text x="224" y="341" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Gabriela Ramos Torres</text>
+<text x="444" y="341" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2026-2</text>
+<text x="524" y="341" font-family="Inter" font-size="14" font-weight="400" fill="#222222">ACTIVO</text>
+<text x="614" y="341" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Lucía Herrera</text>
+<rect x="754" y="325" width="257.76" height="22" rx="11" fill="#ebebeb"/>
+<text x="763" y="340" font-family="Inter" font-size="12" font-weight="600" fill="#2e2e2e">Evaluación académica aún no aplicable</text>
+<rect x="106" y="355" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="379" font-family="Inter" font-size="14" font-weight="400" fill="#222222">00260103</text>
+<text x="224" y="379" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Diego Morales Sánchez</text>
+<text x="444" y="379" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2025-1</text>
+<text x="524" y="379" font-family="Inter" font-size="14" font-weight="400" fill="#222222">ACTIVO</text>
+<text x="614" y="379" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Lucía Herrera</text>
+<rect x="754" y="363" width="154.08" height="22" rx="11" fill="#ebebeb"/>
+<text x="763" y="378" font-family="Inter" font-size="12" font-weight="600" fill="#2e2e2e">Evaluación incompleta</text>
+<rect x="106" y="393" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="417" font-family="Inter" font-size="14" font-weight="400" fill="#222222">00260104</text>
+<text x="224" y="417" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Héctor López Medina</text>
+<text x="444" y="417" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2025-2</text>
+<text x="524" y="417" font-family="Inter" font-size="14" font-weight="400" fill="#222222">ACTIVO</text>
+<text x="614" y="417" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Raúl Mendoza</text>
+<rect x="754" y="401" width="167.04000000000002" height="22" rx="11" fill="#f2f2f2"/>
+<text x="763" y="416" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Sin motivos de atención</text>
+<rect x="925.04" y="401" width="180.0" height="22" rx="11" fill="#ebebeb"/>
+<text x="934.04" y="416" font-family="Inter" font-size="12" font-weight="600" fill="#2e2e2e">Pendiente de programación</text>
+<rect x="106" y="431" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="455" font-family="Inter" font-size="14" font-weight="400" fill="#222222">00260106</text>
+<text x="224" y="455" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Paula Ortega Ruiz</text>
+<text x="444" y="455" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2026-1</text>
+<text x="524" y="455" font-family="Inter" font-size="14" font-weight="400" fill="#222222">ACTIVO</text>
+<text x="614" y="455" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Raúl Mendoza</text>
+<rect x="754" y="439" width="128.16000000000003" height="22" rx="11" fill="#dcdcdc"/>
+<text x="763" y="454" font-family="Inter" font-size="12" font-weight="600" fill="#2e2e2e">Requiere atención</text>
+<rect x="886.1600000000001" y="439" width="154.08" height="22" rx="11" fill="#ebebeb"/>
+<text x="895.1600000000001" y="454" font-family="Inter" font-size="12" font-weight="600" fill="#2e2e2e">Evaluación incompleta</text>
+<rect x="106" y="469" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="493" font-family="Inter" font-size="14" font-weight="400" fill="#222222">00260107</text>
+<text x="224" y="493" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Mario Gil Reyes</text>
+<text x="444" y="493" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2025-1</text>
+<text x="524" y="493" font-family="Inter" font-size="14" font-weight="400" fill="#222222">ACTIVO</text>
+<text x="614" y="493" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Raúl Mendoza</text>
+<rect x="754" y="477" width="128.16000000000003" height="22" rx="11" fill="#dcdcdc"/>
+<text x="763" y="492" font-family="Inter" font-size="12" font-weight="600" fill="#2e2e2e">Requiere atención</text>
+<rect x="886.1600000000001" y="477" width="154.08" height="22" rx="11" fill="#ebebeb"/>
+<text x="895.1600000000001" y="492" font-family="Inter" font-size="12" font-weight="600" fill="#2e2e2e">Evaluación incompleta</text>
+<rect x="106" y="507" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="531" font-family="Inter" font-size="14" font-weight="400" fill="#222222">00260120</text>
+<text x="224" y="531" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Sofía Cruz Pérez</text>
+<text x="444" y="531" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2025-2</text>
+<text x="524" y="531" font-family="Inter" font-size="14" font-weight="400" fill="#222222">ACTIVO</text>
+<text x="614" y="531" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Lucía Herrera</text>
+<rect x="754" y="515" width="128.16000000000003" height="22" rx="11" fill="#dcdcdc"/>
+<text x="763" y="530" font-family="Inter" font-size="12" font-weight="600" fill="#2e2e2e">Requiere atención</text>
+<rect x="106" y="545" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="569" font-family="Inter" font-size="14" font-weight="400" fill="#222222">00250130</text>
+<text x="224" y="569" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Tomás Aguilar Vera</text>
+<text x="444" y="569" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2025-1</text>
+<text x="524" y="569" font-family="Inter" font-size="14" font-weight="400" fill="#222222">EGRESADO</text>
+<text x="614" y="569" font-family="Inter" font-size="14" font-weight="400" fill="#222222">—</text>
+<rect x="754" y="553" width="69.84" height="22" rx="11" fill="#f2f2f2"/>
+<text x="763" y="568" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">EGRESADO</text>
+<rect x="106" y="583" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+</g>
+</svg>

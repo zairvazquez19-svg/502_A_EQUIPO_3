@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<title>Inicio de sesión</title>
+<rect id="fondo" x="0" y="0" width="1280" height="800" fill="#f2f2f2"/>
+<g id="encabezado">
+<rect x="0" y="0" width="1280" height="60" rx="0" fill="#222222"/>
+<text x="24" y="37" font-family="Inter" font-size="20" font-weight="700" fill="#f2f2f2">Seguimiento de Tutorías</text>
+</g>
+<g id="tarjeta-inicio-sesion">
+<rect x="430" y="110" width="420" height="310" rx="10" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="462" y="162" font-family="Inter" font-size="26" font-weight="700" fill="#222222">Iniciar sesión</text>
+<text x="462" y="190" font-family="Inter" font-size="14" font-weight="400" fill="#6b6b6b">Usa tu cuenta institucional de prueba.</text>
+<g id="campo-correo">
+<text x="462" y="222" font-family="Inter" font-size="12" font-weight="400" fill="#6b6b6b">Correo institucional</text>
+<rect x="462" y="228" width="356" height="36" rx="6" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="472" y="251" font-family="Inter" font-size="15" font-weight="400" fill="#222222">lucia.herrera@tutorias.test</text>
+</g>
+<g id="campo-contrasena">
+<text x="462" y="292" font-family="Inter" font-size="12" font-weight="400" fill="#6b6b6b">Contraseña</text>
+<rect x="462" y="298" width="356" height="36" rx="6" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="472" y="321" font-family="Inter" font-size="15" font-weight="400" fill="#222222">••••••••</text>
+</g>
+<g id="boton-entrar">
+<rect x="462" y="356" width="356" height="40" rx="6" fill="#3d3d3d" stroke="#3d3d3d"/>
+<text x="640.0" y="382" font-family="Inter" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Entrar</text>
+</g>
+</g>
+<g id="cuentas-de-prueba">
+<rect x="430" y="440" width="420" height="196" rx="10" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="454" y="470" font-family="Inter" font-size="15" font-weight="700" fill="#222222">Cuentas de prueba (fase 1, sin SSO)</text>
+<text x="454" y="500" font-family="Inter" font-size="13" font-weight="400" fill="#222222">Coordinación de campus OAX</text>
+<text x="826" y="500" font-family="Inter" font-size="13" font-weight="400" fill="#6b6b6b" text-anchor="end">coord.oax@tutorias.test</text>
+<text x="454" y="526" font-family="Inter" font-size="13" font-weight="400" fill="#222222">Coordinación nacional</text>
+<text x="826" y="526" font-family="Inter" font-size="13" font-weight="400" fill="#6b6b6b" text-anchor="end">coord.nacional@tutorias.test</text>
+<text x="454" y="552" font-family="Inter" font-size="13" font-weight="400" fill="#222222">Tutora · Lucía Herrera (OAX)</text>
+<text x="826" y="552" font-family="Inter" font-size="13" font-weight="400" fill="#6b6b6b" text-anchor="end">lucia.herrera@tutorias.test</text>
+<text x="454" y="578" font-family="Inter" font-size="13" font-weight="400" fill="#222222">Tutor · Raúl Mendoza (OAX)</text>
+<text x="826" y="578" font-family="Inter" font-size="13" font-weight="400" fill="#6b6b6b" text-anchor="end">raul.mendoza@tutorias.test</text>
+<text x="454" y="604" font-family="Inter" font-size="13" font-weight="400" fill="#222222">Estudiante · Paula Ortega Ruiz</text>
+<text x="826" y="604" font-family="Inter" font-size="13" font-weight="400" fill="#6b6b6b" text-anchor="end">00260106@tutorias.test</text>
+</g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<title>Inicio de sesión</title>
+<rect id="fondo" x="0" y="0" width="1280" height="800" fill="#ffffff"/>
+<g id="encabezado">
+<rect x="0" y="0" width="1280" height="60" rx="0" fill="#333333"/>
+<text x="24" y="37" font-family="Balsamiq Sans" font-size="20" font-weight="700" fill="#ffffff">Seguimiento de Tutorías</text>
+</g>
+<g id="tarjeta-inicio-sesion">
+<rect x="430" y="110" width="420" height="386" rx="10" fill="#ffffff" stroke="#555555"/>
+<text x="462" y="162" font-family="Balsamiq Sans" font-size="26" font-weight="700" fill="#333333">Iniciar sesión</text>
+<rect x="462" y="181" width="277" height="8" rx="3" fill="#cfcfcf"/>
+<g id="mensaje-error">
+<rect x="462" y="210" width="356" height="62" rx="6" fill="#f2f2f2"/>
+<text x="476" y="236" font-family="Balsamiq Sans" font-size="14" font-weight="700" fill="#333333">Correo o contraseña incorrectos.</text>
+<rect x="476" y="249" width="277" height="8" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="campo-correo">
+<rect x="462" y="291" width="125" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="462" y="304" width="356" height="36" rx="6" fill="#ffffff" stroke="#555555"/>
+<rect x="472" y="318" width="211" height="8" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="campo-contrasena">
+<rect x="462" y="361" width="62" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="462" y="374" width="356" height="36" rx="6" fill="#ffffff" stroke="#555555"/>
+<rect x="472" y="388" width="62" height="8" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="boton-entrar">
+<rect x="462" y="432" width="356" height="40" rx="6" fill="#555555" stroke="#555555"/>
+<text x="640.0" y="458" font-family="Balsamiq Sans" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Entrar</text>
+</g>
+</g>
+<g id="cuentas-de-prueba">
+<rect x="430" y="516" width="420" height="196" rx="10" fill="#ffffff" stroke="#555555"/>
+<text x="454" y="546" font-family="Balsamiq Sans" font-size="15" font-weight="700" fill="#333333">Cuentas de prueba (fase 1, sin SSO)</text>
+<rect x="454" y="568" width="176" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="671" y="568" width="155" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="454" y="594" width="142" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="637" y="594" width="189" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="454" y="620" width="189" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="643" y="620" width="183" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="454" y="646" width="176" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="650" y="646" width="176" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="454" y="672" width="203" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="677" y="672" width="149" height="7" rx="3" fill="#cfcfcf"/>
+</g>
+</svg>

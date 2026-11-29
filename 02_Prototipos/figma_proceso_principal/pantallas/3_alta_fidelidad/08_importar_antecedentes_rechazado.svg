@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="899" viewBox="0 0 1280 899">
+<title>Importar antecedentes · rechazado</title>
+<rect id="fondo" x="0" y="0" width="1280" height="899" fill="#eef2f4"/>
+<g id="encabezado">
+<rect x="0" y="0" width="1280" height="60" rx="0" fill="#17313b"/>
+<text x="24" y="37" font-family="Bitter" font-size="20" font-weight="700" fill="#eef2f4">Seguimiento de Tutorías</text>
+<text x="1130" y="36" font-family="Figtree" font-size="14" font-weight="400" fill="#eef2f4" text-anchor="end">Coordinación OAX · Coordinación de campus</text>
+<rect x="1148" y="14" width="108" height="32" rx="6" fill="#17313b" stroke="#587079"/>
+<text x="1202" y="35" font-family="Figtree" font-size="13" font-weight="600" fill="#eef2f4" text-anchor="middle">Cerrar sesión</text>
+</g>
+<g id="barra-periodo">
+<rect x="0" y="60" width="1280" height="34" rx="0" fill="#ffffff"/>
+<rect x="0" y="93" width="1280" height="1" rx="0" fill="#d3dce1"/>
+<text x="24" y="82" font-family="Figtree" font-size="13" font-weight="400" fill="#587079">Periodo actual: 2026-2 · Último periodo concluido: 2026-1 · Fecha vigente: 3 nov 2026 (calculado con el catálogo, RNF-08)</text>
+</g>
+<g id="pestanas">
+<text x="36" y="124" font-family="Figtree" font-size="15" font-weight="400" fill="#587079">Estudiantes</text>
+<text x="149.8" y="124" font-family="Figtree" font-size="15" font-weight="600" fill="#17313b">Importar CSV</text>
+<rect x="137.8" y="134" width="121.2" height="3" rx="0" fill="#b5235a"/>
+<rect x="0" y="137" width="1280" height="1" rx="0" fill="#d3dce1"/>
+</g>
+<text x="90" y="186" font-family="Bitter" font-size="24" font-weight="700" fill="#17313b">Importar CSV · Campus OAX</text>
+<g id="pasos-importacion">
+<rect x="90" y="208" width="203.20000000000002" height="34" rx="17" fill="#ffffff" stroke="#d3dce1"/>
+<rect x="98" y="215" width="20" height="20" rx="10" fill="#d3dce1"/>
+<text x="108" y="230" font-family="Figtree" font-size="12" font-weight="700" fill="#587079" text-anchor="middle">1</text>
+<text x="126" y="230" font-family="Figtree" font-size="14" font-weight="600" fill="#587079">Paso 1 · Estudiantes</text>
+<rect x="305.20000000000005" y="208" width="210.76000000000002" height="34" rx="17" fill="#f9e3ec" stroke="#b5235a"/>
+<rect x="313.20000000000005" y="215" width="20" height="20" rx="10" fill="#b5235a"/>
+<text x="323.20000000000005" y="230" font-family="Figtree" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="341.20000000000005" y="230" font-family="Figtree" font-size="14" font-weight="600" fill="#b5235a">Paso 2 · Antecedentes</text>
+</g>
+<g id="tarjeta-archivo">
+<rect x="90" y="258" width="1100" height="138" rx="8" fill="#ffffff" stroke="#d3dce1"/>
+<text x="106" y="288" font-family="Bitter" font-size="17" font-weight="700" fill="#17313b">Archivo a importar</text>
+<text x="106" y="306" font-family="Figtree" font-size="14" font-weight="400" fill="#587079">Archivo CSV de antecedentes (separado por comas, UTF-8, columnas en el orden acordado).</text>
+<g id="campo-archivo">
+<text x="106" y="330" font-family="Figtree" font-size="12" font-weight="400" fill="#587079">Archivo</text>
+<rect x="106" y="336" width="560" height="36" rx="6" fill="#ffffff" stroke="#d3dce1"/>
+<text x="116" y="359" font-family="Figtree" font-size="15" font-weight="400" fill="#17313b">antecedentes_oax_con_errores.csv</text>
+</g>
+<g id="boton-seleccionar">
+<rect x="682" y="336" width="181.9" height="36" rx="6" fill="#ffffff" stroke="#d3dce1"/>
+<text x="696" y="359" font-family="Figtree" font-size="15" font-weight="600" fill="#b5235a">Seleccionar archivo</text>
+</g>
+<g id="boton-validar">
+<rect x="873.9" y="336" width="84.7" height="36" rx="6" fill="#b5235a" stroke="#b5235a"/>
+<text x="887.9" y="359" font-family="Figtree" font-size="15" font-weight="600" fill="#ffffff">Validar</text>
+</g>
+<text x="1174" y="359" font-family="Figtree" font-size="13" font-weight="400" fill="#587079" text-anchor="end">Antecedentes en OAX: 13</text>
+</g>
+<g id="mensaje-rechazo">
+<rect x="90" y="412" width="1100" height="62" rx="6" fill="#fbe1df"/>
+<text x="104" y="438" font-family="Figtree" font-size="14" font-weight="700" fill="#b3261e">Archivo rechazado: 7 errores. No se incorporó ninguna fila.</text>
+<text x="104" y="460" font-family="Figtree" font-size="14" font-weight="400" fill="#b3261e">Antecedentes en OAX antes del intento: 13 · después del intento: 13.</text>
+</g>
+<g id="reporte-errores">
+<rect x="90" y="490" width="1100" height="353" rx="8" fill="#ffffff" stroke="#d3dce1"/>
+<text x="106" y="520" font-family="Bitter" font-size="17" font-weight="700" fill="#17313b">Reporte de errores</text>
+<text x="114" y="552" font-family="Figtree" font-size="12" font-weight="600" fill="#587079">Fila</text>
+<text x="174" y="552" font-family="Figtree" font-size="12" font-weight="600" fill="#587079">Campo</text>
+<text x="364" y="552" font-family="Figtree" font-size="12" font-weight="600" fill="#587079">Motivo</text>
+<text x="764" y="552" font-family="Figtree" font-size="12" font-weight="600" fill="#587079">Cómo corregirlo</text>
+<rect x="106" y="562" width="1068" height="1" rx="0" fill="#d3dce1"/>
+<text x="114" y="587" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">3</text>
+<text x="174" y="587" font-family="Figtree" font-size="14" font-weight="600" fill="#17313b">columnas</text>
+<text x="364" y="587" font-family="Figtree" font-size="14" font-weight="400" fill="#b3261e">Se esperaban 6 columnas y hay 7</text>
+<text x="764" y="587" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">Si el promedio usa coma decimal, cámbiala por punto</text>
+<rect x="106" y="601" width="1068" height="1" rx="0" fill="#d3dce1"/>
+<text x="114" y="625" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">4</text>
+<text x="174" y="625" font-family="Figtree" font-size="14" font-weight="600" fill="#17313b">promedio</text>
+<text x="364" y="625" font-family="Figtree" font-size="14" font-weight="400" fill="#b3261e">Promedio fuera de 0 a 10 (11)</text>
+<text x="764" y="625" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">Corrige el promedio</text>
+<rect x="106" y="639" width="1068" height="1" rx="0" fill="#d3dce1"/>
+<text x="114" y="663" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">5</text>
+<text x="174" y="663" font-family="Figtree" font-size="14" font-weight="600" fill="#17313b">materias_cursadas</text>
+<text x="364" y="663" font-family="Figtree" font-size="14" font-weight="400" fill="#b3261e">Debe ser un número entero (6.5)</text>
+<text x="764" y="663" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">Escribe un entero</text>
+<rect x="106" y="677" width="1068" height="1" rx="0" fill="#d3dce1"/>
+<text x="114" y="701" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">6</text>
+<text x="174" y="701" font-family="Figtree" font-size="14" font-weight="600" fill="#17313b">materias_cursadas</text>
+<text x="364" y="701" font-family="Figtree" font-size="14" font-weight="400" fill="#b3261e">Materias cursadas menor que 1 (0)</text>
+<text x="764" y="701" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">Debe ser 1 o más</text>
+<rect x="106" y="715" width="1068" height="1" rx="0" fill="#d3dce1"/>
+<text x="114" y="739" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">7</text>
+<text x="174" y="739" font-family="Figtree" font-size="14" font-weight="600" fill="#17313b">matricula</text>
+<text x="364" y="739" font-family="Figtree" font-size="14" font-weight="400" fill="#b3261e">Duplicado dentro del archivo (fila 4)</text>
+<text x="764" y="739" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">Deja un solo registro por periodo</text>
+<rect x="106" y="753" width="1068" height="1" rx="0" fill="#d3dce1"/>
+<text x="114" y="777" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">8</text>
+<text x="174" y="777" font-family="Figtree" font-size="14" font-weight="600" fill="#17313b">materias_reprobadas</text>
+<text x="364" y="777" font-family="Figtree" font-size="14" font-weight="400" fill="#b3261e">Reprobadas fuera de 0..cursadas (8 de 6)</text>
+<text x="764" y="777" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">No puede superar las cursadas</text>
+<rect x="106" y="791" width="1068" height="1" rx="0" fill="#d3dce1"/>
+<text x="114" y="815" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">9</text>
+<text x="174" y="815" font-family="Figtree" font-size="14" font-weight="600" fill="#17313b">matricula</text>
+<text x="364" y="815" font-family="Figtree" font-size="14" font-weight="400" fill="#b3261e">Estudiante inexistente (00269999)</text>
+<text x="764" y="815" font-family="Figtree" font-size="14" font-weight="400" fill="#17313b">Importa primero el archivo de estudiantes</text>
+<rect x="106" y="829" width="1068" height="1" rx="0" fill="#d3dce1"/>
+</g>
+</svg>

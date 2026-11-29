@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="845" viewBox="0 0 1280 845">
+<title>Importar CSV · confirmar</title>
+<rect id="fondo" x="0" y="0" width="1280" height="845" fill="#f2f2f2"/>
+<g id="encabezado">
+<rect x="0" y="0" width="1280" height="60" rx="0" fill="#222222"/>
+<text x="24" y="37" font-family="Inter" font-size="20" font-weight="700" fill="#f2f2f2">Seguimiento de Tutorías</text>
+<text x="1130" y="36" font-family="Inter" font-size="14" font-weight="400" fill="#f2f2f2" text-anchor="end">Coordinación OAX · Coordinación de campus</text>
+<rect x="1148" y="14" width="108" height="32" rx="6" fill="#222222" stroke="#6b6b6b"/>
+<text x="1202" y="35" font-family="Inter" font-size="13" font-weight="600" fill="#f2f2f2" text-anchor="middle">Cerrar sesión</text>
+</g>
+<g id="barra-periodo">
+<rect x="0" y="60" width="1280" height="34" rx="0" fill="#ffffff"/>
+<rect x="0" y="93" width="1280" height="1" rx="0" fill="#c9c9c9"/>
+<text x="24" y="82" font-family="Inter" font-size="13" font-weight="400" fill="#6b6b6b">Periodo actual: 2026-2 · Último periodo concluido: 2026-1 · Fecha vigente: 3 nov 2026 (calculado con el catálogo, RNF-08)</text>
+</g>
+<g id="pestanas">
+<text x="36" y="124" font-family="Inter" font-size="15" font-weight="400" fill="#6b6b6b">Estudiantes</text>
+<text x="149.8" y="124" font-family="Inter" font-size="15" font-weight="600" fill="#222222">Importar CSV</text>
+<rect x="137.8" y="134" width="121.2" height="3" rx="0" fill="#3d3d3d"/>
+<rect x="0" y="137" width="1280" height="1" rx="0" fill="#c9c9c9"/>
+</g>
+<text x="90" y="186" font-family="Inter" font-size="24" font-weight="700" fill="#222222">Importar CSV · Campus OAX</text>
+<g id="pasos-importacion">
+<rect x="90" y="208" width="203.20000000000002" height="34" rx="17" fill="#e4e4e4" stroke="#3d3d3d"/>
+<rect x="98" y="215" width="20" height="20" rx="10" fill="#3d3d3d"/>
+<text x="108" y="230" font-family="Inter" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="126" y="230" font-family="Inter" font-size="14" font-weight="600" fill="#3d3d3d">Paso 1 · Estudiantes</text>
+<rect x="305.20000000000005" y="208" width="210.76000000000002" height="34" rx="17" fill="#ffffff" stroke="#c9c9c9"/>
+<rect x="313.20000000000005" y="215" width="20" height="20" rx="10" fill="#c9c9c9"/>
+<text x="323.20000000000005" y="230" font-family="Inter" font-size="12" font-weight="700" fill="#6b6b6b" text-anchor="middle">2</text>
+<text x="341.20000000000005" y="230" font-family="Inter" font-size="14" font-weight="600" fill="#6b6b6b">Paso 2 · Antecedentes</text>
+</g>
+<g id="tarjeta-archivo">
+<rect x="90" y="258" width="1100" height="138" rx="8" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="106" y="288" font-family="Inter" font-size="17" font-weight="700" fill="#222222">Archivo a importar</text>
+<text x="106" y="306" font-family="Inter" font-size="14" font-weight="400" fill="#6b6b6b">Archivo CSV de estudiantes (separado por comas, UTF-8, columnas en el orden acordado).</text>
+<g id="campo-archivo">
+<text x="106" y="330" font-family="Inter" font-size="12" font-weight="400" fill="#6b6b6b">Archivo</text>
+<rect x="106" y="336" width="560" height="36" rx="6" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="116" y="359" font-family="Inter" font-size="15" font-weight="400" fill="#222222">estudiantes_oax_corregido.csv</text>
+</g>
+<g id="boton-seleccionar">
+<rect x="682" y="336" width="181.9" height="36" rx="6" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="696" y="359" font-family="Inter" font-size="15" font-weight="600" fill="#3d3d3d">Seleccionar archivo</text>
+</g>
+<g id="boton-validar">
+<rect x="873.9" y="336" width="84.7" height="36" rx="6" fill="#3d3d3d" stroke="#3d3d3d"/>
+<text x="887.9" y="359" font-family="Inter" font-size="15" font-weight="600" fill="#ffffff">Validar</text>
+</g>
+<text x="1174" y="359" font-family="Inter" font-size="13" font-weight="400" fill="#6b6b6b" text-anchor="end">Estudiantes en OAX: 8</text>
+</g>
+<g id="mensaje-valido">
+<rect x="90" y="412" width="1100" height="62" rx="6" fill="#e2e2e2"/>
+<text x="104" y="438" font-family="Inter" font-size="14" font-weight="700" fill="#2e2e2e">Archivo válido: 4 filas sin errores.</text>
+<text x="104" y="460" font-family="Inter" font-size="14" font-weight="400" fill="#2e2e2e">Revisa la vista previa. Al confirmar, las 4 filas se guardan juntas en una sola operación; si algo falla, no se guarda ninguna.</text>
+</g>
+<g id="vista-previa">
+<rect x="90" y="490" width="1100" height="299" rx="8" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="106" y="520" font-family="Inter" font-size="17" font-weight="700" fill="#222222">Vista previa</text>
+<text x="114" y="552" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Fila</text>
+<text x="174" y="552" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Matrícula</text>
+<text x="294" y="552" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Nombre</text>
+<text x="494" y="552" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Correo</text>
+<text x="774" y="552" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Programa</text>
+<text x="904" y="552" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Ingreso</text>
+<text x="994" y="552" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Estado</text>
+<rect x="106" y="562" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="587" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2</text>
+<text x="174" y="587" font-family="Inter" font-size="14" font-weight="400" fill="#222222">00260105</text>
+<text x="294" y="587" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Ana Cruz López</text>
+<text x="494" y="587" font-family="Inter" font-size="14" font-weight="400" fill="#222222">ana.cruz@mixteca.edu.mx</text>
+<text x="774" y="587" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Computación</text>
+<text x="904" y="587" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2026-1</text>
+<text x="994" y="587" font-family="Inter" font-size="14" font-weight="400" fill="#222222">ACTIVO</text>
+<rect x="106" y="601" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="625" font-family="Inter" font-size="14" font-weight="400" fill="#222222">3</text>
+<text x="174" y="625" font-family="Inter" font-size="14" font-weight="400" fill="#222222">00260108</text>
+<text x="294" y="625" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Luis Pérez</text>
+<text x="494" y="625" font-family="Inter" font-size="14" font-weight="400" fill="#222222">luis.perez@mixteca.edu.mx</text>
+<text x="774" y="625" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Computación</text>
+<text x="904" y="625" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2026-1</text>
+<text x="994" y="625" font-family="Inter" font-size="14" font-weight="400" fill="#222222">ACTIVO</text>
+<rect x="106" y="639" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="663" font-family="Inter" font-size="14" font-weight="400" fill="#222222">4</text>
+<text x="174" y="663" font-family="Inter" font-size="14" font-weight="400" fill="#222222">00260109</text>
+<text x="294" y="663" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Rosa Díaz</text>
+<text x="494" y="663" font-family="Inter" font-size="14" font-weight="400" fill="#222222">rosa.diaz@mixteca.edu.mx</text>
+<text x="774" y="663" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Computación</text>
+<text x="904" y="663" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2026-1</text>
+<text x="994" y="663" font-family="Inter" font-size="14" font-weight="400" fill="#222222">ACTIVO</text>
+<rect x="106" y="677" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="701" font-family="Inter" font-size="14" font-weight="400" fill="#222222">5</text>
+<text x="174" y="701" font-family="Inter" font-size="14" font-weight="400" fill="#222222">00260110</text>
+<text x="294" y="701" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Iván Soto</text>
+<text x="494" y="701" font-family="Inter" font-size="14" font-weight="400" fill="#222222">ivan.soto@mixteca.edu.mx</text>
+<text x="774" y="701" font-family="Inter" font-size="14" font-weight="400" fill="#222222">Computación</text>
+<text x="904" y="701" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2026-1</text>
+<text x="994" y="701" font-family="Inter" font-size="14" font-weight="400" fill="#222222">ACTIVO</text>
+<rect x="106" y="715" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<g id="boton-confirmar">
+<rect x="106" y="735" width="279.1" height="36" rx="6" fill="#3d3d3d" stroke="#3d3d3d"/>
+<text x="120" y="758" font-family="Inter" font-size="15" font-weight="600" fill="#ffffff">Confirmar importación (4 filas)</text>
+</g>
+<g id="boton-cancelar">
+<rect x="395.1" y="735" width="92.80000000000001" height="36" rx="6" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="409.1" y="758" font-family="Inter" font-size="15" font-weight="600" fill="#3d3d3d">Cancelar</text>
+</g>
+</g>
+</svg>

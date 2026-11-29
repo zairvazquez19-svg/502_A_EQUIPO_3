@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="899" viewBox="0 0 1280 899">
+<title>Importar antecedentes · rechazado</title>
+<rect id="fondo" x="0" y="0" width="1280" height="899" fill="#ffffff"/>
+<g id="encabezado">
+<rect x="0" y="0" width="1280" height="60" rx="0" fill="#333333"/>
+<text x="24" y="37" font-family="Balsamiq Sans" font-size="20" font-weight="700" fill="#ffffff">Seguimiento de Tutorías</text>
+<rect x="832" y="27" width="298" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="1148" y="14" width="108" height="32" rx="6" fill="#333333" stroke="#777777"/>
+<text x="1202" y="35" font-family="Balsamiq Sans" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Cerrar sesión</text>
+</g>
+<g id="barra-periodo">
+<rect x="0" y="60" width="1280" height="34" rx="0" fill="#ffffff"/>
+<rect x="0" y="93" width="1280" height="1" rx="0" fill="#555555"/>
+<rect x="24" y="74" width="818" height="7" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="pestanas">
+<rect x="36" y="115" width="86" height="8" rx="3" fill="#cfcfcf"/>
+<text x="149.8" y="124" font-family="Balsamiq Sans" font-size="15" font-weight="600" fill="#333333">Importar CSV</text>
+<rect x="137.8" y="134" width="121.2" height="3" rx="0" fill="#555555"/>
+<rect x="0" y="137" width="1280" height="1" rx="0" fill="#555555"/>
+</g>
+<text x="90" y="186" font-family="Balsamiq Sans" font-size="24" font-weight="700" fill="#333333">Importar CSV · Campus OAX</text>
+<g id="pasos-importacion">
+<rect x="90" y="208" width="203.20000000000002" height="34" rx="17" fill="#ffffff" stroke="#555555"/>
+<rect x="98" y="215" width="20" height="20" rx="10" fill="#555555"/>
+<text x="108" y="230" font-family="Balsamiq Sans" font-size="12" font-weight="700" fill="#777777" text-anchor="middle">1</text>
+<text x="126" y="230" font-family="Balsamiq Sans" font-size="14" font-weight="600" fill="#777777">Paso 1 · Estudiantes</text>
+<rect x="305.20000000000005" y="208" width="210.76000000000002" height="34" rx="17" fill="#eeeeee" stroke="#555555"/>
+<rect x="313.20000000000005" y="215" width="20" height="20" rx="10" fill="#555555"/>
+<text x="323.20000000000005" y="230" font-family="Balsamiq Sans" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="341.20000000000005" y="230" font-family="Balsamiq Sans" font-size="14" font-weight="600" fill="#555555">Paso 2 · Antecedentes</text>
+</g>
+<g id="tarjeta-archivo">
+<rect x="90" y="258" width="1100" height="138" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="106" y="288" font-family="Balsamiq Sans" font-size="17" font-weight="700" fill="#333333">Archivo a importar</text>
+<rect x="106" y="297" width="633" height="8" rx="3" fill="#cfcfcf"/>
+<g id="campo-archivo">
+<rect x="106" y="323" width="44" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="106" y="336" width="560" height="36" rx="6" fill="#ffffff" stroke="#555555"/>
+<rect x="116" y="350" width="250" height="8" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="boton-seleccionar">
+<rect x="682" y="336" width="181.9" height="36" rx="6" fill="#ffffff" stroke="#555555"/>
+<text x="696" y="359" font-family="Balsamiq Sans" font-size="15" font-weight="600" fill="#555555">Seleccionar archivo</text>
+</g>
+<g id="boton-validar">
+<rect x="873.9" y="336" width="84.7" height="36" rx="6" fill="#555555" stroke="#555555"/>
+<text x="887.9" y="359" font-family="Balsamiq Sans" font-size="15" font-weight="600" fill="#ffffff">Validar</text>
+</g>
+<rect x="1019" y="351" width="155" height="7" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="mensaje-rechazo">
+<rect x="90" y="412" width="1100" height="62" rx="6" fill="#f2f2f2"/>
+<text x="104" y="438" font-family="Balsamiq Sans" font-size="14" font-weight="700" fill="#333333">Archivo rechazado: 7 errores. No se incorporó ninguna fila.</text>
+<rect x="104" y="451" width="495" height="8" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="reporte-errores">
+<rect x="90" y="490" width="1100" height="353" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="106" y="520" font-family="Balsamiq Sans" font-size="17" font-weight="700" fill="#333333">Reporte de errores</text>
+<text x="114" y="552" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Fila</text>
+<text x="174" y="552" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Campo</text>
+<text x="364" y="552" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Motivo</text>
+<text x="764" y="552" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Cómo corregirlo</text>
+<rect x="106" y="562" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="578" width="7" height="8" rx="3" fill="#cfcfcf"/>
+<text x="174" y="587" font-family="Balsamiq Sans" font-size="14" font-weight="600" fill="#333333">columnas</text>
+<rect x="364" y="578" width="226" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="764" y="578" width="371" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="106" y="601" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="616" width="7" height="8" rx="3" fill="#cfcfcf"/>
+<text x="174" y="625" font-family="Balsamiq Sans" font-size="14" font-weight="600" fill="#333333">promedio</text>
+<rect x="364" y="616" width="211" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="764" y="616" width="138" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="106" y="639" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="654" width="7" height="8" rx="3" fill="#cfcfcf"/>
+<text x="174" y="663" font-family="Balsamiq Sans" font-size="14" font-weight="600" fill="#333333">materias_cursadas</text>
+<rect x="364" y="654" width="226" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="764" y="654" width="124" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="106" y="677" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="692" width="7" height="8" rx="3" fill="#cfcfcf"/>
+<text x="174" y="701" font-family="Balsamiq Sans" font-size="14" font-weight="600" fill="#333333">materias_cursadas</text>
+<rect x="364" y="692" width="240" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="764" y="692" width="116" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="106" y="715" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="730" width="7" height="8" rx="3" fill="#cfcfcf"/>
+<text x="174" y="739" font-family="Balsamiq Sans" font-size="14" font-weight="600" fill="#333333">matricula</text>
+<rect x="364" y="730" width="269" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="764" y="730" width="240" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="106" y="753" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="768" width="7" height="8" rx="3" fill="#cfcfcf"/>
+<text x="174" y="777" font-family="Balsamiq Sans" font-size="14" font-weight="600" fill="#333333">materias_reprobadas</text>
+<rect x="364" y="768" width="291" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="764" y="768" width="211" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="106" y="791" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="806" width="7" height="8" rx="3" fill="#cfcfcf"/>
+<text x="174" y="815" font-family="Balsamiq Sans" font-size="14" font-weight="600" fill="#333333">matricula</text>
+<rect x="364" y="806" width="240" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="764" y="806" width="298" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="106" y="829" width="1068" height="1" rx="0" fill="#555555"/>
+</g>
+</svg>
