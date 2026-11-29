@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<title>Estudiante · Mi expediente</title>
+<rect id="fondo" x="0" y="0" width="1280" height="800" fill="#ffffff"/>
+<g id="encabezado">
+<rect x="0" y="0" width="1280" height="60" rx="0" fill="#333333"/>
+<text x="24" y="37" font-family="Balsamiq Sans" font-size="20" font-weight="700" fill="#ffffff">Seguimiento de Tutorías</text>
+<rect x="868" y="27" width="262" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="1148" y="14" width="108" height="32" rx="6" fill="#333333" stroke="#777777"/>
+<text x="1202" y="35" font-family="Balsamiq Sans" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Cerrar sesión</text>
+</g>
+<g id="barra-periodo">
+<rect x="0" y="60" width="1280" height="34" rx="0" fill="#ffffff"/>
+<rect x="0" y="93" width="1280" height="1" rx="0" fill="#555555"/>
+<rect x="24" y="74" width="818" height="7" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="pestanas">
+<text x="36" y="124" font-family="Balsamiq Sans" font-size="15" font-weight="600" fill="#333333">Mi expediente</text>
+<rect x="24" y="134" width="129.3" height="3" rx="0" fill="#555555"/>
+<rect x="0" y="137" width="1280" height="1" rx="0" fill="#555555"/>
+</g>
+<text x="90" y="186" font-family="Balsamiq Sans" font-size="24" font-weight="700" fill="#333333">Hola, Paula</text>
+<rect x="90" y="203" width="531" height="8" rx="3" fill="#cfcfcf"/>
+<g id="motivos-estudiante">
+<rect x="90" y="234" width="1100" height="122" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="106" y="264" font-family="Balsamiq Sans" font-size="17" font-weight="700" fill="#333333">Tu seguimiento</text>
+<text x="106" y="282" font-family="Balsamiq Sans" font-size="15" font-weight="600" fill="#333333">Tu tutor quiere acompañarte en lo siguiente:</text>
+<rect x="122" y="301" width="523" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="122" y="325" width="507" height="8" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="info-academica">
+<rect x="90" y="372" width="1100" height="120" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="106" y="402" font-family="Balsamiq Sans" font-size="17" font-weight="700" fill="#333333">Información académica</text>
+<g id="aviso-incompleta">
+<rect x="106" y="416" width="1068" height="62" rx="6" fill="#f2f2f2"/>
+<text x="120" y="442" font-family="Balsamiq Sans" font-size="14" font-weight="700" fill="#333333">Tu información académica está incompleta</text>
+<rect x="120" y="455" width="699" height="8" rx="3" fill="#cfcfcf"/>
+</g>
+</g>
+<g id="sesiones-estudiante">
+<rect x="90" y="508" width="1100" height="163" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="106" y="538" font-family="Balsamiq Sans" font-size="17" font-weight="700" fill="#333333">Tus sesiones de tutoría</text>
+<text x="114" y="570" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Fecha</text>
+<text x="314" y="570" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Modalidad</text>
+<text x="474" y="570" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Tema</text>
+<text x="774" y="570" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Resultado</text>
+<rect x="106" y="580" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="596" width="131" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="314" y="596" width="73" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="474" y="596" width="102" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="774" y="596" width="87" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="106" y="619" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="634" width="124" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="314" y="634" width="73" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="474" y="634" width="80" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="774" y="634" width="87" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="106" y="657" width="1068" height="1" rx="0" fill="#555555"/>
+</g>
+</svg>

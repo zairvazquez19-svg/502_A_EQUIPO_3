@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="873" viewBox="0 0 1280 873">
+<title>Expediente · evaluación incompleta (RN-06)</title>
+<rect id="fondo" x="0" y="0" width="1280" height="873" fill="#f2f2f2"/>
+<g id="encabezado">
+<rect x="0" y="0" width="1280" height="60" rx="0" fill="#222222"/>
+<text x="24" y="37" font-family="Inter" font-size="20" font-weight="700" fill="#f2f2f2">Seguimiento de Tutorías</text>
+<text x="1130" y="36" font-family="Inter" font-size="14" font-weight="400" fill="#f2f2f2" text-anchor="end">Lucía Herrera · Tutora · OAX</text>
+<rect x="1148" y="14" width="108" height="32" rx="6" fill="#222222" stroke="#6b6b6b"/>
+<text x="1202" y="35" font-family="Inter" font-size="13" font-weight="600" fill="#f2f2f2" text-anchor="middle">Cerrar sesión</text>
+</g>
+<g id="barra-periodo">
+<rect x="0" y="60" width="1280" height="34" rx="0" fill="#ffffff"/>
+<rect x="0" y="93" width="1280" height="1" rx="0" fill="#c9c9c9"/>
+<text x="24" y="82" font-family="Inter" font-size="13" font-weight="400" fill="#6b6b6b">Periodo actual: 2026-2 · Último periodo concluido: 2026-1 · Fecha vigente: 3 nov 2026 (calculado con el catálogo, RNF-08)</text>
+</g>
+<g id="pestanas">
+<text x="36" y="124" font-family="Inter" font-size="15" font-weight="600" fill="#222222">Mis estudiantes</text>
+<rect x="24" y="134" width="145.5" height="3" rx="0" fill="#3d3d3d"/>
+<rect x="0" y="137" width="1280" height="1" rx="0" fill="#c9c9c9"/>
+</g>
+<text x="90" y="176" font-family="Inter" font-size="14" font-weight="600" fill="#3d3d3d">← Mis estudiantes</text>
+<text x="90" y="216" font-family="Inter" font-size="26" font-weight="700" fill="#222222">Diego Morales Sánchez</text>
+<text x="90" y="242" font-family="Inter" font-size="14" font-weight="400" fill="#6b6b6b">Matrícula 00260103 · Campus OAX · Computación · Ingreso 2025-1 · ACTIVO · Tutora: Lucía Herrera</text>
+<rect x="90" y="254" width="154.08" height="22" rx="11" fill="#ebebeb"/>
+<text x="99" y="269" font-family="Inter" font-size="12" font-weight="600" fill="#2e2e2e">Evaluación incompleta</text>
+<g id="situacion-actual">
+<rect x="90" y="292" width="1100" height="142" rx="8" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="106" y="322" font-family="Inter" font-size="17" font-weight="700" fill="#222222">Situación actual</text>
+<g id="regla-aplicada">
+<rect x="106" y="336" width="1068" height="84" rx="6" fill="#ebebeb"/>
+<text x="120" y="362" font-family="Inter" font-size="14" font-weight="700" fill="#2e2e2e">Evaluación incompleta (RN-06)</text>
+<text x="120" y="384" font-family="Inter" font-size="14" font-weight="400" fill="#2e2e2e">Falta el antecedente de 2026-1, el último periodo concluido. Promedio y reprobadas no se evalúan</text>
+<text x="120" y="406" font-family="Inter" font-size="14" font-weight="400" fill="#2e2e2e">y no se sustituyen con un periodo anterior. Inasistencias y acuerdos vencidos sí se evalúan: sin motivos.</text>
+</g>
+</g>
+<g id="antecedentes">
+<rect x="90" y="450" width="1100" height="201" rx="8" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="106" y="480" font-family="Inter" font-size="17" font-weight="700" fill="#222222">Antecedentes académicos</text>
+<text x="114" y="512" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Periodo</text>
+<text x="274" y="512" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Promedio</text>
+<text x="434" y="512" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Materias cursadas</text>
+<text x="634" y="512" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Materias reprobadas</text>
+<text x="834" y="512" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b"></text>
+<rect x="106" y="522" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="547" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2025-1</text>
+<text x="274" y="547" font-family="Inter" font-size="14" font-weight="400" fill="#222222">6.8</text>
+<text x="434" y="547" font-family="Inter" font-size="14" font-weight="400" fill="#222222">6</text>
+<text x="634" y="547" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2</text>
+<text x="834" y="547" font-family="Inter" font-size="14" font-weight="400" fill="#222222"></text>
+<rect x="106" y="561" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="585" font-family="Inter" font-size="14" font-weight="400" fill="#222222">2025-2</text>
+<text x="274" y="585" font-family="Inter" font-size="14" font-weight="400" fill="#222222">7.4</text>
+<text x="434" y="585" font-family="Inter" font-size="14" font-weight="400" fill="#222222">6</text>
+<text x="634" y="585" font-family="Inter" font-size="14" font-weight="400" fill="#222222">1</text>
+<text x="834" y="585" font-family="Inter" font-size="14" font-weight="400" fill="#222222"></text>
+<rect x="106" y="599" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+<text x="114" y="623" font-family="Inter" font-size="14" font-weight="600" fill="#2e2e2e">2026-1</text>
+<text x="274" y="623" font-family="Inter" font-size="14" font-weight="400" fill="#2e2e2e">Sin registro</text>
+<text x="434" y="623" font-family="Inter" font-size="14" font-weight="400" fill="#6b6b6b">—</text>
+<text x="634" y="623" font-family="Inter" font-size="14" font-weight="400" fill="#6b6b6b">—</text>
+<text x="834" y="623" font-family="Inter" font-size="14" font-weight="400" fill="#2e2e2e">Falta este antecedente</text>
+<rect x="106" y="637" width="1068" height="1" rx="0" fill="#c9c9c9"/>
+</g>
+<g id="indicadores">
+<rect x="90" y="667" width="1100" height="150" rx="8" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="106" y="697" font-family="Inter" font-size="17" font-weight="700" fill="#222222">Indicadores</text>
+<rect x="106.0" y="711" width="259.5" height="92" rx="8" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="118.0" y="735" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Evolución del promedio</text>
+<text x="118.0" y="765" font-family="Inter" font-size="18" font-weight="700" fill="#222222">+0.6</text>
+<text x="118.0" y="789" font-family="Inter" font-size="12" font-weight="400" fill="#6b6b6b">Compara 2025-1 → 2025-2</text>
+<rect x="375.5" y="711" width="259.5" height="92" rx="8" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="387.5" y="735" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Evolución de reprobadas</text>
+<text x="387.5" y="765" font-family="Inter" font-size="18" font-weight="700" fill="#222222">−1</text>
+<text x="387.5" y="789" font-family="Inter" font-size="12" font-weight="400" fill="#6b6b6b">Compara 2025-1 → 2025-2</text>
+<rect x="645.0" y="711" width="259.5" height="92" rx="8" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="657.0" y="735" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Asistencia (2026-2)</text>
+<text x="657.0" y="765" font-family="Inter" font-size="15" font-weight="700" fill="#222222">Sin sesiones celebradas</text>
+<text x="657.0" y="789" font-family="Inter" font-size="12" font-weight="400" fill="#6b6b6b">Sin datos, no es cero</text>
+<rect x="914.5" y="711" width="259.5" height="92" rx="8" fill="#ffffff" stroke="#c9c9c9"/>
+<text x="926.5" y="735" font-family="Inter" font-size="12" font-weight="600" fill="#6b6b6b">Cumplimiento de acuerdos</text>
+<text x="926.5" y="765" font-family="Inter" font-size="18" font-weight="700" fill="#222222">No aplica</text>
+<text x="926.5" y="789" font-family="Inter" font-size="12" font-weight="400" fill="#6b6b6b">Sin acuerdos vencidos</text>
+</g>
+</svg>

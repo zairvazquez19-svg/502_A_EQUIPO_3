@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<title>Importar CSV · importación completada</title>
+<rect id="fondo" x="0" y="0" width="1280" height="800" fill="#ffffff"/>
+<g id="encabezado">
+<rect x="0" y="0" width="1280" height="60" rx="0" fill="#333333"/>
+<text x="24" y="37" font-family="Balsamiq Sans" font-size="20" font-weight="700" fill="#ffffff">Seguimiento de Tutorías</text>
+<rect x="832" y="27" width="298" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="1148" y="14" width="108" height="32" rx="6" fill="#333333" stroke="#777777"/>
+<text x="1202" y="35" font-family="Balsamiq Sans" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Cerrar sesión</text>
+</g>
+<g id="barra-periodo">
+<rect x="0" y="60" width="1280" height="34" rx="0" fill="#ffffff"/>
+<rect x="0" y="93" width="1280" height="1" rx="0" fill="#555555"/>
+<rect x="24" y="74" width="818" height="7" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="pestanas">
+<rect x="36" y="115" width="86" height="8" rx="3" fill="#cfcfcf"/>
+<text x="149.8" y="124" font-family="Balsamiq Sans" font-size="15" font-weight="600" fill="#333333">Importar CSV</text>
+<rect x="137.8" y="134" width="121.2" height="3" rx="0" fill="#555555"/>
+<rect x="0" y="137" width="1280" height="1" rx="0" fill="#555555"/>
+</g>
+<text x="90" y="186" font-family="Balsamiq Sans" font-size="24" font-weight="700" fill="#333333">Importar CSV · Campus OAX</text>
+<g id="pasos-importacion">
+<rect x="90" y="208" width="203.20000000000002" height="34" rx="17" fill="#eeeeee" stroke="#555555"/>
+<rect x="98" y="215" width="20" height="20" rx="10" fill="#555555"/>
+<text x="108" y="230" font-family="Balsamiq Sans" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="126" y="230" font-family="Balsamiq Sans" font-size="14" font-weight="600" fill="#555555">Paso 1 · Estudiantes</text>
+<rect x="305.20000000000005" y="208" width="210.76000000000002" height="34" rx="17" fill="#ffffff" stroke="#555555"/>
+<rect x="313.20000000000005" y="215" width="20" height="20" rx="10" fill="#555555"/>
+<text x="323.20000000000005" y="230" font-family="Balsamiq Sans" font-size="12" font-weight="700" fill="#777777" text-anchor="middle">2</text>
+<text x="341.20000000000005" y="230" font-family="Balsamiq Sans" font-size="14" font-weight="600" fill="#777777">Paso 2 · Antecedentes</text>
+</g>
+<g id="mensaje-exito">
+<rect x="90" y="258" width="1100" height="62" rx="6" fill="#f2f2f2"/>
+<text x="104" y="284" font-family="Balsamiq Sans" font-size="14" font-weight="700" fill="#333333">Importación completada: 4 estudiantes incorporados en una sola operación.</text>
+<rect x="104" y="297" width="662" height="8" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="estudiantes-incorporados">
+<rect x="90" y="336" width="1100" height="323" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="106" y="366" font-family="Balsamiq Sans" font-size="17" font-weight="700" fill="#333333">Estudiantes incorporados</text>
+<text x="114" y="398" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Matrícula</text>
+<text x="244" y="398" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Nombre</text>
+<text x="484" y="398" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Ingreso</text>
+<text x="584" y="398" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Tutor</text>
+<text x="724" y="398" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Situación</text>
+<rect x="106" y="408" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="424" width="58" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="244" y="424" width="102" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="484" y="424" width="44" height="8" rx="3" fill="#cfcfcf"/>
+<text x="584" y="433" font-family="Balsamiq Sans" font-size="14" font-weight="400" fill="#333333">—</text>
+<rect x="724" y="417" width="167.04000000000002" height="22" rx="11" fill="#f2f2f2"/>
+<text x="733" y="432" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#333333">Pendiente de asignación</text>
+<rect x="106" y="447" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="462" width="58" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="244" y="462" width="73" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="484" y="462" width="44" height="8" rx="3" fill="#cfcfcf"/>
+<text x="584" y="471" font-family="Balsamiq Sans" font-size="14" font-weight="400" fill="#333333">—</text>
+<rect x="724" y="455" width="167.04000000000002" height="22" rx="11" fill="#f2f2f2"/>
+<text x="733" y="470" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#333333">Pendiente de asignación</text>
+<rect x="106" y="485" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="500" width="58" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="244" y="500" width="66" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="484" y="500" width="44" height="8" rx="3" fill="#cfcfcf"/>
+<text x="584" y="509" font-family="Balsamiq Sans" font-size="14" font-weight="400" fill="#333333">—</text>
+<rect x="724" y="493" width="167.04000000000002" height="22" rx="11" fill="#f2f2f2"/>
+<text x="733" y="508" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#333333">Pendiente de asignación</text>
+<rect x="106" y="523" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="538" width="58" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="244" y="538" width="66" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="484" y="538" width="44" height="8" rx="3" fill="#cfcfcf"/>
+<text x="584" y="547" font-family="Balsamiq Sans" font-size="14" font-weight="400" fill="#333333">—</text>
+<rect x="724" y="531" width="167.04000000000002" height="22" rx="11" fill="#f2f2f2"/>
+<text x="733" y="546" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#333333">Pendiente de asignación</text>
+<rect x="106" y="561" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="106" y="579" width="493" height="7" rx="3" fill="#cfcfcf"/>
+<g id="boton-paso-2">
+<rect x="106" y="605" width="335.8" height="36" rx="6" fill="#555555" stroke="#555555"/>
+<text x="120" y="628" font-family="Balsamiq Sans" font-size="15" font-weight="600" fill="#ffffff">Continuar con el paso 2 · Antecedentes</text>
+</g>
+</g>
+</svg>

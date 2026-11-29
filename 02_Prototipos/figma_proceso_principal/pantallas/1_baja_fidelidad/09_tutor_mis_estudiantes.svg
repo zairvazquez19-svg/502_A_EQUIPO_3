@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<title>Tutora · Mis estudiantes</title>
+<rect id="fondo" x="0" y="0" width="1280" height="800" fill="#ffffff"/>
+<g id="encabezado">
+<rect x="0" y="0" width="1280" height="60" rx="0" fill="#333333"/>
+<text x="24" y="37" font-family="Balsamiq Sans" font-size="20" font-weight="700" fill="#ffffff">Seguimiento de Tutorías</text>
+<rect x="926" y="27" width="204" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="1148" y="14" width="108" height="32" rx="6" fill="#333333" stroke="#777777"/>
+<text x="1202" y="35" font-family="Balsamiq Sans" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Cerrar sesión</text>
+</g>
+<g id="barra-periodo">
+<rect x="0" y="60" width="1280" height="34" rx="0" fill="#ffffff"/>
+<rect x="0" y="93" width="1280" height="1" rx="0" fill="#555555"/>
+<rect x="24" y="74" width="818" height="7" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="pestanas">
+<text x="36" y="124" font-family="Balsamiq Sans" font-size="15" font-weight="600" fill="#333333">Mis estudiantes</text>
+<rect x="24" y="134" width="145.5" height="3" rx="0" fill="#555555"/>
+<rect x="0" y="137" width="1280" height="1" rx="0" fill="#555555"/>
+</g>
+<text x="90" y="186" font-family="Balsamiq Sans" font-size="24" font-weight="700" fill="#333333">Mis estudiantes</text>
+<rect x="90" y="203" width="415" height="8" rx="3" fill="#cfcfcf"/>
+<g id="tabla-mis-estudiantes">
+<rect x="90" y="234" width="1100" height="211" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="114" y="268" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Matrícula</text>
+<text x="224" y="268" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Nombre</text>
+<text x="434" y="268" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Situación</text>
+<text x="764" y="268" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Motivos</text>
+<rect x="106" y="278" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="294" width="58" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="224" y="294" width="153" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="434" y="287" width="257.76" height="22" rx="11" fill="#f2f2f2"/>
+<text x="443" y="302" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#333333">Evaluación académica aún no aplicable</text>
+<text x="764" y="303" font-family="Balsamiq Sans" font-size="14" font-weight="400" fill="#777777">—</text>
+<rect x="106" y="317" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="332" width="58" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="224" y="332" width="153" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="434" y="325" width="154.08" height="22" rx="11" fill="#f2f2f2"/>
+<text x="443" y="340" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#333333">Evaluación incompleta</text>
+<text x="764" y="341" font-family="Balsamiq Sans" font-size="14" font-weight="400" fill="#777777">—</text>
+<rect x="106" y="355" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="370" width="58" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="224" y="370" width="116" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="434" y="363" width="128.16000000000003" height="22" rx="11" fill="#f2f2f2"/>
+<text x="443" y="378" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#333333">Requiere atención</text>
+<rect x="764" y="370" width="248" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="106" y="393" width="1068" height="1" rx="0" fill="#555555"/>
+<text x="114" y="417" font-family="Balsamiq Sans" font-size="14" font-weight="400" fill="#333333"></text>
+<text x="224" y="417" font-family="Balsamiq Sans" font-size="14" font-weight="400" fill="#333333"></text>
+<text x="434" y="417" font-family="Balsamiq Sans" font-size="14" font-weight="400" fill="#333333"></text>
+<rect x="764" y="408" width="328" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="106" y="431" width="1068" height="1" rx="0" fill="#555555"/>
+</g>
+<g id="abrir-por-matricula">
+<rect x="90" y="461" width="1100" height="114" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="106" y="491" font-family="Balsamiq Sans" font-size="17" font-weight="700" fill="#333333">Abrir expediente por matrícula</text>
+<g id="campo-matricula">
+<rect x="106" y="506" width="56" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="106" y="519" width="300" height="36" rx="6" fill="#ffffff" stroke="#555555"/>
+<rect x="116" y="533" width="62" height="8" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="boton-abrir-expediente">
+<rect x="420" y="519" width="157.60000000000002" height="36" rx="6" fill="#555555" stroke="#555555"/>
+<text x="434" y="542" font-family="Balsamiq Sans" font-size="15" font-weight="600" fill="#ffffff">Abrir expediente</text>
+</g>
+</g>
+</svg>

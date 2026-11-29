@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<title>Expediente · evaluación aún no aplicable (RN-07)</title>
+<rect id="fondo" x="0" y="0" width="1280" height="800" fill="#ffffff"/>
+<g id="encabezado">
+<rect x="0" y="0" width="1280" height="60" rx="0" fill="#333333"/>
+<text x="24" y="37" font-family="Balsamiq Sans" font-size="20" font-weight="700" fill="#ffffff">Seguimiento de Tutorías</text>
+<rect x="926" y="27" width="204" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="1148" y="14" width="108" height="32" rx="6" fill="#333333" stroke="#777777"/>
+<text x="1202" y="35" font-family="Balsamiq Sans" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Cerrar sesión</text>
+</g>
+<g id="barra-periodo">
+<rect x="0" y="60" width="1280" height="34" rx="0" fill="#ffffff"/>
+<rect x="0" y="93" width="1280" height="1" rx="0" fill="#555555"/>
+<rect x="24" y="74" width="818" height="7" rx="3" fill="#cfcfcf"/>
+</g>
+<g id="pestanas">
+<text x="36" y="124" font-family="Balsamiq Sans" font-size="15" font-weight="600" fill="#333333">Mis estudiantes</text>
+<rect x="24" y="134" width="145.5" height="3" rx="0" fill="#555555"/>
+<rect x="0" y="137" width="1280" height="1" rx="0" fill="#555555"/>
+</g>
+<text x="90" y="176" font-family="Balsamiq Sans" font-size="14" font-weight="600" fill="#555555">← Mis estudiantes</text>
+<text x="90" y="216" font-family="Balsamiq Sans" font-size="26" font-weight="700" fill="#333333">Gabriela Ramos Torres</text>
+<rect x="90" y="233" width="692" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="90" y="254" width="257.76" height="22" rx="11" fill="#f2f2f2"/>
+<text x="99" y="269" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#333333">Evaluación académica aún no aplicable</text>
+<g id="situacion-actual">
+<rect x="90" y="292" width="1100" height="142" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="106" y="322" font-family="Balsamiq Sans" font-size="17" font-weight="700" fill="#333333">Situación actual</text>
+<g id="regla-aplicada">
+<rect x="106" y="336" width="1068" height="84" rx="6" fill="#f2f2f2"/>
+<text x="120" y="362" font-family="Balsamiq Sans" font-size="14" font-weight="700" fill="#333333">Evaluación académica aún no aplicable (RN-07)</text>
+<rect x="120" y="375" width="655" height="8" rx="3" fill="#cfcfcf"/>
+<rect x="120" y="397" width="721" height="8" rx="3" fill="#cfcfcf"/>
+</g>
+</g>
+<g id="antecedentes">
+<rect x="90" y="450" width="1100" height="125" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="106" y="480" font-family="Balsamiq Sans" font-size="17" font-weight="700" fill="#333333">Antecedentes académicos</text>
+<text x="114" y="512" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Periodo</text>
+<text x="274" y="512" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Promedio</text>
+<text x="434" y="512" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Materias cursadas</text>
+<text x="634" y="512" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Materias reprobadas</text>
+<text x="834" y="512" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777"></text>
+<rect x="106" y="522" width="1068" height="1" rx="0" fill="#555555"/>
+<rect x="114" y="538" width="240" height="8" rx="3" fill="#cfcfcf"/>
+<text x="274" y="547" font-family="Balsamiq Sans" font-size="14" font-weight="400" fill="#333333"></text>
+<text x="434" y="547" font-family="Balsamiq Sans" font-size="14" font-weight="400" fill="#333333"></text>
+<text x="634" y="547" font-family="Balsamiq Sans" font-size="14" font-weight="400" fill="#333333"></text>
+<text x="834" y="547" font-family="Balsamiq Sans" font-size="14" font-weight="400" fill="#333333"></text>
+<rect x="106" y="561" width="1068" height="1" rx="0" fill="#555555"/>
+</g>
+<g id="indicadores">
+<rect x="90" y="591" width="1100" height="150" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="106" y="621" font-family="Balsamiq Sans" font-size="17" font-weight="700" fill="#333333">Indicadores</text>
+<rect x="106.0" y="635" width="259.5" height="92" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="118.0" y="659" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Evolución del promedio</text>
+<text x="118.0" y="689" font-family="Balsamiq Sans" font-size="15" font-weight="700" fill="#333333">Sin información suficiente</text>
+<rect x="118" y="706" width="131" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="375.5" y="635" width="259.5" height="92" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="387.5" y="659" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Evolución de reprobadas</text>
+<text x="387.5" y="689" font-family="Balsamiq Sans" font-size="15" font-weight="700" fill="#333333">Sin información suficiente</text>
+<rect x="388" y="706" width="131" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="645.0" y="635" width="259.5" height="92" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="657.0" y="659" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Asistencia (2026-2)</text>
+<text x="657.0" y="689" font-family="Balsamiq Sans" font-size="15" font-weight="700" fill="#333333">Sin sesiones celebradas</text>
+<rect x="657" y="706" width="131" height="7" rx="3" fill="#cfcfcf"/>
+<rect x="914.5" y="635" width="259.5" height="92" rx="8" fill="#ffffff" stroke="#555555"/>
+<text x="926.5" y="659" font-family="Balsamiq Sans" font-size="12" font-weight="600" fill="#777777">Cumplimiento de acuerdos</text>
+<text x="926.5" y="689" font-family="Balsamiq Sans" font-size="18" font-weight="700" fill="#333333">No aplica</text>
+<rect x="926" y="706" width="131" height="7" rx="3" fill="#cfcfcf"/>
+</g>
+</svg>
