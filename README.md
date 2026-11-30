@@ -19,7 +19,7 @@ Hay cuatro roles: estudiante, tutor, coordinación de campus y coordinación nac
 | E1 · Requerimientos | SRS, evidencia de entrevistas, método y métricas, plan y minuta de alcance, más el prototipo v2. El cliente aprobó el alcance el 3 nov 2026. | Entregada |
 | Prototipo v3 | Corrige los errores del v2, completa lo que faltaba frente al SRS y comprueba por sí mismo los 15 criterios de aceptación (CA-01 a CA-15). | **Listo para revisión del cliente** |
 | E2 · Prototipos del proceso principal | 13 pantallas en baja, media y alta fidelidad (Figma), descripción de procesos, fallas y problemas identificados, en [`03_Entrega_E2/1_Prototipos_y_Procesos.pdf`](03_Entrega_E2/1_Prototipos_y_Procesos.pdf). | **Listo para revisión de la clienta** (29 nov 2026) |
-| E3 · «3. Construir y validar» | Prototipo Figma en alta fidelidad del proceso principal (5 tareas, 16 pantallas), con el v3 como aplicación parcial; historial de versiones con *tags*; pruebas, revisión con la clienta, SRS actualizado y registro de cambios y uso de IA. Se trabaja en `main`. | **En curso** (límite: 30 nov 2026) |
+| E3 · «3. Construir y validar» | Prototipo Figma en alta fidelidad del proceso principal (5 tareas, 15 pantallas y portada), con el v3 como aplicación parcial; historial de versiones con *tags*; pruebas, revisión con la clienta, SRS actualizado y registro de cambios y uso de IA. Se trabaja en `main`. | **En curso** (límite: 30 nov 2026) |
 | E2 · Servidor | NestJS + PostgreSQL: cuentas de prueba, permisos en la API, importación transaccional, evidencia de accesos rechazados y persistencia tras reinicio. Después: acta de aceptación y SRS v1.4. | Siguiente paso |
 | E3 a E5 | Asignación y reglas · reportes y bitácora · pruebas de aceptación y documentación de uso. | Pendiente |
 
@@ -43,7 +43,7 @@ El cliente aprobó el alcance, pero **no ha respondido** a la confirmación por 
 
 ### 29 nov 2026 · E3: prototipo Figma en alta fidelidad e historial de versiones
 
-- **Prototipo Figma en alta fidelidad** del proceso principal «Alta y seguimiento de un estudiante»: 5 tareas y 16 pantallas navegables. Cada pantalla trae una ficha con la pantalla, el rol, el requisito y el criterio de aceptación. Sustituye a las 3 fidelidades de E2. Ver [`02_Prototipos/figma_alta_fidelidad/`](02_Prototipos/figma_alta_fidelidad/).
+- **Prototipo Figma en alta fidelidad** del proceso principal «Alta y seguimiento de un estudiante»: 5 tareas y 15 pantallas navegables, más una portada; también en PDF. Cada pantalla trae una ficha con la pantalla, el rol, el requisito y el criterio de aceptación. Sustituye a las 3 fidelidades de E2. Ver [`02_Prototipos/figma_alta_fidelidad/`](02_Prototipos/figma_alta_fidelidad/).
 - **Versiones marcadas con tags** (`v1.0-E1` a `v5.0-E3-figma`) y un documento con lo que cambió en cada commit: [`04_Entrega_E3/HISTORIAL_DE_VERSIONES.md`](04_Entrega_E3/HISTORIAL_DE_VERSIONES.md).
 
 ### 29 nov 2026 · Prototipos E2 del proceso principal

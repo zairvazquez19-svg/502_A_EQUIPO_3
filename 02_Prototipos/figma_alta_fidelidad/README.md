@@ -3,7 +3,7 @@
 **Sistema de Seguimiento de Tutorías · Entrega «3. Construir y validar» · 29 nov 2026**
 
 - **Archivo de Figma:** <https://www.figma.com/design/yr6CiT60vetUCcyweKJ6Ee>
-- **Proceso principal:** «Alta y seguimiento de un estudiante». Son 5 tareas, 16 pantallas y una portada.
+- **Proceso principal:** «Alta y seguimiento de un estudiante». Son 5 tareas, 15 pantallas y una portada. También está en PDF: [`Prototipo_alta_fidelidad.pdf`](Prototipo_alta_fidelidad.pdf).
 - **Fidelidad:** solo alta. Reemplaza a la carpeta [`../figma_proceso_principal/`](../figma_proceso_principal/), que tenía baja, media y alta fidelidad.
 - **Fuente de textos y datos:** el prototipo HTML [`../v3_actual/prototipo_v3.html`](../v3_actual/prototipo_v3.html), que es la aplicación parcial. Los textos se copiaron del v3 ejecutándolo en el navegador, así que las pantallas coinciden con la aplicación.
 
@@ -51,11 +51,12 @@ Cada pantalla empieza con una **Ficha de pantalla** (la banda morada). Indica el
   - variables de color iguales a las del CSS del v3 (`--ink`, `--ac`, etc.);
   - estilos de texto en Bitter, Figtree y JetBrains Mono.
 
-## Imágenes exportadas
+## Exportación
 
-[`pantallas/`](pantallas/) tiene por ahora 3 de las 17 imágenes: P0, P1.3 y P2.2. Se acabó el límite de llamadas a Figma del plan Starter.
+- **[`Prototipo_alta_fidelidad.pdf`](Prototipo_alta_fidelidad.pdf):** las 16 páginas del prototipo (portada y P1.1 a P5.3), una por página, exportadas desde Figma. Sirve para revisarlo sin abrir Figma.
+- **[`pantallas/`](pantallas/):** imágenes PNG sueltas de P0, P1.3 y P2.2.
 
-**Pendiente:** exportar las demás desde Figma. Selecciona todos los frames de la página → Export → PNG 1x, y guárdalos aquí con el nombre `Pn.n_nombre.png`.
+**Fe de erratas:** la portada dice «16 pantallas». Son **15 pantallas más la portada** (16 frames).
 
 ## Problema detectado al capturar los textos del v3
 
