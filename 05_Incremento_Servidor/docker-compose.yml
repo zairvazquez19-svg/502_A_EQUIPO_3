@@ -19,6 +19,20 @@ services:
       timeout: 3s
       retries: 30
 
+  api:
+    build: ./servidor
+    environment:
+      DATABASE_URL: postgres://tutorias:tutorias@db:5432/tutorias
+      JWT_SECRETO: ${JWT_SECRETO:-secreto-de-desarrollo-cambiar}
+      # Fecha de referencia de la evidencia (RNF-08). Quitar para usar la fecha vigente.
+      FECHA_REFERENCIA: ${FECHA_REFERENCIA:-2026-11-03T12:00}
+      PUERTO: "3000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   tutorias_datos:
     name: tutorias_datos

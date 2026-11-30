@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ComunModule } from './alcance/comun.module';
-import { AsignacionesController } from './asignaciones/asignaciones.controller';
+import { AsignacionesController, TutoresController } from './asignaciones/asignaciones.controller';
 import { AsignacionesService } from './asignaciones/asignaciones.service';
 import { AuthModule } from './auth/auth.module';
 import { EstudiantesController } from './estudiantes/estudiantes.controller';
@@ -9,10 +9,11 @@ import { ImportacionesController } from './importaciones/importaciones.controlle
 import { ImportacionesService } from './importaciones/importaciones.service';
 import { SeguimientoController } from './seguimiento/seguimiento.controller';
 import { SeguimientoService } from './seguimiento/seguimiento.service';
+import { SaludController } from './salud.controller';
 
 @Module({
   imports: [ComunModule, AuthModule],
-  controllers: [EstudiantesController, ImportacionesController, AsignacionesController, SeguimientoController],
+  controllers: [EstudiantesController, ImportacionesController, AsignacionesController, TutoresController, SeguimientoController, SaludController],
   providers: [EstudiantesService, ImportacionesService, AsignacionesService, SeguimientoService],
 })
 export class AppModule {}
