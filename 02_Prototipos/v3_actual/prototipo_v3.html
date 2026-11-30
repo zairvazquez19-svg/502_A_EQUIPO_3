@@ -410,12 +410,12 @@
 
         /* ---------- Bitácora (solo inserción) ---------- */
         function actor() { return role === 'cc' ? 'Coord. ' + ctx : role === 'tut' ? tn(ctx) : role === 'est' ? 'Estudiante ' + ctx : 'Coord. nacional' }
-        function log(x, o = {}) { LOG.unshift({ t: T + ' ' + new Date().toTimeString().slice(0, 5), w: actor(), c: o.c || '*', x, orig: o.orig || '', antes: o.antes || '', desp: o.desp || '', mot: o.mot || '' }) }
+        function log(x, o = {}) { LOG.unshift({ t: NOW.replace('T', ' '), w: actor(), c: o.c || '*', x, orig: o.orig || '', antes: o.antes || '', desp: o.desp || '', mot: o.mot || '' }) }
 
         /* ---------- Acciones (devuelven '' si todo bien, o el mensaje de error) ---------- */
         function doAssign(s, n, m) {
             m = (m || '').trim(); if (role !== 'cc' || s.c !== ctx) return 'Solo la coordinación de la sede asigna tutores.'; if (!act(s)) return 'Solo se asigna tutor a estudiantes activos.';
-            if (!n) return 'No hay otro tutor disponible en esta sede.'; if (n === s.t) return 'Ese tutor ya es el tutor activo.'; if (!m) return 'El motivo es obligatorio.';
+            if (!n) return 'No hay otro tutor disponible en esta sede.'; if (!TUT[n] || TUT[n][1] !== s.c) return 'El tutor debe ser de la misma sede que el estudiante.'; if (n === s.t) return 'Ese tutor ya es el tutor activo.'; if (!m) return 'El motivo es obligatorio.';
             const prev = s.t, h = s.hist.find(x => !x.fin); if (h) h.fin = T; s.hist.push({ t: n, ini: T, fin: null, mot: m, by: actor() }); s.t = n;
             log(`${prev ? 'Cambio' : 'Asignación'} de tutor de ${s.n}`, { c: s.c, antes: prev ? tn(prev) : 'sin tutor', desp: tn(n), mot: m }); return ''
         }
@@ -462,13 +462,23 @@
         const cntE = c => S.filter(s => s.c === c).length;
         const cntA = c => S.filter(s => s.c === c).reduce((n, s) => n + Object.keys(s.h).length, 0);
         function lines(t) { return String(t || '').split('\n').map(x => x.replace(/\r$/, '')).filter(x => x.trim()) }
+        // Separa una línea CSV respetando campos entre comillas ("López, Ana") y comillas dobles escapadas ("").
+        function cells(l) {
+            const c = []; let v = '', q = false;
+            for (let i = 0; i < l.length; i++) {
+                const ch = l[i];
+                if (q) { if (ch === '"' && l[i + 1] === '"') { v += '"'; i++ } else if (ch === '"') q = false; else v += ch }
+                else if (ch === '"' && !v.trim()) { v = ''; q = true } else if (ch === ',') { c.push(v.trim()); v = '' } else v += ch
+            }
+            c.push(v.trim()); return c
+        }
         function campusErr(E, f, cp, camp) { if (cp && !CAMP.includes(cp)) E.push([f, 'campus', 'Campus desconocido']); else if (cp && cp !== camp) E.push([f, 'campus', 'Campus de otra sede: solo se importa la propia']); }
         function validateStu(text, camp) {
             const L = lines(text), E = [], seen = {}, rows = [];
             if (L.length < 2) return { E: [[1, 'archivo', 'El archivo está vacío o no tiene filas']], rows };
             if (L[0].trim() !== HE) E.push([1, 'encabezado', 'Encabezados distintos a los acordados: ' + HE]);
             L.slice(1).forEach((l, i) => {
-                const f = i + 2, c = l.split(',').map(x => x.trim()); if (c.length !== 7) return E.push([f, 'columnas', 'Se esperaban 7 columnas y hay ' + c.length]);
+                const f = i + 2, c = cells(l); if (c.length !== 7) return E.push([f, 'columnas', 'Se esperaban 7 columnas y hay ' + c.length]);
                 const [cp, m, n, em, pg, pi, es] = c, nm = HE.split(','); c.forEach((v, k) => { if (!v) E.push([f, nm[k], 'Campo vacío']) });
                 campusErr(E, f, cp, camp);
                 if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) E.push([f, 'correo_institucional', 'Correo inválido']);
@@ -484,11 +494,12 @@
             if (L.length < 2) return { E: [[1, 'archivo', 'El archivo está vacío o no tiene filas']], rows };
             if (L[0].trim() !== HA) E.push([1, 'encabezado', 'Encabezados distintos a los acordados: ' + HA]);
             L.slice(1).forEach((l, i) => {
-                const f = i + 2, c = l.split(',').map(x => x.trim());
+                const f = i + 2, c = cells(l);
                 if (c.length !== 6) return E.push([f, 'columnas', `Se esperaban 6 columnas y hay ${c.length}. Si el promedio usa coma decimal, cámbiala por punto`]);
                 const [cp, m, pi, pr, cu, re] = c, nm = HA.split(','); c.forEach((v, k) => { if (!v) E.push([f, nm[k], 'Campo vacío']) });
                 campusErr(E, f, cp, camp);
                 if (pi && !P.includes(pi)) E.push([f, 'periodo', `Periodo fuera del catálogo (${P[0]} a ${P[P.length - 1]})`]);
+                else if (pi && !CONC.includes(pi)) E.push([f, 'periodo', `El periodo ${pi} aún no concluye: solo se importan antecedentes de periodos concluidos (${CONC[0]} a ${LC})`]);
                 if (pr) { if (!/^\d+(\.\d+)?$/.test(pr)) E.push([f, 'promedio', 'Promedio no numérico (usa punto decimal)']); else if (+pr < 0 || +pr > 10) E.push([f, 'promedio', 'Promedio fuera de 0 a 10']) }
                 const ci = /^\d+$/.test(cu), ri = /^\d+$/.test(re);
                 if (cu && !ci) E.push([f, 'materias_cursadas', 'Debe ser un número entero']); else if (cu && +cu < 1) E.push([f, 'materias_cursadas', 'Materias cursadas menor que 1']);

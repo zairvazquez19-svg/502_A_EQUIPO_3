@@ -3,8 +3,9 @@
 **Sistema de Seguimiento de Tutorías · Equipo 3 (502 A) · Entrega «3. Construir y validar» · 29 nov 2026**
 
 - **Qué se probó:** la aplicación parcial [`prototipo_v3.html`](../../02_Prototipos/v3_actual/prototipo_v3.html), en las 5 tareas del proceso principal «Alta y seguimiento de un estudiante».
-- **Resultado:** **33 de 38 casos pasan.** Además, la verificación integrada del v3 pasa sus **15 de 15** criterios de aceptación (CA-01 a CA-15).
+- **Primera ejecución:** **33 de 38 casos pasaron.** La verificación integrada del v3 pasó sus **15 de 15** criterios de aceptación (CA-01 a CA-15).
 - **Problemas encontrados:** 5, todos en pruebas exploratorias (casos límite que el SRS no detalla). Uno es de severidad alta. Además se registran 3 limitaciones conocidas de esta versión parcial.
+- **Después de corregir:** se corrigieron 4 problemas (P-01, P-02, P-04 y P-05) y se agregó un caso para el lector de CSV nuevo (PR-39). Ahora pasan **38 de 39 casos** y siguen los 15 de 15 CA. El único caso que falla es PR-31 (P-03), que depende de una decisión de la clienta.
 
 ## 1. Cómo se hicieron las pruebas
 
@@ -16,7 +17,7 @@ node 04_Entrega_E3/pruebas/ejecutar_pruebas.mjs   # desde la raíz del repositor
 
 | Archivo | Contenido |
 |---|---|
-| [`casos.mjs`](casos.mjs) | Los 38 casos: tarea, tipo, requisito, pasos, resultado esperado y cómo se comprueba |
+| [`casos.mjs`](casos.mjs) | Los 39 casos: tarea, tipo, requisito, pasos, resultado esperado y cómo se comprueba |
 | [`ejecutar_pruebas.mjs`](ejecutar_pruebas.mjs) | El ejecutor |
 | [`resultados.md`](resultados.md) | Tabla completa de la última ejecución, con lo esperado frente a lo obtenido en cada caso |
 | [`resultados.json`](resultados.json) | Los mismos resultados en formato de datos |
@@ -31,23 +32,25 @@ Los datos son los ficticios del prototipo, con fecha de prueba 3 nov 2026 a las 
 
 ## 2. Resumen de resultados
 
-| Tarea | Casos | Pasan | Fallan |
-|---|---|---|---|
-| T1 · Importar estudiantes desde CSV | 8 | 7 | 1 (PR-07) |
-| T2 · Importar antecedentes académicos | 6 | 5 | 1 (PR-14) |
-| T3 · Asignar tutor | 7 | 6 | 1 (PR-21) |
-| T4 · Registrar sesión y acuerdo | 10 | 9 | 1 (PR-31) |
-| T5 · Consultar el expediente | 6 | 6 | 0 |
-| Transversal (bitácora) | 1 | 0 | 1 (PR-38) |
-| **Total** | **38** | **33** | **5** |
-
-| Tipo | Casos | Pasan |
+| Tarea | 1.ª ejecución (38 casos) | Tras corregir (39 casos) |
 |---|---|---|
-| Funcional | 14 | 14 |
-| Validación | 16 | 16 |
-| Exploratoria | 8 | 3 |
+| T1 · Importar estudiantes desde CSV | 7 de 8 (falla PR-07) | 9 de 9 (se agrega PR-39) |
+| T2 · Importar antecedentes académicos | 5 de 6 (falla PR-14) | 6 de 6 |
+| T3 · Asignar tutor | 6 de 7 (falla PR-21) | 7 de 7 |
+| T4 · Registrar sesión y acuerdo | 9 de 10 (falla PR-31) | 9 de 10 (PR-31: decisión de la clienta) |
+| T5 · Consultar el expediente | 6 de 6 | 6 de 6 |
+| Transversal (bitácora) | 0 de 1 (falla PR-38) | 1 de 1 |
+| **Total** | **33 de 38** | **38 de 39** |
 
-**Lectura:** el proceso principal funciona completo. Todo camino válido termina bien y toda acción inválida que pide el SRS se rechaza con un mensaje que explica cómo corregirla. Los problemas aparecen solo en casos límite que el SRS no detalla.
+| Tipo | 1.ª ejecución | Tras corregir |
+|---|---|---|
+| Funcional | 14 de 14 | 14 de 14 |
+| Validación | 16 de 16 | 17 de 17 |
+| Exploratoria | 3 de 8 | 7 de 8 |
+
+**Lectura:** el proceso principal funciona completo. Todo camino válido termina bien y toda acción inválida que pide el SRS se rechaza con un mensaje que explica cómo corregirla. Los problemas aparecieron solo en casos límite que el SRS no detalla.
+
+La tabla siguiente muestra el resultado de la **primera ejecución**. El estado de cada problema después de corregir está en la sección 3.
 
 ### Casos por tarea
 
@@ -61,6 +64,7 @@ Los datos son los ficticios del prototipo, con fecha de prueba 3 nov 2026 a las 
 | PR-06 | T1 | Archivo de Excel con BOM y CRLF: aceptado | RF-IMP-02 | Pasa |
 | PR-07 | T1 | Nombre con coma entre comillas | RF-IMP-02 | **Falla → P-04** |
 | PR-08 | T1 | 900 estudiantes: importados y listados en 5 ms | RNF-06 | Pasa |
+| PR-39 | T1 | Comillas escapadas y campo vacío entre comillas (agregado al corregir P-04) | RF-IMP-02, 04 | Pasa (2.ª ejecución) |
 | PR-09 | T2 | CSV de antecedentes con errores: 7 errores; 13 → 13 | RF-IMP-04, 05, 07 · CA-03 | Pasa |
 | PR-10 | T2 | Antecedentes corregidos: 13 → 17; Mario con evaluación incompleta | RF-IMP-08, RN-06 · CA-04 | Pasa |
 | PR-11 | T2 | Antecedentes antes que estudiantes: rechazado | RF-IMP-05 | Pasa |
@@ -94,13 +98,13 @@ Los datos son los ficticios del prototipo, con fecha de prueba 3 nov 2026 a las 
 
 ## 3. Problemas identificados
 
-| ID | Severidad | Problema | Caso | Dónde está | Propuesta | Estado |
+| ID | Severidad | Problema | Caso | Causa | Corrección | Estado |
 |---|---|---|---|---|---|---|
-| **P-01** | **Alta** | **Se acepta un antecedente del periodo en curso.** Se importó un antecedente de 2026-2 aunque ese periodo termina el 31 ene 2027. Cuando 2026-2 concluya, el antecedente real se rechazará como «ya existe», porque RF-IMP-06 prohíbe sobrescribir. El dato prematuro quedaría fijo. | PR-14 | `validateAnt`: el periodo solo se compara contra el catálogo completo, sin excluir el periodo actual | Aceptar solo periodos concluidos (`CONC`) y mostrar «El periodo aún no concluye». | Abierto |
-| P-02 | Media | **La regla «tutor de la misma sede» solo existe en la interfaz.** La lista de tutores solo ofrece los de la sede, pero `doAssign` acepta un tutor de otra sede si se le llama directamente (se asignó Elena Vargas, de PUE, a una estudiante de OAX). Con el servidor (RNF-01: cada endpoint valida rol y alcance), esto sería una falla de permisos. | PR-21 | `doAssign` valida la sede del estudiante, pero no la del tutor | Agregar en `doAssign` la condición `TUT[n][1] === s.c` y repetirla en la API. | Abierto |
-| P-03 | Baja | **Se puede registrar un acuerdo con fecha límite ya pasada.** Por RN-04, el estudiante pasa en ese momento a «Requiere atención» por un acuerdo que nunca estuvo vigente. | PR-31 | `doAcu` solo exige que haya fecha | Pedir confirmación cuando la fecha sea anterior a hoy, o rechazarla. **Decisión de la clienta:** ¿se permiten acuerdos retroactivos? | Por decidir con la clienta |
-| P-04 | Baja | **No acepta campos entre comillas del estándar CSV.** Un nombre como `"López, Ana María"`, que Excel exporta así, se rechaza con «Se esperaban 7 columnas y hay 8». | PR-07 | `validateStu` y `validateAnt` separan cada línea con `split(',')` | Usar un lector de CSV que respete comillas, o documentar en el formato que los campos no llevan comas. | Abierto |
-| P-05 | Baja | **La hora de la bitácora no sale de la fecha vigente del sistema.** La fecha es la de prueba (3 nov), pero la hora es la del reloj real (por ejemplo, 22:41), así que un registro puede quedar después de «ahora» (12:00). Solo falla si se prueba después del mediodía. | PR-38 | `log` arma la marca de tiempo con `T` y `new Date()` | Tomar fecha y hora de la misma fuente (`NOW`). | Abierto |
+| **P-01** | **Alta** | **Se aceptaba un antecedente del periodo en curso.** Se importó un antecedente de 2026-2 aunque ese periodo termina el 31 ene 2027. Cuando 2026-2 concluyera, el antecedente real se rechazaría como «ya existe», porque RF-IMP-06 prohíbe sobrescribir, y el dato prematuro quedaría fijo. | PR-14 | `validateAnt` solo comparaba el periodo contra el catálogo completo, sin excluir el periodo actual | `validateAnt` acepta solo periodos concluidos (`CONC`) y rechaza con «El periodo 2026-2 aún no concluye: solo se importan antecedentes de periodos concluidos (2025-1 a 2026-1)». | **Corregido**: PR-14 pasa |
+| P-02 | Media | **La regla «tutor de la misma sede» solo existía en la interfaz.** La lista de tutores solo ofrece los de la sede, pero `doAssign` aceptaba un tutor de otra sede si se le llamaba directamente (se asignó Elena Vargas, de PUE, a una estudiante de OAX). Con el servidor (RNF-01: cada endpoint valida rol y alcance), esto sería una falla de permisos. | PR-21 | `doAssign` validaba la sede del estudiante, pero no la del tutor | `doAssign` rechaza con «El tutor debe ser de la misma sede que el estudiante.». La misma regla deberá ir en la API. | **Corregido**: PR-21 pasa |
+| P-03 | Baja | **Se puede registrar un acuerdo con fecha límite ya pasada.** Por RN-04, el estudiante pasa en ese momento a «Requiere atención» por un acuerdo que nunca estuvo vigente. | PR-31 | `doAcu` solo exige que haya fecha | Pedir confirmación cuando la fecha sea anterior a hoy, o rechazarla. **Decisión de la clienta:** ¿se permiten acuerdos retroactivos? | **Por decidir con la clienta** |
+| P-04 | Baja | **No aceptaba campos entre comillas del estándar CSV.** Un nombre como `"López, Ana María"`, que Excel exporta así, se rechazaba con «Se esperaban 7 columnas y hay 8». | PR-07 | `validateStu` y `validateAnt` separaban cada línea con `split(',')` | Nueva función `cells()` que respeta comillas y comillas dobles escapadas (`""`), usada por los dos validadores. Nuevo caso PR-39. | **Corregido**: PR-07 y PR-39 pasan |
+| P-05 | Baja | **La hora de la bitácora no salía de la fecha vigente del sistema.** La fecha era la de prueba (3 nov), pero la hora era la del reloj real (por ejemplo, 22:41), así que un registro podía quedar después de «ahora» (12:00). | PR-38 | `log` armaba la marca de tiempo con `T` y `new Date()` | `log` toma fecha y hora de `NOW`, la misma fuente que el resto del sistema. | **Corregido**: PR-38 pasa |
 
 ## 4. Limitaciones conocidas de la aplicación parcial
 
@@ -114,5 +118,6 @@ No son fallas de las pruebas: son partes del SRS que esta versión todavía no c
 
 ## 5. Siguiente paso
 
-- Presentar los problemas P-01 a P-05 a la clienta en la revisión (evidencia 5). P-03 requiere su decisión.
-- Las correcciones que se aprueben se registran en el registro de cambios (evidencia 6). Después se vuelve a ejecutar esta batería para confirmar que los 38 casos pasen.
+- En la revisión con la clienta (evidencia 5), presentar los problemas encontrados, las 4 correcciones y la decisión pendiente de P-03.
+- Las correcciones están en el registro de cambios del v3 ([`CAMBIOS_v3.md`](../../02_Prototipos/v3_actual/CAMBIOS_v3.md)) y formarán parte de la evidencia 6.
+- Cuando la clienta decida P-03, se ajustan PR-31 y `doAcu`, y se vuelve a ejecutar la batería.

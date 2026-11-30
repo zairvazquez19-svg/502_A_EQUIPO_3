@@ -1,9 +1,9 @@
 {
-  "fecha": "2026-11-30T04:41:37.501Z",
+  "fecha": "2026-11-30T05:45:13.220Z",
   "aplicacion": "02_Prototipos/v3_actual/prototipo_v3.html",
-  "total": 38,
-  "pasan": 33,
-  "fallan": 5,
+  "total": 39,
+  "pasan": 38,
+  "fallan": 1,
   "resultados": [
     {
       "id": "PR-01",
@@ -72,8 +72,18 @@
       "req": "RF-IMP-02 (formato CSV)",
       "caso": "Nombre con coma entre comillas, como lo exporta Excel: \"López, Ana María\"",
       "esperado": "Según el estándar CSV (RFC 4180), las comillas protegen la coma: la fila debería aceptarse con 7 columnas",
-      "obtenido": "rechazada: «Se esperaban 7 columnas y hay 8»",
-      "pasa": false
+      "obtenido": "aceptada; nombre «López, Ana María»",
+      "pasa": true
+    },
+    {
+      "id": "PR-39",
+      "tarea": "T1 · Importar estudiantes",
+      "tipo": "Validación",
+      "req": "RF-IMP-02, RF-IMP-04 (formato CSV)",
+      "caso": "Comillas escapadas (\"\") y campo vacío entre comillas",
+      "esperado": "Se acepta el nombre con comillas internas; el campo vacío entre comillas se rechaza como «Campo vacío»",
+      "obtenido": "nombre fila 2: «Ana \"La Güera\" Ruiz»; errores: fila 3 nombre_completo: Campo vacío",
+      "pasa": true
     },
     {
       "id": "PR-08",
@@ -82,7 +92,7 @@
       "req": "RNF-06 (900 estudiantes)",
       "caso": "Validar e importar 900 estudiantes y mostrar la lista",
       "esperado": "Se importan los 900 y la lista se muestra en menos de 2 segundos",
-      "obtenido": "0 errores; 908 filas en la lista; 5 ms",
+      "obtenido": "0 errores; 908 filas en la lista; 6 ms",
       "pasa": true
     },
     {
@@ -142,8 +152,8 @@
       "req": "RN-06 (último periodo concluido)",
       "caso": "Antecedente del periodo en curso (2026-2), que todavía no termina",
       "esperado": "Rechazado: un antecedente académico solo puede ser de un periodo concluido",
-      "obtenido": "aceptado (periodo actual: 2026-2)",
-      "pasa": false
+      "obtenido": "rechazado: «El periodo 2026-2 aún no concluye: solo se importan antecedentes de periodos concluidos (2025-1 a 2026-1)»",
+      "pasa": true
     },
     {
       "id": "PR-15",
@@ -212,8 +222,8 @@
       "req": "RF-ASG-03, SRS §7 (alcance por sede)",
       "caso": "Asignar a un estudiante de OAX un tutor de PUE (Elena Vargas), llamando directamente a la función",
       "esperado": "Rechazado: el tutor debe ser de la misma sede (la interfaz solo ofrece tutores de OAX, pero la regla también debe estar en la lógica)",
-      "obtenido": "aceptado: tutor Elena Vargas (PUE)",
-      "pasa": false
+      "obtenido": "rechazado: «El tutor debe ser de la misma sede que el estudiante.»",
+      "pasa": true
     },
     {
       "id": "PR-22",
@@ -382,8 +392,8 @@
       "req": "RF-AUD-03, RNF-08",
       "caso": "Hora registrada en la bitácora al asignar un tutor",
       "esperado": "La fecha y hora salen de la fecha vigente del sistema (3 nov 2026, 12:00), así que no puede ser posterior a «ahora»",
-      "obtenido": "bitácora: 2026-11-03 22:41; «ahora» del sistema: 2026-11-03 12:00",
-      "pasa": false
+      "obtenido": "bitácora: 2026-11-03 12:00; «ahora» del sistema: 2026-11-03 12:00",
+      "pasa": true
     }
   ],
   "verificacionIntegrada": {
