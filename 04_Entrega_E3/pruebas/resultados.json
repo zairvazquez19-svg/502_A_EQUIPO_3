@@ -1,0 +1,500 @@
+{
+  "fecha": "2026-11-30T04:41:37.501Z",
+  "aplicacion": "02_Prototipos/v3_actual/prototipo_v3.html",
+  "total": 38,
+  "pasan": 33,
+  "fallan": 5,
+  "resultados": [
+    {
+      "id": "PR-01",
+      "tarea": "T1 · Importar estudiantes",
+      "tipo": "Validación",
+      "req": "RF-IMP-04, RF-IMP-07 · CA-01",
+      "caso": "Validar estudiantes_oax_con_errores.csv desde la interfaz",
+      "esperado": "Rechazado con 7 errores en las filas 3 a 9 (fila, campo y motivo); el total sigue en 8",
+      "obtenido": "7 errores en filas 3, 4, 5, 6, 7, 8, 9; mensaje: «Archivo rechazado con 7 errores.»; total 8",
+      "pasa": true
+    },
+    {
+      "id": "PR-02",
+      "tarea": "T1 · Importar estudiantes",
+      "tipo": "Funcional",
+      "req": "RF-IMP-08",
+      "caso": "Validar estudiantes_oax_corregido.csv (sin confirmar)",
+      "esperado": "Archivo válido con 4 estudiantes; no se guarda nada hasta confirmar (total 8)",
+      "obtenido": "Archivo válido: 4 estudiantes. Total ahora: 8",
+      "pasa": true
+    },
+    {
+      "id": "PR-03",
+      "tarea": "T1 · Importar estudiantes",
+      "tipo": "Funcional",
+      "req": "RF-IMP-03, RF-IMP-08, RF-ASG-01 · CA-02",
+      "caso": "Confirmar e importar el archivo corregido",
+      "esperado": "Total 8 → 12 en una transacción; los 4 quedan «Pendiente de asignación»; la matrícula 00260105 conserva los ceros",
+      "obtenido": "total 12; pendientes de asignación: 4; matrícula «00260105»; bitácora: «Importación de 4 estudiantes (una sola transacción)»",
+      "pasa": true
+    },
+    {
+      "id": "PR-04",
+      "tarea": "T1 · Importar estudiantes",
+      "tipo": "Validación",
+      "req": "RF-IMP-06",
+      "caso": "Volver a importar el mismo archivo ya importado",
+      "esperado": "Rechazado: los 4 estudiantes ya existen y no se sobrescriben; el total sigue en 12",
+      "obtenido": "4 errores: «El estudiante ya existe: no se sobrescribe»; total 12",
+      "pasa": true
+    },
+    {
+      "id": "PR-05",
+      "tarea": "T1 · Importar estudiantes",
+      "tipo": "Validación",
+      "req": "RF-IMP-02, RF-IMP-04",
+      "caso": "Archivo vacío y archivo con encabezados distintos",
+      "esperado": "Ambos rechazados con un mensaje que indica el problema",
+      "obtenido": "vacío: «El archivo está vacío o no tiene filas»; encabezado: «Encabezados distintos a los acordados: campus…»",
+      "pasa": true
+    },
+    {
+      "id": "PR-06",
+      "tarea": "T1 · Importar estudiantes",
+      "tipo": "Exploratoria",
+      "req": "RF-IMP-02 (CSV UTF-8)",
+      "caso": "Archivo guardado desde Excel: con BOM y fin de línea Windows (CRLF)",
+      "esperado": "Se acepta igual que el archivo corregido (4 filas válidas)",
+      "obtenido": "0 errores; 4 filas",
+      "pasa": true
+    },
+    {
+      "id": "PR-07",
+      "tarea": "T1 · Importar estudiantes",
+      "tipo": "Exploratoria",
+      "req": "RF-IMP-02 (formato CSV)",
+      "caso": "Nombre con coma entre comillas, como lo exporta Excel: \"López, Ana María\"",
+      "esperado": "Según el estándar CSV (RFC 4180), las comillas protegen la coma: la fila debería aceptarse con 7 columnas",
+      "obtenido": "rechazada: «Se esperaban 7 columnas y hay 8»",
+      "pasa": false
+    },
+    {
+      "id": "PR-08",
+      "tarea": "T1 · Importar estudiantes",
+      "tipo": "Exploratoria",
+      "req": "RNF-06 (900 estudiantes)",
+      "caso": "Validar e importar 900 estudiantes y mostrar la lista",
+      "esperado": "Se importan los 900 y la lista se muestra en menos de 2 segundos",
+      "obtenido": "0 errores; 908 filas en la lista; 5 ms",
+      "pasa": true
+    },
+    {
+      "id": "PR-09",
+      "tarea": "T2 · Importar antecedentes",
+      "tipo": "Validación",
+      "req": "RF-IMP-04, RF-IMP-05, RF-IMP-07 · CA-03",
+      "caso": "Validar antecedentes_oax_con_errores.csv (después de importar estudiantes)",
+      "esperado": "Rechazado con 7 errores en las filas 3 a 9; antecedentes 13 → 13",
+      "obtenido": "7 errores en filas 3, 4, 5, 6, 7, 8, 9; antecedentes 13",
+      "pasa": true
+    },
+    {
+      "id": "PR-10",
+      "tarea": "T2 · Importar antecedentes",
+      "tipo": "Funcional",
+      "req": "RF-IMP-08, RN-06 · CA-04",
+      "caso": "Importar antecedentes_oax_corregido.csv",
+      "esperado": "Antecedentes 13 → 17; Mario Gil Reyes queda con «Evaluación incompleta» (falta 2026-1)",
+      "obtenido": "antecedentes 17; Mario: evaluación incompleta",
+      "pasa": true
+    },
+    {
+      "id": "PR-11",
+      "tarea": "T2 · Importar antecedentes",
+      "tipo": "Validación",
+      "req": "RF-IMP-05",
+      "caso": "Importar antecedentes antes que los estudiantes",
+      "esperado": "Rechazado: 4 antecedentes de estudiantes inexistentes",
+      "obtenido": "4 errores: «Antecedente de estudiante inexistente (importa primero el archivo de estudiantes)»",
+      "pasa": true
+    },
+    {
+      "id": "PR-12",
+      "tarea": "T2 · Importar antecedentes",
+      "tipo": "Validación",
+      "req": "RF-IMP-06",
+      "caso": "Volver a importar los mismos antecedentes",
+      "esperado": "Rechazado: los 4 antecedentes ya existen; antecedentes sigue en 17",
+      "obtenido": "4 errores: «El antecedente ya existe: no se sobrescribe»; antecedentes 17",
+      "pasa": true
+    },
+    {
+      "id": "PR-13",
+      "tarea": "T2 · Importar antecedentes",
+      "tipo": "Exploratoria",
+      "req": "RF-IMP-04",
+      "caso": "Valores en el límite: promedio 0 y 10, reprobadas = cursadas",
+      "esperado": "Se aceptan (los rangos del SRS son cerrados: 0 a 10 y 0..cursadas)",
+      "obtenido": "aceptado (2 filas)",
+      "pasa": true
+    },
+    {
+      "id": "PR-14",
+      "tarea": "T2 · Importar antecedentes",
+      "tipo": "Exploratoria",
+      "req": "RN-06 (último periodo concluido)",
+      "caso": "Antecedente del periodo en curso (2026-2), que todavía no termina",
+      "esperado": "Rechazado: un antecedente académico solo puede ser de un periodo concluido",
+      "obtenido": "aceptado (periodo actual: 2026-2)",
+      "pasa": false
+    },
+    {
+      "id": "PR-15",
+      "tarea": "T3 · Asignar tutor",
+      "tipo": "Validación",
+      "req": "RF-ASG-03",
+      "caso": "Asignar tutor a Ana Cruz López sin motivo (desde la interfaz)",
+      "esperado": "Rechazado con «El motivo es obligatorio.»; Ana sigue sin tutor",
+      "obtenido": "mensaje: «El motivo es obligatorio.»; tutor: —",
+      "pasa": true
+    },
+    {
+      "id": "PR-16",
+      "tarea": "T3 · Asignar tutor",
+      "tipo": "Validación",
+      "req": "RF-ASG-03",
+      "caso": "Motivo escrito solo con espacios",
+      "esperado": "Rechazado igual que un motivo vacío",
+      "obtenido": "El motivo es obligatorio.",
+      "pasa": true
+    },
+    {
+      "id": "PR-17",
+      "tarea": "T3 · Asignar tutor",
+      "tipo": "Funcional",
+      "req": "RF-ASG-02, RF-ASG-03",
+      "caso": "Asignar a Lucía Herrera con motivo",
+      "esperado": "Una asignación activa con inicio 2026-11-03, motivo en el historial y en la bitácora; pasa a «Pendiente de programación»",
+      "obtenido": "guardado; activas: 1; inicio 2026-11-03; bitácora: «Asignación inicial tras importación»; pendiente de programación: sí",
+      "pasa": true
+    },
+    {
+      "id": "PR-18",
+      "tarea": "T3 · Asignar tutor",
+      "tipo": "Funcional",
+      "req": "RF-ASG-02, RF-ASG-03 · CA-05",
+      "caso": "Cambiar el tutor de Carla Jiménez (Raúl Mendoza → Lucía Herrera)",
+      "esperado": "La asignación anterior se cierra con fecha del día; queda una sola activa",
+      "obtenido": "guardado; historial: Raúl Mendoza 2026-08-01→2026-11-03 | Lucía Herrera 2026-11-03→activo",
+      "pasa": true
+    },
+    {
+      "id": "PR-19",
+      "tarea": "T3 · Asignar tutor",
+      "tipo": "Validación",
+      "req": "RF-ASG-04 · CA-06",
+      "caso": "Tras el cambio, el tutor anterior (Raúl) intenta abrir el expediente de Carla",
+      "esperado": "Carla no aparece en su lista y el expediente muestra «Sin acceso»",
+      "obtenido": "en su lista: no; expediente: «Sin acceso»",
+      "pasa": true
+    },
+    {
+      "id": "PR-20",
+      "tarea": "T3 · Asignar tutor",
+      "tipo": "Validación",
+      "req": "RF-ASG-03 (permisos)",
+      "caso": "Un tutor intenta asignar tutor",
+      "esperado": "Rechazado: solo la coordinación de la sede asigna",
+      "obtenido": "Solo la coordinación de la sede asigna tutores.",
+      "pasa": true
+    },
+    {
+      "id": "PR-21",
+      "tarea": "T3 · Asignar tutor",
+      "tipo": "Exploratoria",
+      "req": "RF-ASG-03, SRS §7 (alcance por sede)",
+      "caso": "Asignar a un estudiante de OAX un tutor de PUE (Elena Vargas), llamando directamente a la función",
+      "esperado": "Rechazado: el tutor debe ser de la misma sede (la interfaz solo ofrece tutores de OAX, pero la regla también debe estar en la lógica)",
+      "obtenido": "aceptado: tutor Elena Vargas (PUE)",
+      "pasa": false
+    },
+    {
+      "id": "PR-22",
+      "tarea": "T4 · Registrar sesión y acuerdo",
+      "tipo": "Validación",
+      "req": "RF-SES-03, RN-05 · CA-11",
+      "caso": "Cancelada por el estudiante con aviso posterior al inicio (desde la interfaz)",
+      "esperado": "Rechazada; el mensaje indica registrar «no asistió»; no se agrega la sesión",
+      "obtenido": "«Aviso posterior al inicio: la cancelación se rechaza. Registra la sesión como «no asistió».»; sesiones 0 → 0",
+      "pasa": true
+    },
+    {
+      "id": "PR-23",
+      "tarea": "T4 · Registrar sesión y acuerdo",
+      "tipo": "Funcional",
+      "req": "RF-SES-03",
+      "caso": "Cancelada por el estudiante con aviso anterior al inicio",
+      "esperado": "Se guarda con la fecha y hora del aviso",
+      "obtenido": "guardada; aviso 2026-11-02T18:00",
+      "pasa": true
+    },
+    {
+      "id": "PR-24",
+      "tarea": "T4 · Registrar sesión y acuerdo",
+      "tipo": "Validación",
+      "req": "RF-SES-04",
+      "caso": "Registrar «asistió» en una sesión futura (10 nov)",
+      "esperado": "Rechazado: no se registra asistencia de una sesión futura",
+      "obtenido": "No se registra asistencia de una sesión futura. Usa «programada».",
+      "pasa": true
+    },
+    {
+      "id": "PR-25",
+      "tarea": "T4 · Registrar sesión y acuerdo",
+      "tipo": "Validación",
+      "req": "RF-SES-04",
+      "caso": "Registrar como «programada» una sesión pasada (1 nov)",
+      "esperado": "Rechazado: una sesión pasada no puede quedar como programada",
+      "obtenido": "Una sesión pasada no puede quedar como programada; registra «asistió» o «no asistió».",
+      "pasa": true
+    },
+    {
+      "id": "PR-26",
+      "tarea": "T4 · Registrar sesión y acuerdo",
+      "tipo": "Funcional",
+      "req": "RF-SES-01",
+      "caso": "Sesión válida de Ana con su nueva tutora (asistió, presencial)",
+      "esperado": "Se guarda con la tutora como autora; asistencia del periodo 1 de 1",
+      "obtenido": "guardada; autor Lucía Herrera; asistencia: 1 de 1 sesiones",
+      "pasa": true
+    },
+    {
+      "id": "PR-27",
+      "tarea": "T4 · Registrar sesión y acuerdo",
+      "tipo": "Validación",
+      "req": "RF-ACU-01",
+      "caso": "Registrar un acuerdo sin fecha límite",
+      "esperado": "Rechazado: la fecha límite es obligatoria",
+      "obtenido": "El acuerdo necesita descripción y fecha límite.",
+      "pasa": true
+    },
+    {
+      "id": "PR-28",
+      "tarea": "T4 · Registrar sesión y acuerdo",
+      "tipo": "Funcional",
+      "req": "RF-ACU-01, RF-ACU-04, RF-SES-05",
+      "caso": "Registrar un acuerdo con fecha límite y fijar la próxima fecha de seguimiento",
+      "esperado": "El acuerdo queda «Pendiente»; con fecha de seguimiento futura deja de estar pendiente de programación",
+      "obtenido": "acuerdo guardado, seguimiento guardado; acuerdo cumplido: no; pendiente de programación: no",
+      "pasa": true
+    },
+    {
+      "id": "PR-29",
+      "tarea": "T4 · Registrar sesión y acuerdo",
+      "tipo": "Funcional",
+      "req": "RF-SES-05 · CA-12",
+      "caso": "Héctor López Medina con fecha de seguimiento vencida",
+      "esperado": "Vuelve a «Pendiente de programación»",
+      "obtenido": "Pendiente de programación; fecha 2026-10-20",
+      "pasa": true
+    },
+    {
+      "id": "PR-30",
+      "tarea": "T4 · Registrar sesión y acuerdo",
+      "tipo": "Validación",
+      "req": "RF-SES-01 (permisos)",
+      "caso": "Lucía Herrera intenta registrar una sesión de Carla (tutor activo: Raúl)",
+      "esperado": "Rechazado: solo el tutor activo registra sesiones",
+      "obtenido": "Solo el tutor activo registra sesiones.",
+      "pasa": true
+    },
+    {
+      "id": "PR-31",
+      "tarea": "T4 · Registrar sesión y acuerdo",
+      "tipo": "Exploratoria",
+      "req": "RF-ACU-01, RN-04",
+      "caso": "Registrar un acuerdo con fecha límite ya pasada (1 oct)",
+      "esperado": "Debería rechazarse o advertirse: con RN-04 el estudiante pasaría al instante a «Requiere atención» por un acuerdo que nunca estuvo vigente",
+      "obtenido": "aceptado; requiere atención: no → sí",
+      "pasa": false
+    },
+    {
+      "id": "PR-32",
+      "tarea": "T5 · Consultar expediente",
+      "tipo": "Funcional",
+      "req": "RN-06, IND-01 · CA-10",
+      "caso": "Expediente de Diego Morales (sin antecedente 2026-1)",
+      "esperado": "«Evaluación incompleta»; la evolución compara 2025-1 → 2025-2 (+0.6) y la nota aclara que no significa «sin problemas»",
+      "obtenido": "Evaluación incompleta; 2025-1 → 2025-2: +0.6; nota: sí",
+      "pasa": true
+    },
+    {
+      "id": "PR-33",
+      "tarea": "T5 · Consultar expediente",
+      "tipo": "Funcional",
+      "req": "RN-07 · CA-09",
+      "caso": "Expediente de Gabriela Ramos (ingresó en 2026-2)",
+      "esperado": "«Evaluación académica aún no aplicable», distinto de incompleta",
+      "obtenido": "aún no aplicable; en pantalla: sí",
+      "pasa": true
+    },
+    {
+      "id": "PR-34",
+      "tarea": "T5 · Consultar expediente",
+      "tipo": "Funcional",
+      "req": "RN-06 · CA-15",
+      "caso": "Expediente de Paula Ortega (ingreso 2026-1, sin antecedente 2026-1)",
+      "esperado": "«Evaluación incompleta» (no «aún no aplicable»)",
+      "obtenido": "Evaluación incompleta",
+      "pasa": true
+    },
+    {
+      "id": "PR-35",
+      "tarea": "T5 · Consultar expediente",
+      "tipo": "Funcional",
+      "req": "RN-08",
+      "caso": "Gabriela («aún no aplicable») acumula 2 «no asistió» en el periodo actual",
+      "esperado": "Pasa a «Requiere atención»: las reglas de inasistencia sí aplican",
+      "obtenido": "Requiere atención: 2 inasistencias a tutoría en 2026-2",
+      "pasa": true
+    },
+    {
+      "id": "PR-36",
+      "tarea": "T5 · Consultar expediente",
+      "tipo": "Funcional",
+      "req": "RF-ACU-03",
+      "caso": "Carla (estudiante) aporta información a su acuerdo",
+      "esperado": "El aporte queda guardado y el estado del acuerdo no cambia",
+      "obtenido": "aporte guardado; aportes: 1; estado cumplido → cumplido",
+      "pasa": true
+    },
+    {
+      "id": "PR-37",
+      "tarea": "T5 · Consultar expediente",
+      "tipo": "Validación",
+      "req": "SRS §7 (permisos del estudiante)",
+      "caso": "Carla (estudiante) intenta ver el expediente de Diego",
+      "esperado": "Solo ve el suyo; el de Diego muestra «Sin acceso»",
+      "obtenido": "expedientes visibles: 1; Diego: «Sin acceso»",
+      "pasa": true
+    },
+    {
+      "id": "PR-38",
+      "tarea": "Transversal",
+      "tipo": "Exploratoria",
+      "req": "RF-AUD-03, RNF-08",
+      "caso": "Hora registrada en la bitácora al asignar un tutor",
+      "esperado": "La fecha y hora salen de la fecha vigente del sistema (3 nov 2026, 12:00), así que no puede ser posterior a «ahora»",
+      "obtenido": "bitácora: 2026-11-03 22:41; «ahora» del sistema: 2026-11-03 12:00",
+      "pasa": false
+    }
+  ],
+  "verificacionIntegrada": {
+    "total": 15,
+    "pasan": 15,
+    "criterios": [
+      {
+        "id": "CA-01",
+        "caso": "Validar estudiantes_oax_con_errores.csv",
+        "esp": "Rechazado con 7 errores (fila, campo, motivo); total sin cambio",
+        "obt": "7 errores en filas 3, 4, 5, 6, 7, 8, 9; total 8 → 8",
+        "pass": true
+      },
+      {
+        "id": "CA-02",
+        "caso": "Importar estudiantes_oax_corregido.csv",
+        "esp": "4 estudiantes como pendientes de asignación; matrícula 00260105 conserva ceros",
+        "obt": "4 pendientes de asignación; matrícula «00260105»",
+        "pass": true
+      },
+      {
+        "id": "CA-03",
+        "caso": "Validar antecedentes_oax_con_errores.csv",
+        "esp": "Rechazado con 7 errores; ninguna fila incorporada",
+        "obt": "7 errores; antecedentes 13 → 13",
+        "pass": true
+      },
+      {
+        "id": "CA-04",
+        "caso": "Importar antecedentes_oax_corregido.csv",
+        "esp": "Mario Gil Reyes con evaluación incompleta (falta 2026-1)",
+        "obt": "4 antecedentes importados; Mario: evaluación incompleta",
+        "pass": true
+      },
+      {
+        "id": "CA-05",
+        "caso": "Cambiar tutor de Carla Jiménez Ríos (Raúl Mendoza → Lucía Herrera)",
+        "esp": "Asignación con fecha del día y motivo en bitácora",
+        "obt": "inicio 2026-11-03; bitácora: «Reequilibrio de carga del tutor»; asignaciones activas: 1",
+        "pass": true
+      },
+      {
+        "id": "CA-06",
+        "caso": "Entrar como tutor anterior (Raúl Mendoza)",
+        "esp": "Carla no aparece; expediente muestra «Sin acceso»",
+        "obt": "en su lista: no; expediente: «Sin acceso»",
+        "pass": true
+      },
+      {
+        "id": "CA-07",
+        "caso": "Entrar como nueva tutora (Lucía Herrera)",
+        "esp": "Ve historial con autor original; no puede editarlo",
+        "obt": "ve sesión de Raúl Mendoza; puede corregirla: no",
+        "pass": true
+      },
+      {
+        "id": "CA-08",
+        "caso": "Coordinación OAX abre el expediente de Carla",
+        "esp": "Corrige registros del tutor anterior con justificación; no los de la tutora actual",
+        "obt": "sin justificación: rechazado; con justificación: guardado (autor original Raúl Mendoza); registro de la tutora actual: bloqueado",
+        "pass": true
+      },
+      {
+        "id": "CA-09",
+        "caso": "Gabriela Ramos Torres (ingreso 2026-2)",
+        "esp": "Evaluación académica aún no aplicable",
+        "obt": "Evaluación académica aún no aplicable",
+        "pass": true
+      },
+      {
+        "id": "CA-10",
+        "caso": "Diego Morales Sánchez (sin 2026-1)",
+        "esp": "Evaluación incompleta; evolución compara 2025-1 y 2025-2 indicándolos",
+        "obt": "Evaluación incompleta; evolución: 2025-1 → 2025-2: +0.6",
+        "pass": true
+      },
+      {
+        "id": "CA-11",
+        "caso": "Cancelada por el estudiante con aviso posterior al inicio",
+        "esp": "Se rechaza e indica registrar «no asistió»",
+        "obt": "Aviso posterior al inicio: la cancelación se rechaza. Registra la sesión como «no asistió».; sesiones 0 → 0",
+        "pass": true
+      },
+      {
+        "id": "CA-12",
+        "caso": "Héctor López Medina, fecha de seguimiento vencida",
+        "esp": "Pendiente de programación con fecha vencida",
+        "obt": "Pendiente de programación; fecha 2026-10-20",
+        "pass": true
+      },
+      {
+        "id": "CA-13",
+        "caso": "Mario Gil Reyes: acuerdo cumplido que aún no vence",
+        "esp": "No entra en numerador ni denominador",
+        "obt": "acuerdos cumplidos no vencidos: 1; cumplimiento: 0 de 1 vencidos",
+        "pass": true
+      },
+      {
+        "id": "CA-14",
+        "caso": "Resumen nacional",
+        "esp": "Sin nombres ni matrículas; varios motivos cuentan una vez",
+        "obt": "identificadores en el resumen: 0; Sofía tiene 2 motivos; requieren atención en la red: 6 (estudiantes distintos: 6)",
+        "pass": true
+      },
+      {
+        "id": "CA-15",
+        "caso": "Paula Ortega Ruiz (ingreso 2026-1, sin antecedente 2026-1)",
+        "esp": "Evaluación incompleta (RN-06)",
+        "obt": "Evaluación incompleta",
+        "pass": true
+      }
+    ]
+  }
+}
