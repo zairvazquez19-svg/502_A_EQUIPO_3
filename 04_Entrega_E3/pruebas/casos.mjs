@@ -163,7 +163,7 @@ export const CASOS = [
       return R(e || 'aceptado', /Solo la coordinación/.test(e));` },
 
   { id: 'PR-21', tarea: T3, tipo: 'Exploratoria', req: 'RF-ASG-03, SRS §7 (alcance por sede)',
-    caso: 'Asignar a un estudiante de OAX un tutor de PUE (Elena Vargas), llamando directamente a la función',
+    caso: 'Asignar a un estudiante de OAX un tutor de PUE (Marina Solís), llamando directamente a la función',
     esperado: 'Rechazado: el tutor debe ser de la misma sede (la interfaz solo ofrece tutores de OAX, pero la regla también debe estar en la lógica)',
     js: `importarEstudiantes(); const e = doAssign(F('00260105'), 't3', 'prueba de otra sede');
       return R(e ? 'rechazado: «' + e + '»' : 'aceptado: tutor ' + tn(F('00260105').t) + ' (' + TUT.t3[1] + ')', !!e);` },

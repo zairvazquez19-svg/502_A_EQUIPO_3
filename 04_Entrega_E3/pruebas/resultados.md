@@ -1,6 +1,6 @@
 # Resultados de la ejecución
 
-Generado por `ejecutar_pruebas.mjs` el 29 de noviembre de 2026 a las 11:45 p.m..
+Generado por `ejecutar_pruebas.mjs` el 30 de noviembre de 2026 a las 12:12 a.m..
 
 - **Casos de prueba:** 38 de 39 pasan.
 - **Verificación integrada del v3 (CA-01 a CA-15):** 15 de 15 pasan.
@@ -28,7 +28,7 @@ Generado por `ejecutar_pruebas.mjs` el 29 de noviembre de 2026 a las 11:45 p.m..
 | PR-18 | T3 · Asignar tutor | Funcional | RF-ASG-02, RF-ASG-03 · CA-05 | Cambiar el tutor de Carla Jiménez (Raúl Mendoza → Lucía Herrera) | La asignación anterior se cierra con fecha del día; queda una sola activa | guardado; historial: Raúl Mendoza 2026-08-01→2026-11-03 \| Lucía Herrera 2026-11-03→activo | Pasa |
 | PR-19 | T3 · Asignar tutor | Validación | RF-ASG-04 · CA-06 | Tras el cambio, el tutor anterior (Raúl) intenta abrir el expediente de Carla | Carla no aparece en su lista y el expediente muestra «Sin acceso» | en su lista: no; expediente: «Sin acceso» | Pasa |
 | PR-20 | T3 · Asignar tutor | Validación | RF-ASG-03 (permisos) | Un tutor intenta asignar tutor | Rechazado: solo la coordinación de la sede asigna | Solo la coordinación de la sede asigna tutores. | Pasa |
-| PR-21 | T3 · Asignar tutor | Exploratoria | RF-ASG-03, SRS §7 (alcance por sede) | Asignar a un estudiante de OAX un tutor de PUE (Elena Vargas), llamando directamente a la función | Rechazado: el tutor debe ser de la misma sede (la interfaz solo ofrece tutores de OAX, pero la regla también debe estar en la lógica) | rechazado: «El tutor debe ser de la misma sede que el estudiante.» | Pasa |
+| PR-21 | T3 · Asignar tutor | Exploratoria | RF-ASG-03, SRS §7 (alcance por sede) | Asignar a un estudiante de OAX un tutor de PUE (Marina Solís), llamando directamente a la función | Rechazado: el tutor debe ser de la misma sede (la interfaz solo ofrece tutores de OAX, pero la regla también debe estar en la lógica) | rechazado: «El tutor debe ser de la misma sede que el estudiante.» | Pasa |
 | PR-22 | T4 · Registrar sesión y acuerdo | Validación | RF-SES-03, RN-05 · CA-11 | Cancelada por el estudiante con aviso posterior al inicio (desde la interfaz) | Rechazada; el mensaje indica registrar «no asistió»; no se agrega la sesión | «Aviso posterior al inicio: la cancelación se rechaza. Registra la sesión como «no asistió».»; sesiones 0 → 0 | Pasa |
 | PR-23 | T4 · Registrar sesión y acuerdo | Funcional | RF-SES-03 | Cancelada por el estudiante con aviso anterior al inicio | Se guarda con la fecha y hora del aviso | guardada; aviso 2026-11-02T18:00 | Pasa |
 | PR-24 | T4 · Registrar sesión y acuerdo | Validación | RF-SES-04 | Registrar «asistió» en una sesión futura (10 nov) | Rechazado: no se registra asistencia de una sesión futura | No se registra asistencia de una sesión futura. Usa «programada». | Pasa |

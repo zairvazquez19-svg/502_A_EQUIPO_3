@@ -26,12 +26,14 @@ Hay cuatro roles: estudiante, tutor, coordinación de campus y coordinación nac
 | 2 | Aplicación parcial con un proceso principal completo (3 a 5 tareas) | ✅ Lista | El prototipo v3 en HTML hace las 5 tareas completas. Se abre en el navegador sin instalar nada. | [`02_Prototipos/v3_actual/prototipo_v3.html`](02_Prototipos/v3_actual/prototipo_v3.html) |
 | 3 | Código e historial de versiones (GitHub) | ✅ Lista | 5 *tags* de versión (`v1.0-E1` a `v5.0-E3-figma`), lo que cambió en cada commit y el flujo de ramas. | [`04_Entrega_E3/HISTORIAL_DE_VERSIONES.md`](04_Entrega_E3/HISTORIAL_DE_VERSIONES.md) |
 | 4 | Pruebas con resultados y problemas identificados | ✅ Lista | 39 casos automáticos: pasan 38. Se encontraron 5 problemas y ya se corrigieron 4 (P-01, P-02, P-04 y P-05). | [`04_Entrega_E3/pruebas/PRUEBAS_Y_RESULTADOS.md`](04_Entrega_E3/pruebas/PRUEBAS_Y_RESULTADOS.md) |
-| 5 | Revisión con la clienta y SRS actualizado | ⏳ Falta | Revisar con la clienta el prototipo y los resultados de las pruebas, con su firma de aprobación. Ella decide P-03 (¿se permiten acuerdos con fecha límite ya pasada?). Después, actualizar el SRS a v1.4. | — |
+| 5 | Revisión con la clienta y SRS actualizado | ⏳ En curso | Documento para la clienta (22 páginas): qué cambió desde E2, proceso principal, prototipo, cómo recorrer la aplicación parcial, pruebas, problemas y firmas, con las pantallas como anexo. Falta enviarlo y recibir su firma y su decisión sobre P-03. Después, actualizar el SRS a v1.4. | [`04_Entrega_E3/1_Construir_y_validar_revision_clienta.pdf`](04_Entrega_E3/1_Construir_y_validar_revision_clienta.pdf) |
 | 6 | Registro de cambios y uso de IA | ⏳ Falta | Registro de cambios respecto al alcance y un apartado sobre el uso de IA en la entrega. Ya hay insumos en [`CAMBIOS_v3.md`](02_Prototipos/v3_actual/CAMBIOS_v3.md) y en el historial de versiones. | — |
 
 ### Pendientes de esta entrega
 
-- [ ] **Evidencia 5:** revisión con la clienta, con su firma, la decisión sobre P-03 y el SRS v1.4.
+- [x] **Evidencia 5:** PDF para la clienta listo (se genera con `node 04_Entrega_E3/_generar_pdf.mjs`).
+- [ ] **Evidencia 5:** enviar el PDF por el hilo de la clienta (junto con `prototipo_v3.html`) y recibir su firma, su decisión sobre P-03 y el SRS v1.4.
+- [x] **Datos de prueba:** la tutora ficticia de PUE se renombró a «Marina Solís» (problema 2 de E2).
 - [ ] **Evidencia 6:** registro de cambios y uso de IA.
 - [ ] **Figma:** compartir el archivo con «Anyone with the link → can view», para que el maestro pueda abrir el enlace.
 - [ ] **Figma:** corregir en la portada «16 pantallas» por «15 pantallas y portada» y volver a exportar el PDF.
