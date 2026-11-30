@@ -36,8 +36,9 @@ El cliente aprobó el alcance, pero **no ha respondido** a la confirmación por 
 
 ### 29 nov 2026 · E3: pruebas del proceso principal
 
-- **38 casos de prueba automáticos** sobre el v3 en las 5 tareas: **33 pasan**. La verificación integrada pasa 15 de 15 criterios.
+- **Casos de prueba automáticos** sobre el v3 en las 5 tareas. En la primera ejecución pasaron 33 de 38. La verificación integrada pasa 15 de 15 criterios.
 - **5 problemas identificados** (P-01 a P-05; uno de severidad alta) y 3 limitaciones conocidas, en [`04_Entrega_E3/pruebas/PRUEBAS_Y_RESULTADOS.md`](04_Entrega_E3/pruebas/PRUEBAS_Y_RESULTADOS.md).
+- **Se corrigieron 4 problemas en el v3** (P-01, P-02, P-04 y P-05; detalle en [`CAMBIOS_v3.md`](02_Prototipos/v3_actual/CAMBIOS_v3.md)). Ahora pasan **38 de 39** casos. P-03 espera la decisión de la clienta.
 - Para repetirlas: `node 04_Entrega_E3/pruebas/ejecutar_pruebas.mjs`.
 
 ### 29 nov 2026 · E3: prototipo Figma en alta fidelidad e historial de versiones

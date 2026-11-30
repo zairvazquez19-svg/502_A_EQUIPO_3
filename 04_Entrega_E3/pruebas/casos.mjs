@@ -72,6 +72,13 @@ export const CASOS = [
     js: `const t = HE + '\\nOAX,00260150,"López, Ana María",ana.lopez@mixteca.edu.mx,Computación,2026-1,ACTIVO', v = validateStu(t, 'OAX');
       return R(v.E.length ? 'rechazada: «' + v.E[0][2] + '»' : 'aceptada; nombre «' + v.rows[0].n + '»', v.E.length === 0 && v.rows[0].n === 'López, Ana María');` },
 
+  { id: 'PR-39', tarea: T1, tipo: 'Validación', req: 'RF-IMP-02, RF-IMP-04 (formato CSV)',
+    caso: 'Comillas escapadas ("") y campo vacío entre comillas',
+    esperado: 'Se acepta el nombre con comillas internas; el campo vacío entre comillas se rechaza como «Campo vacío»',
+    js: `const t = HE + '\\nOAX,00260151,"Ana ""La Güera"" Ruiz",ana.r@mixteca.edu.mx,Computación,2026-1,ACTIVO\\nOAX,00260152,"",x@mixteca.edu.mx,Computación,2026-1,ACTIVO', v = validateStu(t, 'OAX');
+      return R('nombre fila 2: «' + v.rows[0].n + '»; errores: ' + v.E.map(e => 'fila ' + e[0] + ' ' + e[1] + ': ' + e[2]).join('; '),
+        v.rows[0].n === 'Ana "La Güera" Ruiz' && v.E.length === 1 && v.E[0][0] === 3 && v.E[0][1] === 'nombre_completo' && v.E[0][2] === 'Campo vacío');` },
+
   { id: 'PR-08', tarea: T1, tipo: 'Exploratoria', req: 'RNF-06 (900 estudiantes)',
     caso: 'Validar e importar 900 estudiantes y mostrar la lista',
     esperado: 'Se importan los 900 y la lista se muestra en menos de 2 segundos',
