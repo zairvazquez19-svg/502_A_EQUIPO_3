@@ -1,9 +1,9 @@
 {
-  "fecha": "2026-11-30T06:12:22.265Z",
+  "fecha": "2026-11-30T13:58:21.307Z",
   "aplicacion": "02_Prototipos/v3_actual/prototipo_v3.html",
-  "total": 39,
-  "pasan": 38,
-  "fallan": 1,
+  "total": 43,
+  "pasan": 43,
+  "fallan": 0,
   "resultados": [
     {
       "id": "PR-01",
@@ -316,14 +316,44 @@
       "pasa": true
     },
     {
-      "id": "PR-31",
+      "id": "PR-31a",
       "tarea": "T4 · Registrar sesión y acuerdo",
-      "tipo": "Exploratoria",
-      "req": "RF-ACU-01, RN-04",
-      "caso": "Registrar un acuerdo con fecha límite ya pasada (1 oct)",
-      "esperado": "Debería rechazarse o advertirse: con RN-04 el estudiante pasaría al instante a «Requiere atención» por un acuerdo que nunca estuvo vigente",
-      "obtenido": "aceptado; requiere atención: no → sí",
-      "pasa": false
+      "tipo": "Validación",
+      "req": "RF-ACU-01 (SRS v1.4) · CA-16 · P-03",
+      "caso": "Acuerdo con fecha límite de AYER (2 nov 2026), desde la interfaz",
+      "esperado": "Rechazado: «La fecha límite debe ser hoy (2026-11-03) o posterior»; no se agrega y la situación del estudiante no cambia",
+      "obtenido": "«La fecha límite debe ser hoy (2026-11-03) o posterior. Los acuerdos ya registrados que vencieron se conservan en el historial.»; acuerdos 0 → 0; requiere atención: no → no",
+      "pasa": true
+    },
+    {
+      "id": "PR-31b",
+      "tarea": "T4 · Registrar sesión y acuerdo",
+      "tipo": "Validación",
+      "req": "RF-ACU-01 (SRS v1.4) · CA-16 · P-03",
+      "caso": "Acuerdo con fecha límite de HOY (3 nov 2026), desde la interfaz",
+      "esperado": "Registrado como «Pendiente» (no «Vencido»): hoy todavía está vigente",
+      "obtenido": "«Acuerdo registrado.»; acuerdos 0 → 1; límite 2026-11-03; estado en pantalla: Pendiente",
+      "pasa": true
+    },
+    {
+      "id": "PR-31c",
+      "tarea": "T4 · Registrar sesión y acuerdo",
+      "tipo": "Validación",
+      "req": "RF-ACU-01 (SRS v1.4) · CA-16 · P-03",
+      "caso": "Acuerdo con fecha límite FUTURA (17 nov 2026), desde la interfaz",
+      "esperado": "Registrado como «Pendiente»",
+      "obtenido": "«Acuerdo registrado.»; acuerdos 0 → 1; límite 2026-11-17; estado: Pendiente",
+      "pasa": true
+    },
+    {
+      "id": "PR-41",
+      "tarea": "T4 · Registrar sesión y acuerdo",
+      "tipo": "Validación",
+      "req": "RF-ACU-04, RN-04 · P-03",
+      "caso": "Acuerdos ya registrados que vencieron (Mario Gil Reyes, límite 15 oct 2026) tras aplicar la regla de P-03",
+      "esperado": "El acuerdo vencido se conserva en el historial como «Vencido» y sigue contando para RN-04; un acuerdo nuevo con fecha pasada se rechaza sin tocarlo",
+      "obtenido": "nuevo con fecha pasada: rechazado; acuerdos 2 → 2; «Asistir a asesoría de cálculo» (2026-10-15): Vencido, en el historial; motivo de atención: 1 acuerdo(s) vencido(s) sin cumplir",
+      "pasa": true
     },
     {
       "id": "PR-32",
@@ -386,6 +416,16 @@
       "pasa": true
     },
     {
+      "id": "PR-40",
+      "tarea": "Recorrido",
+      "tipo": "Funcional",
+      "req": "Proceso principal T1 a T5 · CA-01 a CA-05, CA-11, CA-12",
+      "caso": "Recorrido completo de Ana Cruz López en una sola sesión y solo desde la interfaz: T1 importar estudiantes → T2 antecedentes → T3 asignar a Lucía Herrera → T4 sesión, acuerdo y seguimiento → T5 expediente de Ana",
+      "esperado": "Cada paso termina bien y el expediente de Ana muestra la sesión, el acuerdo «Pendiente» y la próxima fecha de seguimiento de la T4, con Lucía Herrera como tutora y sin «Pendiente de asignación» ni «Pendiente de programación»",
+      "obtenido": "T1 archivo con errores rechazado: sí; T1 importado (8 → 12): sí; T2 archivo con errores rechazado: sí; T2 importado (13 → 17): sí; T3 Ana asignada a Lucía Herrera: sí; T4 sesión: sí; T4 acuerdo: sí; T4 seguimiento: sí; T5 expediente de Ana con tutora Lucía Herrera: sí; T5 sesión «asistió · Primera sesión»: sí; T5 acuerdo «Pendiente» al 17 nov: sí; T5 próximo seguimiento 2026-11-17: sí; T5 asistencia 1 de 1: sí; T5 sin pendientes de asignación ni de programación: sí",
+      "pasa": true
+    },
+    {
       "id": "PR-38",
       "tarea": "Transversal",
       "tipo": "Exploratoria",
@@ -397,8 +437,8 @@
     }
   ],
   "verificacionIntegrada": {
-    "total": 15,
-    "pasan": 15,
+    "total": 16,
+    "pasan": 16,
     "criterios": [
       {
         "id": "CA-01",
@@ -503,6 +543,13 @@
         "caso": "Paula Ortega Ruiz (ingreso 2026-1, sin antecedente 2026-1)",
         "esp": "Evaluación incompleta (RN-06)",
         "obt": "Evaluación incompleta",
+        "pass": true
+      },
+      {
+        "id": "CA-16",
+        "caso": "Registrar acuerdos de Diego con fecha límite de ayer (2026-11-02), de hoy (2026-11-03) y futura (2026-11-17)",
+        "esp": "Ayer: rechazado; hoy y futura: registrados como pendientes; el acuerdo vencido de Mario se conserva",
+        "obt": "ayer: rechazado; hoy: registrado; futura: registrado; acuerdos 0 → 2; vencido de Mario: «Asistir a asesoría de cálculo» (2026-10-15) conservado",
         "pass": true
       }
     ]

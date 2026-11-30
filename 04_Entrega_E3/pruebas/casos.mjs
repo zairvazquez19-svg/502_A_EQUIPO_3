@@ -21,6 +21,37 @@ const importarAntecedentes = () => { importarEstudiantes(); importAnt(validateAn
 const filas = (E) => [...new Set(E.map(e => e[0]))].join(', ');
 `;
 
+// Recorrido completo de Ana Cruz López (PR-40), con los mismos pasos que el guion del acta y solo
+// desde la interfaz: escribe en los campos y usa las mismas funciones que los botones. Deja abierto
+// el expediente de Ana en la vista de la tutora (el ejecutor lo captura) y define r con cada paso.
+export const RECORRIDO_ANA = `
+comoCC('OAX'); go(1);
+$('csvE').value = BAD; uVal('E'); const t1e = /Archivo rechazado con 7 errores/.test(app()) && cntE('OAX') === 8;
+$('csvE').value = OK; uVal('E'); uImp('E'); const t1 = cntE('OAX') === 12 && !!F('00260105') && pAsg(F('00260105'));
+$('csvA').value = BADA; uVal('A'); const t2e = /Archivo rechazado con 7 errores/.test(app()) && cntA('OAX') === 13;
+$('csvA').value = OKA; uVal('A'); uImp('A'); const t2 = cntA('OAX') === 17 && !!F('00260105').h['2026-1'];
+go(0); pick('00260105'); $('nt').value = 't1'; $('mt').value = 'Asignación inicial'; u(doAssign(F(sel), $('nt').value, $('mt').value), 'Tutor asignado.');
+const t3 = F('00260105').t === 't1' && !pAsg(F('00260105'));
+comoTutor('t1'); pick('00260105');
+$('sf').value = '2026-11-03'; $('sh').value = '10:00'; $('sr').value = 'asistió'; $('sm').value = 'Presencial'; $('st').value = 'Primera sesión'; $('so').value = 'Plan de estudio semanal'; uSes();
+const t4s = F('00260105').s.length === 1;
+$('ax').value = 'Entregar plan de estudio semanal'; $('al').value = '2026-11-17'; u(doAcu(F(sel), $('ax').value, $('al').value), 'Acuerdo registrado.');
+const t4a = F('00260105').a.length === 1;
+$('ff').value = '2026-11-17'; u(doF(F(sel), $('ff').value), 'Fecha de seguimiento guardada.');
+const t4f = F('00260105').f === '2026-11-17';
+go(0); pick('00260105');
+const x = $('exp') ? $('app').innerText : '', fa = [...document.querySelectorAll('#app tr')].find(t => t.innerText.includes('Entregar plan de estudio semanal'));
+const r = {
+  'T1 archivo con errores rechazado': t1e, 'T1 importado (8 → 12)': t1, 'T2 archivo con errores rechazado': t2e, 'T2 importado (13 → 17)': t2,
+  'T3 Ana asignada a Lucía Herrera': t3, 'T4 sesión': t4s, 'T4 acuerdo': t4a, 'T4 seguimiento': t4f,
+  'T5 expediente de Ana con tutora Lucía Herrera': /tutor: Lucía Herrera/.test(x),
+  'T5 sesión «asistió · Primera sesión»': /asistió/.test(x) && /Primera sesión/.test(x),
+  'T5 acuerdo «Pendiente» al 17 nov': !!fa && /Pendiente/.test(fa.innerText) && /2026-11-17/.test(fa.innerText),
+  'T5 próximo seguimiento 2026-11-17': /Próximo seguimiento: 2026-11-17/.test(x),
+  'T5 asistencia 1 de 1': /1 de 1 sesiones/.test(x),
+  'T5 sin pendientes de asignación ni de programación': !/Pendiente de asignación|Pendiente de programación/.test(x)
+};`;
+
 const T1 = 'T1 · Importar estudiantes', T2 = 'T2 · Importar antecedentes', T3 = 'T3 · Asignar tutor',
   T4 = 'T4 · Registrar sesión y acuerdo', T5 = 'T5 · Consultar expediente';
 
@@ -227,11 +258,42 @@ export const CASOS = [
     js: `comoTutor('t1'); const e = doSes(F('00260101'), { f: '2026-11-03', h: '09:00', r: 'asistió', m: 'Presencial', tm: 'x', o: '', af: '', ah: '' });
       return R(e || 'aceptado', /Solo el tutor activo/.test(e));` },
 
-  { id: 'PR-31', tarea: T4, tipo: 'Exploratoria', req: 'RF-ACU-01, RN-04',
-    caso: 'Registrar un acuerdo con fecha límite ya pasada (1 oct)',
-    esperado: 'Debería rechazarse o advertirse: con RN-04 el estudiante pasaría al instante a «Requiere atención» por un acuerdo que nunca estuvo vigente',
-    js: `comoTutor('t1'); const d = F('00260103'), antes = ev(d).att, e = doAcu(d, 'Acuerdo con fecha pasada', '2026-10-01');
-      return R((e ? 'rechazado: «' + e + '»' : 'aceptado') + '; requiere atención: ' + (antes ? 'sí' : 'no') + ' → ' + (ev(d).att ? 'sí' : 'no'), !!e);` },
+  // P-03 · decisión de la clienta (opción B): la fecha límite de un acuerdo nuevo es hoy o posterior.
+  // Caso asociado: PR-31, con tres fechas (ayer, hoy y futura). Fecha vigente del sistema: 3 nov 2026.
+  { id: 'PR-31a', tarea: T4, tipo: 'Validación', req: 'RF-ACU-01 (SRS v1.4) · CA-16 · P-03',
+    caso: 'Acuerdo con fecha límite de AYER (2 nov 2026), desde la interfaz',
+    esperado: 'Rechazado: «La fecha límite debe ser hoy (2026-11-03) o posterior»; no se agrega y la situación del estudiante no cambia',
+    js: `comoTutor('t1'); pick('00260103'); const d = F('00260103'), n = d.a.length, antes = ev(d).att;
+      $('ax').value = 'Entregar plan de estudio'; $('al').value = '2026-11-02'; u(doAcu(F(sel), $('ax').value, $('al').value), 'Acuerdo registrado.');
+      const m = (document.querySelector('.msg') || {}).innerText || '';
+      return R('«' + m + '»; acuerdos ' + n + ' → ' + d.a.length + '; requiere atención: ' + (antes ? 'sí' : 'no') + ' → ' + (ev(d).att ? 'sí' : 'no'),
+        /debe ser hoy \\(2026-11-03\\) o posterior/.test(m) && d.a.length === n && ev(d).att === antes);` },
+
+  { id: 'PR-31b', tarea: T4, tipo: 'Validación', req: 'RF-ACU-01 (SRS v1.4) · CA-16 · P-03',
+    caso: 'Acuerdo con fecha límite de HOY (3 nov 2026), desde la interfaz',
+    esperado: 'Registrado como «Pendiente» (no «Vencido»): hoy todavía está vigente',
+    js: `comoTutor('t1'); pick('00260103'); const d = F('00260103'), n = d.a.length;
+      $('ax').value = 'Entregar plan de estudio'; $('al').value = '2026-11-03'; u(doAcu(F(sel), $('ax').value, $('al').value), 'Acuerdo registrado.');
+      const m = (document.querySelector('.msg') || {}).innerText || '', a = d.a[d.a.length - 1], fila = [...document.querySelectorAll('#app tr')].find(t => t.innerText.includes('Entregar plan de estudio'));
+      return R('«' + m + '»; acuerdos ' + n + ' → ' + d.a.length + '; límite ' + (a && a.lim) + '; estado en pantalla: ' + (fila && /Vencido/.test(fila.innerText) ? 'Vencido' : fila && /Pendiente/.test(fila.innerText) ? 'Pendiente' : '—'),
+        /Acuerdo registrado/.test(m) && d.a.length === n + 1 && a.lim === '2026-11-03' && fila && /Pendiente/.test(fila.innerText));` },
+
+  { id: 'PR-31c', tarea: T4, tipo: 'Validación', req: 'RF-ACU-01 (SRS v1.4) · CA-16 · P-03',
+    caso: 'Acuerdo con fecha límite FUTURA (17 nov 2026), desde la interfaz',
+    esperado: 'Registrado como «Pendiente»',
+    js: `comoTutor('t1'); pick('00260103'); const d = F('00260103'), n = d.a.length;
+      $('ax').value = 'Entregar plan de estudio'; $('al').value = '2026-11-17'; u(doAcu(F(sel), $('ax').value, $('al').value), 'Acuerdo registrado.');
+      const m = (document.querySelector('.msg') || {}).innerText || '', a = d.a[d.a.length - 1];
+      return R('«' + m + '»; acuerdos ' + n + ' → ' + d.a.length + '; límite ' + (a && a.lim) + '; estado: ' + (a && !a.done && a.lim >= T ? 'Pendiente' : '—'),
+        /Acuerdo registrado/.test(m) && d.a.length === n + 1 && a.lim === '2026-11-17' && !a.done);` },
+
+  { id: 'PR-41', tarea: T4, tipo: 'Validación', req: 'RF-ACU-04, RN-04 · P-03',
+    caso: 'Acuerdos ya registrados que vencieron (Mario Gil Reyes, límite 15 oct 2026) tras aplicar la regla de P-03',
+    esperado: 'El acuerdo vencido se conserva en el historial como «Vencido» y sigue contando para RN-04; un acuerdo nuevo con fecha pasada se rechaza sin tocarlo',
+    js: `comoTutor('t2'); pick('00260107'); const m = F('00260107'), n = m.a.length, e = doAcu(m, 'Acuerdo retroactivo', '2026-10-01'); pick('00260107');
+      const fila = [...document.querySelectorAll('#app tr')].find(t => t.innerText.includes('Asistir a asesoría de cálculo')), r = ev(m).r.find(x => /vencido/.test(x));
+      return R('nuevo con fecha pasada: ' + (e ? 'rechazado' : 'registrado') + '; acuerdos ' + n + ' → ' + m.a.length + '; «Asistir a asesoría de cálculo» (2026-10-15): ' + (fila ? (/Vencido/.test(fila.innerText) ? 'Vencido, en el historial' : 'otro estado') : 'no está') + '; motivo de atención: ' + (r || 'ninguno'),
+        !!e && m.a.length === n && fila && /Vencido/.test(fila.innerText) && !!r);` },
 
   // ───────────── Tarea 5 · Consultar el expediente ─────────────
   { id: 'PR-32', tarea: T5, tipo: 'Funcional', req: 'RN-06, IND-01 · CA-10',
@@ -271,6 +333,14 @@ export const CASOS = [
     esperado: 'Solo ve el suyo; el de Diego muestra «Sin acceso»',
     js: `comoEst('00260101'); const n = vis().length, x = exp('00260103');
       return R('expedientes visibles: ' + n + '; Diego: ' + (/Sin acceso/.test(x) ? '«Sin acceso»' : 'visible'), n === 1 && /Sin acceso/.test(x));` },
+
+  // ───────────── Recorrido completo del proceso principal ─────────────
+  { id: 'PR-40', tarea: 'Recorrido', tipo: 'Funcional', req: 'Proceso principal T1 a T5 · CA-01 a CA-05, CA-11, CA-12',
+    caso: 'Recorrido completo de Ana Cruz López en una sola sesión y solo desde la interfaz: T1 importar estudiantes → T2 antecedentes → T3 asignar a Lucía Herrera → T4 sesión, acuerdo y seguimiento → T5 expediente de Ana',
+    esperado: 'Cada paso termina bien y el expediente de Ana muestra la sesión, el acuerdo «Pendiente» y la próxima fecha de seguimiento de la T4, con Lucía Herrera como tutora y sin «Pendiente de asignación» ni «Pendiente de programación»',
+    js: `${RECORRIDO_ANA}
+      const pasos = Object.entries(r).map(([k, v]) => k + ': ' + (v ? 'sí' : 'no')).join('; ');
+      return R(pasos, Object.values(r).every(Boolean));` },
 
   // ───────────── Transversal ─────────────
   { id: 'PR-38', tarea: 'Transversal', tipo: 'Exploratoria', req: 'RF-AUD-03, RNF-08',

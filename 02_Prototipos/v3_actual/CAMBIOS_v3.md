@@ -86,7 +86,17 @@ La batería de pruebas de [`04_Entrega_E3/pruebas/`](../../04_Entrega_E3/pruebas
 | P-05 (baja): la hora de la bitácora salía del reloj real y no de la fecha de prueba | La marca de tiempo se toma de `NOW` | `log` | RF-AUD-03, RNF-08 |
 | Problema 2 de E2: la tutora ficticia de PUE se llamaba igual que la clienta | Se renombra a «Marina Solís» (30 nov 2026) | constante `TUT` | Datos de prueba |
 
-**Pendiente:** P-03 (se puede crear un acuerdo con fecha límite ya pasada) espera la decisión de la clienta: ¿se permiten acuerdos retroactivos?
+## Revisión de la clienta en E3 (30 nov 2026)
+
+La clienta aceptó con observaciones el diseño del recorrido y eligió la **opción B para P-03**. Después de estos cambios pasan **43 de 43 casos** y **16 de 16 CA**.
+
+| Cambio | Dónde verlo (rol → pestaña) | Código | Requisito |
+|---|---|---|---|
+| **P-03, opción B:** un acuerdo nuevo necesita fecha límite de hoy o posterior; con una anterior se rechaza con «La fecha límite debe ser hoy (2026-11-03) o posterior…». Los acuerdos ya registrados que vencieron se conservan (por ejemplo, el de Mario Gil Reyes del 15 oct). El campo de fecha tiene `min` = hoy. | Tutor → expediente → «Nuevo acuerdo» | `doAcu`, `exp` | RF-ACU-01, RF-ACU-04 (SRS v1.4) |
+| **CA-16** en la verificación integrada: acuerdos con fecha de ayer, hoy y futura. | Cualquier rol → **Verificación** | `runCA` | CA-16 (SRS v1.4) |
+| La decisión queda registrada en la pestaña Supuestos. | Cualquier rol → **Supuestos** → «Decisiones de detalle» | `DEC` | — |
+
+El guion del recorrido ahora termina en el expediente de Ana Cruz López (tarea 5). Diego, Gabriela y Carla quedan como casos complementarios. Esto no cambia el código: lo comprueba la prueba PR-40.
 
 ## Propuestas nuevas (fuera de alcance)
 
@@ -94,4 +104,4 @@ Ninguna. Cualquier necesidad adicional se registrará aquí como propuesta, no c
 
 ## Siguiente paso
 
-Primer incremento con servidor (E2): NestJS, PostgreSQL, autenticación con cuentas de prueba, permisos en la API, importación transaccional, evidencia de accesos rechazados y persistencia tras reinicio.
+Incremento con servidor: NestJS y PostgreSQL. Atiende lo que el SRS v1.4 marca como pendiente: **autenticación por perfil** (RNF-01), **persistencia** (RNF-05) e **importación transaccional en PostgreSQL con reversión ante una falla** (RNF-02), más la evidencia de accesos rechazados.

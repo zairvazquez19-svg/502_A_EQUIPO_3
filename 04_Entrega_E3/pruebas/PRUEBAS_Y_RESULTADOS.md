@@ -1,11 +1,12 @@
 # Pruebas, resultados y problemas identificados
 
-**Sistema de Seguimiento de Tutorías · Equipo 3 (502 A) · Entrega «3. Construir y validar» · 29 nov 2026**
+**Sistema de Seguimiento de Tutorías · Equipo 3 (502 A) · Entrega «3. Construir y validar» · 29 nov 2026 · revisión 2: 30 nov 2026**
 
 - **Qué se probó:** la aplicación parcial [`prototipo_v3.html`](../../02_Prototipos/v3_actual/prototipo_v3.html), en las 5 tareas del proceso principal «Alta y seguimiento de un estudiante».
 - **Primera ejecución:** **33 de 38 casos pasaron.** La verificación integrada del v3 pasó sus **15 de 15** criterios de aceptación (CA-01 a CA-15).
 - **Problemas encontrados:** 5, todos en pruebas exploratorias (casos límite que el SRS no detalla). Uno es de severidad alta. Además se registran 3 limitaciones conocidas de esta versión parcial.
-- **Después de corregir:** se corrigieron 4 problemas (P-01, P-02, P-04 y P-05) y se agregó un caso para el lector de CSV nuevo (PR-39). Ahora pasan **38 de 39 casos** y siguen los 15 de 15 CA. El único caso que falla es PR-31 (P-03), que depende de una decisión de la clienta.
+- **Después de corregir:** se corrigieron 4 problemas (P-01, P-02, P-04 y P-05) y se agregó un caso para el lector de CSV nuevo (PR-39). Pasaron **38 de 39 casos** y los 15 de 15 CA. Solo fallaba PR-31 (P-03), que dependía de una decisión de la clienta.
+- **Revisión 2 (30 nov, tras la revisión de la clienta):** la clienta eligió la **opción B para P-03** (fecha límite de un acuerdo nuevo: hoy o posterior; los vencidos ya registrados se conservan). Se implementó, se agregó **CA-16** al SRS v1.4 y PR-31 se ejecuta con tres fechas (**PR-31a** ayer, **PR-31b** hoy, **PR-31c** futura), más **PR-41** para los acuerdos vencidos ya registrados. Además, **PR-40** prueba el **recorrido completo de Ana Cruz López** (T1 → T5) en una sola sesión, como pidió la clienta. Ahora pasan **43 de 43 casos** y **16 de 16 CA**.
 
 ## 1. Cómo se hicieron las pruebas
 
@@ -17,10 +18,12 @@ node 04_Entrega_E3/pruebas/ejecutar_pruebas.mjs   # desde la raíz del repositor
 
 | Archivo | Contenido |
 |---|---|
-| [`casos.mjs`](casos.mjs) | Los 39 casos: tarea, tipo, requisito, pasos, resultado esperado y cómo se comprueba |
+| [`casos.mjs`](casos.mjs) | Los 43 casos: tarea, tipo, requisito, pasos, resultado esperado y cómo se comprueba |
 | [`ejecutar_pruebas.mjs`](ejecutar_pruebas.mjs) | El ejecutor |
 | [`resultados.md`](resultados.md) | Tabla completa de la última ejecución, con lo esperado frente a lo obtenido en cada caso |
 | [`resultados.json`](resultados.json) | Los mismos resultados en formato de datos |
+| [`recorrido_ana_expediente.png`](recorrido_ana_expediente.png) | Captura del expediente de Ana al cerrar el recorrido (PR-40), tomada por el ejecutor |
+| [`../3_Resultados_de_pruebas.pdf`](../3_Resultados_de_pruebas.pdf) | Resultado actualizado para la clienta (lo genera `node 04_Entrega_E3/_generar_pdf.mjs`) |
 
 Hay tres tipos de caso:
 
@@ -32,21 +35,25 @@ Los datos son los ficticios del prototipo, con fecha de prueba 3 nov 2026 a las 
 
 ## 2. Resumen de resultados
 
-| Tarea | 1.ª ejecución (38 casos) | Tras corregir (39 casos) |
-|---|---|---|
-| T1 · Importar estudiantes desde CSV | 7 de 8 (falla PR-07) | 9 de 9 (se agrega PR-39) |
-| T2 · Importar antecedentes académicos | 5 de 6 (falla PR-14) | 6 de 6 |
-| T3 · Asignar tutor | 6 de 7 (falla PR-21) | 7 de 7 |
-| T4 · Registrar sesión y acuerdo | 9 de 10 (falla PR-31) | 9 de 10 (PR-31: decisión de la clienta) |
-| T5 · Consultar el expediente | 6 de 6 | 6 de 6 |
-| Transversal (bitácora) | 0 de 1 (falla PR-38) | 1 de 1 |
-| **Total** | **33 de 38** | **38 de 39** |
+| Tarea | 1.ª ejecución (38 casos) | Tras corregir (39 casos) | Revisión 2 (43 casos) |
+|---|---|---|---|
+| T1 · Importar estudiantes desde CSV | 7 de 8 (falla PR-07) | 9 de 9 (se agrega PR-39) | 9 de 9 |
+| T2 · Importar antecedentes académicos | 5 de 6 (falla PR-14) | 6 de 6 | 6 de 6 |
+| T3 · Asignar tutor | 6 de 7 (falla PR-21) | 7 de 7 | 7 de 7 |
+| T4 · Registrar sesión y acuerdo | 9 de 10 (falla PR-31) | 9 de 10 (PR-31: decisión de la clienta) | 13 de 13 (PR-31a a PR-31c y PR-41) |
+| T5 · Consultar el expediente (casos complementarios) | 6 de 6 | 6 de 6 | 6 de 6 |
+| Recorrido completo de Ana (T1 → T5) | — | — | 1 de 1 (PR-40) |
+| Transversal (bitácora) | 0 de 1 (falla PR-38) | 1 de 1 | 1 de 1 |
+| **Total** | **33 de 38** | **38 de 39** | **43 de 43** |
+| Verificación integrada (CA) | 15 de 15 | 15 de 15 | 16 de 16 (se agrega CA-16) |
 
-| Tipo | 1.ª ejecución | Tras corregir |
-|---|---|---|
-| Funcional | 14 de 14 | 14 de 14 |
-| Validación | 16 de 16 | 17 de 17 |
-| Exploratoria | 3 de 8 | 7 de 8 |
+| Tipo | 1.ª ejecución | Tras corregir | Revisión 2 |
+|---|---|---|---|
+| Funcional | 14 de 14 | 14 de 14 | 15 de 15 |
+| Validación | 16 de 16 | 17 de 17 | 21 de 21 |
+| Exploratoria | 3 de 8 | 7 de 8 | 7 de 7 |
+
+En la revisión 2, PR-31 dejó de ser exploratorio: con la decisión de la clienta ya es una regla del SRS (validación).
 
 **Lectura:** el proceso principal funciona completo. Todo camino válido termina bien y toda acción inválida que pide el SRS se rechaza con un mensaje que explica cómo corregirla. Los problemas aparecieron solo en casos límite que el SRS no detalla.
 
@@ -88,12 +95,17 @@ La tabla siguiente muestra el resultado de la **primera ejecución**. El estado 
 | PR-29 | T4 | Héctor con seguimiento vencido: «Pendiente de programación» | RF-SES-05 · CA-12 | Pasa |
 | PR-30 | T4 | Tutora que no es la activa registra sesión: rechazado | RF-SES-01 | Pasa |
 | PR-31 | T4 | Acuerdo con fecha límite ya pasada | RF-ACU-01, RN-04 | **Falla → P-03** |
+| PR-31a | T4 | P-03 opción B · fecha límite de **ayer** (2 nov): rechazado | RF-ACU-01 (SRS v1.4) · CA-16 | Pasa (revisión 2) |
+| PR-31b | T4 | P-03 opción B · fecha límite de **hoy** (3 nov): «Pendiente» | RF-ACU-01 (SRS v1.4) · CA-16 | Pasa (revisión 2) |
+| PR-31c | T4 | P-03 opción B · fecha límite **futura** (17 nov): «Pendiente» | RF-ACU-01 (SRS v1.4) · CA-16 | Pasa (revisión 2) |
+| PR-41 | T4 | El acuerdo vencido de Mario (15 oct) se conserva y sigue contando para RN-04 | RF-ACU-04, RN-04 | Pasa (revisión 2) |
 | PR-32 | T5 | Diego: evaluación incompleta, 2025-1 → 2025-2: +0.6 | RN-06, IND-01 · CA-10 | Pasa |
 | PR-33 | T5 | Gabriela: aún no aplicable | RN-07 · CA-09 | Pasa |
 | PR-34 | T5 | Paula: evaluación incompleta | RN-06 · CA-15 | Pasa |
 | PR-35 | T5 | Gabriela con 2 inasistencias: «Requiere atención» | RN-08 | Pasa |
 | PR-36 | T5 | El estudiante aporta a un acuerdo; el estado no cambia | RF-ACU-03 | Pasa |
 | PR-37 | T5 | El estudiante intenta ver otro expediente: «Sin acceso» | SRS §7 | Pasa |
+| PR-40 | Recorrido | **Recorrido completo de Ana Cruz López**: T1 → T5 en una sesión, solo desde la interfaz; el expediente de Ana muestra la sesión, el acuerdo y el seguimiento de la T4 | Proceso principal | Pasa (revisión 2) |
 | PR-38 | — | Hora de la bitácora frente a la fecha vigente | RF-AUD-03, RNF-08 | **Falla → P-05** |
 
 ## 3. Problemas identificados
@@ -102,22 +114,22 @@ La tabla siguiente muestra el resultado de la **primera ejecución**. El estado 
 |---|---|---|---|---|---|---|
 | **P-01** | **Alta** | **Se aceptaba un antecedente del periodo en curso.** Se importó un antecedente de 2026-2 aunque ese periodo termina el 31 ene 2027. Cuando 2026-2 concluyera, el antecedente real se rechazaría como «ya existe», porque RF-IMP-06 prohíbe sobrescribir, y el dato prematuro quedaría fijo. | PR-14 | `validateAnt` solo comparaba el periodo contra el catálogo completo, sin excluir el periodo actual | `validateAnt` acepta solo periodos concluidos (`CONC`) y rechaza con «El periodo 2026-2 aún no concluye: solo se importan antecedentes de periodos concluidos (2025-1 a 2026-1)». | **Corregido**: PR-14 pasa |
 | P-02 | Media | **La regla «tutor de la misma sede» solo existía en la interfaz.** La lista de tutores solo ofrece los de la sede, pero `doAssign` aceptaba un tutor de otra sede si se le llamaba directamente (se asignó Marina Solís, de PUE, a una estudiante de OAX). Con el servidor (RNF-01: cada endpoint valida rol y alcance), esto sería una falla de permisos. | PR-21 | `doAssign` validaba la sede del estudiante, pero no la del tutor | `doAssign` rechaza con «El tutor debe ser de la misma sede que el estudiante.». La misma regla deberá ir en la API. | **Corregido**: PR-21 pasa |
-| P-03 | Baja | **Se puede registrar un acuerdo con fecha límite ya pasada.** Por RN-04, el estudiante pasa en ese momento a «Requiere atención» por un acuerdo que nunca estuvo vigente. | PR-31 | `doAcu` solo exige que haya fecha | Pedir confirmación cuando la fecha sea anterior a hoy, o rechazarla. **Decisión de la clienta:** ¿se permiten acuerdos retroactivos? | **Por decidir con la clienta** |
+| P-03 | Baja | **Se puede registrar un acuerdo con fecha límite ya pasada.** Por RN-04, el estudiante pasa en ese momento a «Requiere atención» por un acuerdo que nunca estuvo vigente. | PR-31 | `doAcu` solo exige que haya fecha | **Decisión de la clienta (30 nov): opción B.** `doAcu` rechaza una fecha límite anterior a hoy («La fecha límite debe ser hoy (2026-11-03) o posterior…»); los acuerdos vencidos ya registrados se conservan. SRS v1.4: RF-ACU-01, RF-ACU-04 y CA-16. | **Corregido**: PR-31a a PR-31c y PR-41 pasan |
 | P-04 | Baja | **No aceptaba campos entre comillas del estándar CSV.** Un nombre como `"López, Ana María"`, que Excel exporta así, se rechazaba con «Se esperaban 7 columnas y hay 8». | PR-07 | `validateStu` y `validateAnt` separaban cada línea con `split(',')` | Nueva función `cells()` que respeta comillas y comillas dobles escapadas (`""`), usada por los dos validadores. Nuevo caso PR-39. | **Corregido**: PR-07 y PR-39 pasan |
 | P-05 | Baja | **La hora de la bitácora no salía de la fecha vigente del sistema.** La fecha era la de prueba (3 nov), pero la hora era la del reloj real (por ejemplo, 22:41), así que un registro podía quedar después de «ahora» (12:00). | PR-38 | `log` armaba la marca de tiempo con `T` y `new Date()` | `log` toma fecha y hora de `NOW`, la misma fuente que el resto del sistema. | **Corregido**: PR-38 pasa |
 
-## 4. Limitaciones conocidas de la aplicación parcial
+## 4. Limitaciones conocidas: pendientes del incremento en servidor
 
-No son fallas de las pruebas: son partes del SRS que esta versión todavía no cubre. El propio prototipo las avisa en pantalla.
+No son fallas de las pruebas: son partes del SRS que esta versión todavía no cubre. El propio prototipo las avisa en pantalla. A petición de la clienta, quedan identificadas como **pendientes del incremento en servidor** en el acta y en el SRS v1.4 (secciones 9 y 12).
 
-| ID | Limitación | Requisito pendiente |
+| ID | Limitación | Pendiente del incremento en servidor |
 |---|---|---|
-| L-01 | «Ver como» elige el rol **sin autenticación**: cualquiera puede verse como cualquier rol. | RNF-01 (cuentas de prueba con hash y validación en servidor) |
-| L-02 | Los datos **se pierden al recargar** la página. | RNF-05 (persistencia en PostgreSQL) |
-| L-03 | La importación «en una sola transacción» se simula en memoria; no hay restricciones únicas de base de datos. | RNF-02 |
+| L-01 | «Ver como» elige el rol **sin autenticación**: cualquiera puede verse como cualquier rol. | RNF-01: **autenticación por perfil** (cuentas de prueba con hash) y validación de rol y alcance en cada endpoint |
+| L-02 | Los datos **se pierden al recargar** la página. | RNF-05: **persistencia** en PostgreSQL |
+| L-03 | La importación «en una sola transacción» se simula en memoria; no hay restricciones únicas de base de datos. | RNF-02: **importación transaccional en PostgreSQL**, con restricciones únicas e **incluida la reversión ante una falla** |
 
 ## 5. Siguiente paso
 
-- En la revisión con la clienta (evidencia 5), presentar los problemas encontrados, las 4 correcciones y la decisión pendiente de P-03.
-- Las correcciones están en el registro de cambios del v3 ([`CAMBIOS_v3.md`](../../02_Prototipos/v3_actual/CAMBIOS_v3.md)) y formarán parte de la evidencia 6.
-- Cuando la clienta decida P-03, se ajustan PR-31 y `doAcu`, y se vuelve a ejecutar la batería.
+- Compartir con la clienta, por el hilo, `prototipo_v3.html`, [`3_Resultados_de_pruebas.pdf`](../3_Resultados_de_pruebas.pdf), el acta (revisión 2) y el SRS v1.4, y recibir su aceptación funcional.
+- Las correcciones están en el registro de cambios del v3 ([`CAMBIOS_v3.md`](../../02_Prototipos/v3_actual/CAMBIOS_v3.md)).
+- Incremento en servidor: atender L-01 a L-03 y repetir los casos de permisos e importación contra la API.

@@ -439,6 +439,8 @@
         }
         function doAcu(s, x, lim) {
             if (!isTut(s)) return 'Solo el tutor activo registra acuerdos.'; if (!x.trim() || !lim) return 'El acuerdo necesita descripción y fecha límite.';
+            // P-03, opción B (clienta, revisión E3): la fecha límite de un acuerdo nuevo es hoy o posterior. Los acuerdos ya registrados que vencieron se conservan.
+            if (lim < T) return `La fecha límite debe ser hoy (${T}) o posterior. Los acuerdos ya registrados que vencieron se conservan en el historial.`;
             s.a.push({ x: x.trim(), lim, done: false, au: ctx, ap: [] }); log(`Acuerdo registrado para ${s.n}: «${x.trim()}» (límite ${lim})`, { c: s.c }); return ''
         }
         function doCum(s, k, e) {
@@ -571,7 +573,7 @@
             h += '</div>';
             if (tut) h += `<div class="card"><h3>Registrar sesión</h3><div class="row"><label>Fecha<input type="date" id="sf" value="${T}"></label><label>Hora<input type="time" id="sh" value="10:00"></label><label>Resultado<select id="sr"><option>programada</option><option>asistió</option><option>no asistió</option><option>cancelada por el tutor</option><option>cancelada por el estudiante</option></select></label><label>Modalidad<select id="sm"><option>Presencial</option><option>Virtual</option></select></label><label>Tema<input id="st"></label><label>Observaciones (motivo si se cancela)<input id="so"></label><label>Aviso de cancelación (fecha)<input type="date" id="af" value="${T}"></label><label>Hora del aviso<input type="time" id="ah" value="09:00"></label><button onclick="uSes()">Guardar sesión</button></div>
  <div class="row"><label>Próxima fecha de seguimiento<input type="date" id="ff" value="${s.f || ''}"></label><button onclick="u(doF(F(sel),$('ff').value),'Fecha de seguimiento guardada.')">Guardar fecha</button></div>
- <div class="row"><label>Nuevo acuerdo<input id="ax"></label><label>Fecha límite (obligatoria)<input type="date" id="al"></label><button onclick="u(doAcu(F(sel),$('ax').value,$('al').value),'Acuerdo registrado.')">Agregar acuerdo</button></div></div>`;
+ <div class="row"><label>Nuevo acuerdo<input id="ax"></label><label>Fecha límite (hoy o posterior)<input type="date" id="al" min="${T}"></label><button onclick="u(doAcu(F(sel),$('ax').value,$('al').value),'Acuerdo registrado.')">Agregar acuerdo</button></div></div>`;
             if (!est) h += `<div class="card tw"><h3>Historial de asignaciones</h3><table><tr><th>Tutor</th><th>Inicio</th><th>Fin</th><th>Motivo</th><th>Asignó</th></tr>${s.hist.map(x => `<tr><td>${tn(x.t)}</td><td>${x.ini}</td><td>${x.fin || '<span class="b o">activo</span>'}</td><td>${esc(x.mot)}</td><td>${esc(x.by)}</td></tr>`).join('') || '<tr><td colspan="5" class="mut">Sin asignaciones.</td></tr>'}</table></div>`;
             if (role === 'cc' && s.c === ctx && act(s)) {
                 const op = Object.entries(TUT).filter(([k, v]) => v[1] === s.c && k !== s.t).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
@@ -673,6 +675,9 @@
                 ok('CA-14', 'Resumen nacional', 'Sin nombres ni matrículas; varios motivos cuentan una vez', `identificadores en el resumen: ${leak}; Sofía tiene ${sf.r.length} motivos; requieren atención en la red: ${distinct} (estudiantes distintos: ${real})`, leak === 0 && sf.r.length >= 2 && distinct === real);
                 const pa = ev(F('00260106'));
                 ok('CA-15', 'Paula Ortega Ruiz (ingreso 2026-1, sin antecedente 2026-1)', 'Evaluación incompleta (RN-06)', pa.inc ? 'Evaluación incompleta' : pa.na ? 'Aún no aplicable' : 'Evaluada', pa.inc && !pa.na);
+                role = 'tut'; ctx = 't1'; const ay = new Date(new Date(T + 'T12:00Z') - 864e5).toISOString().slice(0, 10), na = dg.a.length;
+                const eAy = doAcu(dg, 'Acuerdo con fecha de ayer', ay), eHoy = doAcu(dg, 'Acuerdo con fecha de hoy', T), eFut = doAcu(dg, 'Acuerdo con fecha futura', '2026-11-17'), vv = mg.a.find(a => !a.done && a.lim < T);
+                ok('CA-16', `Registrar acuerdos de Diego con fecha límite de ayer (${ay}), de hoy (${T}) y futura (2026-11-17)`, 'Ayer: rechazado; hoy y futura: registrados como pendientes; el acuerdo vencido de Mario se conserva', `ayer: ${eAy ? 'rechazado' : 'registrado'}; hoy: ${eHoy ? 'rechazado' : 'registrado'}; futura: ${eFut ? 'rechazado' : 'registrado'}; acuerdos ${na} → ${dg.a.length}; vencido de Mario: ${vv ? '«' + vv.x + '» (' + vv.lim + ') conservado' : 'no está'}`, eAy && !eHoy && !eFut && dg.a.length === na + 2 && !!vv);
             } catch (x) { R.push({ id: 'ERROR', caso: 'Ejecución', esp: 'Sin excepciones', obt: String(x), pass: false }) }
             finally { S = JSON.parse(keep.S); LOG = JSON.parse(keep.L); role = keep.role; ctx = keep.ctx; sel = keep.sel; ed = keep.ed }
             return R
@@ -695,7 +700,8 @@
         ['I', 'Stack NestJS, PostgreSQL 16 (node-postgres), React, Docker Compose; cuentas de prueba.', 'Aceptado como orientación; se comprobará en la solución con servidor']];
         const DEC = [['Prototipo v3', 'El tutor que abre por matrícula a un estudiante sin asignación activa ve «Sin acceso», exista o no la matrícula, para no revelar datos.', 'CA-06; protección de datos'],
         ['Prototipo v3', 'La corrección de sesiones aplica a las observaciones; la bitácora guarda autor original, responsable, antes, después y motivo.', 'RF-AUD-01 a 03'],
-        ['Prototipo v3', 'Fechas de periodo propuestas: 2025-1 feb–jul 2025, 2025-2 ago 2025–ene 2026, 2026-1 feb–jul 2026, 2026-2 ago 2026–ene 2027.', 'Supuesto B']];
+        ['Prototipo v3', 'Fechas de periodo propuestas: 2025-1 feb–jul 2025, 2025-2 ago 2025–ene 2026, 2026-1 feb–jul 2026, 2026-2 ago 2026–ene 2027.', 'Supuesto B'],
+        ['Revisión E3 (clienta, 30 nov 2026)', 'P-03, opción B: al registrar un acuerdo nuevo, la fecha límite debe ser hoy o posterior. Los acuerdos registrados antes que ya vencieron se conservan en el historial.', 'RF-ACU-01 (SRS v1.4); CA-16; PR-31a a PR-31c']];
         function supView() {
             return `<div class="card tw"><h3>Supuestos adoptados por decisión ejecutiva</h3><p class="mut">Estado común: <b>pendiente de confirmación explícita del cliente por escrito</b> (Minuta, sección 8). Cualquier cambio se atiende mediante control de cambios.</p><table><tr><th>Punto</th><th>Supuesto del equipo</th><th>Decisión del cliente (minuta 3 nov 2026)</th><th>Estado</th></tr>${SUP.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="b w">Pendiente de confirmación por escrito</span></td></tr>`).join('')}</table></div>
 <div class="card tw"><h3>Decisiones de detalle del prototipo</h3><p class="mut">No amplían el alcance; se someten a validación del cliente en la siguiente revisión.</p><table><tr><th>Origen</th><th>Decisión</th><th>Requisito relacionado</th></tr>${DEC.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table></div>`
