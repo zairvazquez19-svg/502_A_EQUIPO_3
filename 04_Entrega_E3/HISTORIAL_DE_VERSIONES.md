@@ -3,7 +3,7 @@
 **Sistema de Seguimiento de Tutorías · Equipo 3 (502 A) · Entrega «3. Construir y validar» · 29 nov 2026**
 
 - **Repositorio:** <https://github.com/zairvazquez19-svg/502_A_EQUIPO_3>
-- **Código de la aplicación parcial:** [`02_Prototipos/v3_actual/prototipo_v3.html`](../02_Prototipos/v3_actual/prototipo_v3.html). Es un solo archivo HTML con CSS y JavaScript; se abre en el navegador sin instalar nada.
+- **Código de la aplicación parcial:** [`02_Prototipos/v3_actual/prototipo_v3.html`](../02_Prototipos/v3_actual/prototipo_v3.html). Desde el 30 nov está separado en capas: `prototipo_v3.html` (estructura), `prototipo_v3.css` (estilos) y `prototipo_v3.js` (lógica), en la misma carpeta. Se abre el HTML en el navegador sin instalar nada.
 
 Este documento resume las versiones del proyecto (marcadas con *tags* en GitHub), lo que cambió en cada commit y cómo trabajamos con ramas.
 
@@ -18,7 +18,7 @@ Cada versión es un *tag* anotado de Git, que marca el commit con el que se entr
 | [`v3.0-prototipo`](https://github.com/zairvazquez19-svg/502_A_EQUIPO_3/releases/tag/v3.0-prototipo) | 26 nov | `d9e47fc` | **Prototipo v3:** corrige los errores del v2, completa lo que faltaba frente al SRS y verifica por sí mismo los criterios CA-01 a CA-15 (15 de 15). También reorganiza las carpetas del repositorio. |
 | [`v4.0-E2`](https://github.com/zairvazquez19-svg/502_A_EQUIPO_3/releases/tag/v4.0-E2) | 29 nov | `8ab97b3` | **Entrega E2:** 13 pantallas del proceso principal en baja, media y alta fidelidad, descripción de procesos y problemas, y PDF para la clienta. |
 | [`v5.0-E3-figma`](https://github.com/zairvazquez19-svg/502_A_EQUIPO_3/releases/tag/v5.0-E3-figma) | 29 nov | `f5bc53e` | **E3 · Prototipo Figma en alta fidelidad:** proceso principal de 5 tareas en 15 pantallas más una portada (la descripción del *tag* dice «16 pantallas» por error). Cada pantalla tiene una ficha con la pantalla, el rol y el requisito. Sustituye a las 3 fidelidades de E2. |
-| `v5.0-E3` | 30 nov | *(por crear)* | **Entrega E3 completa:** prototipo, aplicación parcial, pruebas, revisión con la clienta, SRS actualizado y registro de cambios y uso de IA. Se marca al unir la entrega en `main`. |
+| `v5.0-E3` | 30 nov | *(por crear)* | **Entrega E3 aceptada por la clienta (30 nov):** prototipo, aplicación parcial separada en HTML, CSS y JS, pruebas (43 de 43 y 16 de 16 CA), acta con la aceptación registrada (revisión 3) y SRS v1.4. |
 
 ## 2. Commits
 

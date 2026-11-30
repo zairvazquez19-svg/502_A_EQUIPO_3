@@ -18,7 +18,7 @@ Hay cuatro roles: estudiante, tutor, coordinación de campus y coordinación nac
 
 **Proceso principal:** «Alta y seguimiento de un estudiante», con 5 tareas: importar estudiantes, importar antecedentes, asignar tutor, registrar sesión y acuerdo, y consultar el expediente.
 
-**Avance: 4 de 6 evidencias listas** (la 5 espera la aceptación funcional de la clienta).
+**Avance: 5 de 6 evidencias listas.** E3 fue aceptada por la clienta el 30 nov 2026.
 
 | # | Evidencia | Estado | Qué hay | Dónde |
 |---|---|---|---|---|
@@ -26,14 +26,15 @@ Hay cuatro roles: estudiante, tutor, coordinación de campus y coordinación nac
 | 2 | Aplicación parcial con un proceso principal completo (3 a 5 tareas) | ✅ Lista | El prototipo v3 en HTML hace las 5 tareas completas. Se abre en el navegador sin instalar nada. | [`02_Prototipos/v3_actual/prototipo_v3.html`](02_Prototipos/v3_actual/prototipo_v3.html) |
 | 3 | Código e historial de versiones (GitHub) | ✅ Lista | 5 *tags* de versión (`v1.0-E1` a `v5.0-E3-figma`), lo que cambió en cada commit y el flujo de ramas. | [`04_Entrega_E3/HISTORIAL_DE_VERSIONES.md`](04_Entrega_E3/HISTORIAL_DE_VERSIONES.md) |
 | 4 | Pruebas con resultados y problemas identificados | ✅ Lista | 43 casos automáticos: pasan los 43, más 16 de 16 criterios de aceptación. Los 5 problemas encontrados están corregidos (P-03 con la opción B de la clienta). PR-40 prueba el recorrido completo de Ana. Resultado para la clienta en [`3_Resultados_de_pruebas.pdf`](04_Entrega_E3/3_Resultados_de_pruebas.pdf). | [`04_Entrega_E3/pruebas/PRUEBAS_Y_RESULTADOS.md`](04_Entrega_E3/pruebas/PRUEBAS_Y_RESULTADOS.md) |
-| 5 | Revisión con la clienta y SRS actualizado | ⏳ En curso | La clienta aceptó con observaciones el diseño del recorrido y eligió la opción B para P-03 (30 nov). Ya están el acta en su revisión 2 (atiende sus observaciones y cierra el recorrido con el expediente de Ana) y el **SRS v1.4** (P-03, CA-16 y pendientes del incremento en servidor). Falta enviar por el hilo `prototipo_v3.html`, los resultados, el acta y el SRS, y recibir su aceptación funcional. | [Acta](04_Entrega_E3/1_Construir_y_validar_revision_clienta.pdf) · [SRS v1.4](04_Entrega_E3/2_SRS_v1.4_Sistema_de_Seguimiento_de_Tutorias.pdf) |
+| 5 | Revisión con la clienta y SRS actualizado | ✅ Lista | **La clienta aceptó funcionalmente E3 el 30 nov 2026** para la aplicación parcial local (43 de 43 casos y 16 de 16 criterios). Su respuesta está registrada en el acta (revisión 3, sección 10), vinculada al SRS v1.4, a PR-40 y a las pruebas de CA-16. Autorizó avanzar con el incremento en servidor. | [Acta](04_Entrega_E3/1_Construir_y_validar_revision_clienta.pdf) · [SRS v1.4](04_Entrega_E3/2_SRS_v1.4_Sistema_de_Seguimiento_de_Tutorias.pdf) |
 | 6 | Registro de cambios y uso de IA | ⏳ Falta | Registro de cambios respecto al alcance y un apartado sobre el uso de IA en la entrega. Ya hay insumos en [`CAMBIOS_v3.md`](02_Prototipos/v3_actual/CAMBIOS_v3.md) y en el historial de versiones. | — |
 
 ### Pendientes de esta entrega
 
 - [x] **Evidencia 5:** primera versión del acta enviada; la clienta respondió el 30 nov (diseño aceptado con observaciones; P-03: opción B).
 - [x] **Evidencia 5:** acta en su revisión 2, SRS v1.4 y resultados actualizados (`node 04_Entrega_E3/_generar_pdf.mjs` y `node 04_Entrega_E3/_generar_srs.mjs`).
-- [ ] **Evidencia 5:** enviar por el hilo `prototipo_v3.html`, `3_Resultados_de_pruebas.pdf`, el acta y el SRS v1.4, y recibir la aceptación funcional.
+- [x] **Evidencia 5:** archivos enviados por el hilo; **aceptación funcional recibida el 30 nov** y registrada en el acta (revisión 3).
+- [ ] **Incremento en servidor:** verificar autenticación y permisos por perfil, persistencia en PostgreSQL y reversión completa de una importación que falla a mitad del proceso; compartir los resultados por el hilo.
 - [x] **Datos de prueba:** la tutora ficticia de PUE se renombró a «Marina Solís» (problema 2 de E2).
 - [ ] **Evidencia 6:** registro de cambios y uso de IA.
 - [ ] **Figma:** compartir el archivo con «Anyone with the link → can view», para que el maestro pueda abrir el enlace.
@@ -154,7 +155,9 @@ Se entregaron los documentos de requerimientos y el prototipo v2. El cliente rev
 │   │   └── _generar_pantallas.py, _generar_pdf.py
 │   ├── v2_revisado_por_cliente/       ← versión revisada por el cliente (histórica)
 │   └── v3_actual/                     ← prototipo HTML VIGENTE
-│       ├── prototipo_v3.html          ← se abre en el navegador
+│       ├── prototipo_v3.html          ← estructura; se abre en el navegador
+│       ├── prototipo_v3.css           ← estilos
+│       ├── prototipo_v3.js            ← lógica (reglas, permisos, importación, verificación)
 │       └── CAMBIOS_v3.md              ← qué cambió, dónde verlo y evidencia de los CA
 └── 03_Entrega_E2/
     ├── README.md                      ← estado de los documentos de E2
@@ -172,7 +175,7 @@ Se entregaron los documentos de requerimientos y el prototipo v2. El cliente rev
 | Si quieres… | Abre |
 |---|---|
 | Ver qué se pidió y qué se acordó con el cliente | [`01_Requerimientos_Fase1/2_SRS_…pdf`](01_Requerimientos_Fase1/2_SRS_Sistema_de_Seguimiento_de_Tutorias.pdf) y [`5_Minuta_…pdf`](01_Requerimientos_Fase1/5_Minuta_de_Alcance_Validada.pdf) |
-| Probar el prototipo actual | [`02_Prototipos/v3_actual/prototipo_v3.html`](02_Prototipos/v3_actual/prototipo_v3.html): se abre con doble clic, sin instalar nada |
+| Probar el prototipo actual | [`02_Prototipos/v3_actual/prototipo_v3.html`](02_Prototipos/v3_actual/prototipo_v3.html): se abre con doble clic, sin instalar nada. Necesita junto a él `prototipo_v3.css` y `prototipo_v3.js` |
 | Ver la comprobación de los 15 criterios | En el prototipo v3, pestaña **Verificación** |
 | Saber qué cambió del v2 al v3 y dónde verlo | [`02_Prototipos/v3_actual/CAMBIOS_v3.md`](02_Prototipos/v3_actual/CAMBIOS_v3.md) |
 | Ver los prototipos E2 y el proceso principal | [`03_Entrega_E2/1_Prototipos_y_Procesos.pdf`](03_Entrega_E2/1_Prototipos_y_Procesos.pdf) o el prototipo en Figma (enlace en [`figma_proceso_principal/README.md`](02_Prototipos/figma_proceso_principal/README.md)) |

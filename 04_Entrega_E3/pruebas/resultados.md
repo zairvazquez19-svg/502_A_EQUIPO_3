@@ -1,6 +1,6 @@
 # Resultados de la ejecución
 
-Generado por `ejecutar_pruebas.mjs` el 30 de noviembre de 2026 a las 7:58 a.m..
+Generado por `ejecutar_pruebas.mjs` el 30 de noviembre de 2026 a las 8:12 a.m..
 
 - **Casos de prueba:** 43 de 43 pasan.
 - **Verificación integrada del v3 (CA-01 a CA-15):** 16 de 16 pasan.
@@ -15,7 +15,7 @@ Generado por `ejecutar_pruebas.mjs` el 30 de noviembre de 2026 a las 7:58 a.m..
 | PR-06 | T1 · Importar estudiantes | Exploratoria | RF-IMP-02 (CSV UTF-8) | Archivo guardado desde Excel: con BOM y fin de línea Windows (CRLF) | Se acepta igual que el archivo corregido (4 filas válidas) | 0 errores; 4 filas | Pasa |
 | PR-07 | T1 · Importar estudiantes | Exploratoria | RF-IMP-02 (formato CSV) | Nombre con coma entre comillas, como lo exporta Excel: "López, Ana María" | Según el estándar CSV (RFC 4180), las comillas protegen la coma: la fila debería aceptarse con 7 columnas | aceptada; nombre «López, Ana María» | Pasa |
 | PR-39 | T1 · Importar estudiantes | Validación | RF-IMP-02, RF-IMP-04 (formato CSV) | Comillas escapadas ("") y campo vacío entre comillas | Se acepta el nombre con comillas internas; el campo vacío entre comillas se rechaza como «Campo vacío» | nombre fila 2: «Ana "La Güera" Ruiz»; errores: fila 3 nombre_completo: Campo vacío | Pasa |
-| PR-08 | T1 · Importar estudiantes | Exploratoria | RNF-06 (900 estudiantes) | Validar e importar 900 estudiantes y mostrar la lista | Se importan los 900 y la lista se muestra en menos de 2 segundos | 0 errores; 908 filas en la lista; 6 ms | Pasa |
+| PR-08 | T1 · Importar estudiantes | Exploratoria | RNF-06 (900 estudiantes) | Validar e importar 900 estudiantes y mostrar la lista | Se importan los 900 y la lista se muestra en menos de 2 segundos | 0 errores; 908 filas en la lista; 8 ms | Pasa |
 | PR-09 | T2 · Importar antecedentes | Validación | RF-IMP-04, RF-IMP-05, RF-IMP-07 · CA-03 | Validar antecedentes_oax_con_errores.csv (después de importar estudiantes) | Rechazado con 7 errores en las filas 3 a 9; antecedentes 13 → 13 | 7 errores en filas 3, 4, 5, 6, 7, 8, 9; antecedentes 13 | Pasa |
 | PR-10 | T2 · Importar antecedentes | Funcional | RF-IMP-08, RN-06 · CA-04 | Importar antecedentes_oax_corregido.csv | Antecedentes 13 → 17; Mario Gil Reyes queda con «Evaluación incompleta» (falta 2026-1) | antecedentes 17; Mario: evaluación incompleta | Pasa |
 | PR-11 | T2 · Importar antecedentes | Validación | RF-IMP-05 | Importar antecedentes antes que los estudiantes | Rechazado: 4 antecedentes de estudiantes inexistentes | 4 errores: «Antecedente de estudiante inexistente (importa primero el archivo de estudiantes)» | Pasa |
