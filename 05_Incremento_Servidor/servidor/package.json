@@ -1,0 +1,41 @@
+{
+  "name": "tutorias-servidor",
+  "version": "6.0.0",
+  "private": true,
+  "description": "API del Sistema de Seguimiento de Tutorías (incremento en servidor)",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/src/main.js",
+    "dev": "tsx src/main.ts",
+    "db:local": "node db/local.mjs",
+    "db:preparar": "tsx db/migrar.ts",
+    "test": "jest --config jest.config.js",
+    "test:e2e": "jest --config jest.e2e.config.js --runInBand"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/jwt": "^11.0.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "bcryptjs": "^3.0.2",
+    "pg": "^8.16.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/supertest": "^6.0.3",
+    "embedded-postgres": "16.16.0-beta.19",
+    "jest": "^30.0.0",
+    "supertest": "^7.1.0",
+    "ts-jest": "^29.4.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.0"
+  },
+  "allowScripts": {
+    "@embedded-postgres/windows-x64@16.16.0-beta.19": true,
+    "esbuild@0.28.2": true
+  }
+}

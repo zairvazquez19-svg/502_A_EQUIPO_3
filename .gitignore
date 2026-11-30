@@ -1,0 +1,6 @@
+.superpowers/
+node_modules/
+.pgdatos/
+dist/
+.env
+05_Incremento_Servidor/servidor/test/observado.json
