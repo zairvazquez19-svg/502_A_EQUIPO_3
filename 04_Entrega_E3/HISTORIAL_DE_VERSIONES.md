@@ -17,7 +17,7 @@ Cada versión es un *tag* anotado de Git, que marca el commit con el que se entr
 | [`v2.0-prototipo`](https://github.com/zairvazquez19-svg/502_A_EQUIPO_3/releases/tag/v2.0-prototipo) | 25 nov | `886d750` | **Prototipo v2** en HTML. Es el que revisó el cliente, que hizo 12 observaciones (minuta, sección 6). |
 | [`v3.0-prototipo`](https://github.com/zairvazquez19-svg/502_A_EQUIPO_3/releases/tag/v3.0-prototipo) | 26 nov | `d9e47fc` | **Prototipo v3:** corrige los errores del v2, completa lo que faltaba frente al SRS y verifica por sí mismo los criterios CA-01 a CA-15 (15 de 15). También reorganiza las carpetas del repositorio. |
 | [`v4.0-E2`](https://github.com/zairvazquez19-svg/502_A_EQUIPO_3/releases/tag/v4.0-E2) | 29 nov | `8ab97b3` | **Entrega E2:** 13 pantallas del proceso principal en baja, media y alta fidelidad, descripción de procesos y problemas, y PDF para la clienta. |
-| [`v5.0-E3-figma`](https://github.com/zairvazquez19-svg/502_A_EQUIPO_3/releases/tag/v5.0-E3-figma) | 29 nov | `f5bc53e` | **E3 · Prototipo Figma en alta fidelidad:** proceso principal de 5 tareas en 16 pantallas. Cada pantalla tiene una ficha con la pantalla, el rol y el requisito. Sustituye a las 3 fidelidades de E2. |
+| [`v5.0-E3-figma`](https://github.com/zairvazquez19-svg/502_A_EQUIPO_3/releases/tag/v5.0-E3-figma) | 29 nov | `f5bc53e` | **E3 · Prototipo Figma en alta fidelidad:** proceso principal de 5 tareas en 15 pantallas más una portada (la descripción del *tag* dice «16 pantallas» por error). Cada pantalla tiene una ficha con la pantalla, el rol y el requisito. Sustituye a las 3 fidelidades de E2. |
 | `v5.0-E3` | 30 nov | *(por crear)* | **Entrega E3 completa:** prototipo, aplicación parcial, pruebas, revisión con la clienta, SRS actualizado y registro de cambios y uso de IA. Se marca al unir la entrega en `main`. |
 
 ## 2. Commits
@@ -35,7 +35,7 @@ Algunos de los primeros commits tienen mensajes genéricos («prototipo», «Cam
 | 7 | `8ab97b3` | 29 nov | sinai-juarez | Prototipos E2: pantallas en baja, media y alta fidelidad, procesos y PDF para la clienta | 13 pantallas en 3 fidelidades (SVG), los scripts que las generan, el documento de procesos y problemas, y el PDF de E2. **→ `v4.0-E2`** |
 | 8 | `3d9c9f1` | 29 nov | adrianarias2005-toexee | README: agregar la entrega E2 (prototipos Figma, procesos y PDF) | Actualiza el README raíz con la entrega E2. |
 | 9 | `58aaf41` | 29 nov | adrianarias2005-toexee | Actualiza prototipo v3 | **Solo formato:** el código del v3 quedó con sangrías y una instrucción por línea, para que sea legible. Sin espacios ni saltos de línea, el archivo es idéntico al anterior, así que el comportamiento no cambia. Por eso no lleva *tag* propio. |
-| 10 | `f5bc53e` | 29 nov | adrianarias2005-toexee | Prototipo Figma en alta fidelidad: proceso principal de 5 tareas (16 pantallas) | README del prototipo Figma con enlace, recorrido y la ficha de cada pantalla, más las primeras capturas. **→ `v5.0-E3-figma`** |
+| 10 | `f5bc53e` | 29 nov | adrianarias2005-toexee | Prototipo Figma en alta fidelidad: proceso principal de 5 tareas (16 pantallas) | README del prototipo Figma con enlace, recorrido y la ficha de cada pantalla, más las primeras capturas. El mensaje dice «16 pantallas», pero son 15 más la portada. **→ `v5.0-E3-figma`** |
 
 A partir del commit 7, los mensajes ya describen el cambio.
 
