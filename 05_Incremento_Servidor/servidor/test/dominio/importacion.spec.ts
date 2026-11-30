@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { celdas, lineas } from '../../src/dominio/csv';
 import { validarEstudiantes, validarAntecedentes } from '../../src/dominio/importacion';
+import { registrarObservado } from '../observado';
 
 const dato = (f: string) => readFileSync(join(__dirname, '..', 'datos', f), 'utf8');
 
@@ -63,10 +64,11 @@ describe('validarAntecedentes', () => {
     expect(r.filas[2]).toEqual({ campus: 'OAX', matricula: '00260109', periodo: '2026-1', promedio: 6.5, cursadas: 6, reprobadas: 2 });
   });
 
-  it('P-01: un antecedente del periodo en curso (2026-2) se rechaza', () => {
+  it('P-01 un antecedente del periodo en curso (2026-2) se rechaza', () => {
     const t = 'campus,matricula,periodo,promedio,materias_cursadas,materias_reprobadas\nOAX,00260105,2026-2,8,6,0\n';
     const r = validarAntecedentes(t, 'OAX', conNuevos());
     expect(r.errores).toHaveLength(1);
     expect(r.errores[0].motivo).toMatch(/^El periodo 2026-2 aún no concluye/);
+    registrarObservado('P-01', `antecedente 2026-2: ${r.errores.length} error, fila ${r.errores[0].fila}, «${r.errores[0].motivo}»`);
   });
 });
