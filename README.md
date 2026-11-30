@@ -34,6 +34,12 @@ El cliente aprobó el alcance, pero **no ha respondido** a la confirmación por 
 
 ## Registro de cambios
 
+### 29 nov 2026 · E3: pruebas del proceso principal
+
+- **38 casos de prueba automáticos** sobre el v3 en las 5 tareas: **33 pasan**. La verificación integrada pasa 15 de 15 criterios.
+- **5 problemas identificados** (P-01 a P-05; uno de severidad alta) y 3 limitaciones conocidas, en [`04_Entrega_E3/pruebas/PRUEBAS_Y_RESULTADOS.md`](04_Entrega_E3/pruebas/PRUEBAS_Y_RESULTADOS.md).
+- Para repetirlas: `node 04_Entrega_E3/pruebas/ejecutar_pruebas.mjs`.
+
 ### 29 nov 2026 · E3: prototipo Figma en alta fidelidad e historial de versiones
 
 - **Prototipo Figma en alta fidelidad** del proceso principal «Alta y seguimiento de un estudiante»: 5 tareas y 16 pantallas navegables. Cada pantalla trae una ficha con la pantalla, el rol, el requisito y el criterio de aceptación. Sustituye a las 3 fidelidades de E2. Ver [`02_Prototipos/figma_alta_fidelidad/`](02_Prototipos/figma_alta_fidelidad/).
@@ -123,7 +129,8 @@ Se entregaron los documentos de requerimientos y el prototipo v2. El cliente rev
     ├── README.md                      ← estado de los documentos de E2
     └── 1_Prototipos_y_Procesos.pdf    ← documento para la clienta
 └── 04_Entrega_E3/
-    └── HISTORIAL_DE_VERSIONES.md      ← versiones (tags), commits y flujo de ramas
+    ├── HISTORIAL_DE_VERSIONES.md      ← versiones (tags), commits y flujo de ramas
+    └── pruebas/                       ← 38 casos automáticos, resultados y problemas identificados
 ```
 
 ## Por dónde empezar
