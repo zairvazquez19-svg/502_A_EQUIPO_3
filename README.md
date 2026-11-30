@@ -18,7 +18,8 @@ Hay cuatro roles: estudiante, tutor, coordinación de campus y coordinación nac
 |---|---|---|
 | E1 · Requerimientos | SRS, evidencia de entrevistas, método y métricas, plan y minuta de alcance, más el prototipo v2. El cliente aprobó el alcance el 3 nov 2026. | Entregada |
 | Prototipo v3 | Corrige los errores del v2, completa lo que faltaba frente al SRS y comprueba por sí mismo los 15 criterios de aceptación (CA-01 a CA-15). | **Listo para revisión del cliente** |
-| E2 · Servidor | NestJS + PostgreSQL: cuentas de prueba, permisos en la API, importación transaccional, evidencia de accesos rechazados y persistencia tras reinicio. | Siguiente paso |
+| E2 · Prototipos del proceso principal | 13 pantallas en baja, media y alta fidelidad (Figma), descripción de procesos, fallas y problemas identificados, en [`03_Entrega_E2/1_Prototipos_y_Procesos.pdf`](03_Entrega_E2/1_Prototipos_y_Procesos.pdf). | **Listo para revisión de la clienta** (29 nov 2026) |
+| E2 · Servidor | NestJS + PostgreSQL: cuentas de prueba, permisos en la API, importación transaccional, evidencia de accesos rechazados y persistencia tras reinicio. Después: acta de aceptación y SRS v1.4. | Siguiente paso |
 | E3 a E5 | Asignación y reglas · reportes y bitácora · pruebas de aceptación y documentación de uso. | Pendiente |
 
 ### Por qué se hizo un prototipo v3
@@ -31,6 +32,15 @@ El cliente aprobó el alcance, pero **no ha respondido** a la confirmación por 
 - **Documentar el silencio del cliente:** una pestaña lista cada supuesto como «pendiente de confirmación por escrito».
 
 ## Registro de cambios
+
+### 29 nov 2026 · Prototipos E2 del proceso principal
+
+- **13 pantallas** del proceso principal (iniciar sesión, importar estudiantes, importar antecedentes, permisos por perfil, RN-06 y RN-07) en tres fidelidades, como SVG para importar en Figma: [`02_Prototipos/figma_proceso_principal/`](02_Prototipos/figma_proceso_principal/). Se generan con `_generar_pantallas.py`.
+- **Prototipo navegable en Figma** con 3 flujos (coordinación, tutora, estudiante). El enlace está en el [README de la carpeta](02_Prototipos/figma_proceso_principal/README.md).
+- **Procesos, fallas y 6 problemas identificados:** [`PROCESOS_Y_PROBLEMAS.md`](02_Prototipos/figma_proceso_principal/PROCESOS_Y_PROBLEMAS.md).
+- **PDF para la clienta** con firmas: [`03_Entrega_E2/1_Prototipos_y_Procesos.pdf`](03_Entrega_E2/1_Prototipos_y_Procesos.pdf) (20 páginas). Se genera con `_generar_pdf.py`.
+
+Pendiente de esta entrega: acta de aceptación (requiere la aplicación construida) y SRS v1.4. Ver [`03_Entrega_E2/README.md`](03_Entrega_E2/README.md).
 
 ### 26 nov 2026 · Prototipo v3
 
@@ -92,12 +102,19 @@ Se entregaron los documentos de requerimientos y el prototipo v2. El cliente rev
 │   ├── 3_Metodo_y_Metricas_de_Calidad.pdf
 │   ├── 4_Plan_de_Desarrollo.pdf
 │   └── 5_Minuta_de_Alcance_Validada.pdf
-└── 02_Prototipos/
-    ├── README.md                      ← qué versión es cuál y cómo revisarla
-    ├── v2_revisado_por_cliente/       ← versión revisada por el cliente (histórica)
-    └── v3_actual/                     ← VERSIÓN VIGENTE
-        ├── prototipo_v3.html          ← se abre en el navegador
-        └── CAMBIOS_v3.md              ← qué cambió, dónde verlo y evidencia de los CA
+├── 02_Prototipos/
+│   ├── README.md                      ← qué versión es cuál y cómo revisarla
+│   ├── figma_proceso_principal/       ← pantallas E2 (baja, media, alta) para Figma
+│   │   ├── pantallas/                 ← 13 SVG por fidelidad
+│   │   ├── PROCESOS_Y_PROBLEMAS.md    ← tareas, fallas y problemas identificados
+│   │   └── _generar_pantallas.py, _generar_pdf.py
+│   ├── v2_revisado_por_cliente/       ← versión revisada por el cliente (histórica)
+│   └── v3_actual/                     ← prototipo HTML VIGENTE
+│       ├── prototipo_v3.html          ← se abre en el navegador
+│       └── CAMBIOS_v3.md              ← qué cambió, dónde verlo y evidencia de los CA
+└── 03_Entrega_E2/
+    ├── README.md                      ← estado de los documentos de E2
+    └── 1_Prototipos_y_Procesos.pdf    ← documento para la clienta
 ```
 
 ## Por dónde empezar
@@ -108,6 +125,7 @@ Se entregaron los documentos de requerimientos y el prototipo v2. El cliente rev
 | Probar el prototipo actual | [`02_Prototipos/v3_actual/prototipo_v3.html`](02_Prototipos/v3_actual/prototipo_v3.html): se abre con doble clic, sin instalar nada |
 | Ver la comprobación de los 15 criterios | En el prototipo v3, pestaña **Verificación** |
 | Saber qué cambió del v2 al v3 y dónde verlo | [`02_Prototipos/v3_actual/CAMBIOS_v3.md`](02_Prototipos/v3_actual/CAMBIOS_v3.md) |
+| Ver los prototipos E2 y el proceso principal | [`03_Entrega_E2/1_Prototipos_y_Procesos.pdf`](03_Entrega_E2/1_Prototipos_y_Procesos.pdf) o el prototipo en Figma (enlace en [`figma_proceso_principal/README.md`](02_Prototipos/figma_proceso_principal/README.md)) |
 | Ver lo que el cliente revisó | [`02_Prototipos/v2_revisado_por_cliente/`](02_Prototipos/v2_revisado_por_cliente/) |
 
 > El prototipo es demostrativo: «Ver como» no es autenticación y los datos se reinician al recargar la página. La autenticación real y la persistencia llegan en E2.
