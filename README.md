@@ -34,7 +34,8 @@ Hay cuatro roles: estudiante, tutor, coordinación de campus y coordinación nac
 - [x] **Evidencia 5:** primera versión del acta enviada; la clienta respondió el 30 nov (diseño aceptado con observaciones; P-03: opción B).
 - [x] **Evidencia 5:** acta en su revisión 2, SRS v1.4 y resultados actualizados (`node 04_Entrega_E3/_generar_pdf.mjs` y `node 04_Entrega_E3/_generar_srs.mjs`).
 - [x] **Evidencia 5:** archivos enviados por el hilo; **aceptación funcional recibida el 30 nov** y registrada en el acta (revisión 3).
-- [ ] **Incremento en servidor:** verificar autenticación y permisos por perfil, persistencia en PostgreSQL y reversión completa de una importación que falla a mitad del proceso; compartir los resultados por el hilo.
+- [x] **Incremento en servidor:** autenticación y permisos por perfil, persistencia en PostgreSQL y reversión completa de una importación que falla a mitad del proceso. **Pasan 20 de 20 casos** en la versión `v6.0-servidor`: [`05_Incremento_Servidor/Resultados_incremento_servidor.pdf`](05_Incremento_Servidor/Resultados_incremento_servidor.pdf).
+- [ ] **Incremento en servidor:** compartir la versión probada y los resultados por el hilo de la clienta.
 - [x] **Datos de prueba:** la tutora ficticia de PUE se renombró a «Marina Solís» (problema 2 de E2).
 - [ ] **Evidencia 6:** registro de cambios y uso de IA.
 - [ ] **Figma:** compartir el archivo con «Anyone with the link → can view», para que el maestro pueda abrir el enlace.
@@ -51,7 +52,7 @@ Hay cuatro roles: estudiante, tutor, coordinación de campus y coordinación nac
 | Prototipo v3 | Corrige los errores del v2, completa lo que faltaba frente al SRS y comprueba por sí mismo los 15 criterios de aceptación (CA-01 a CA-15). | **Listo para revisión del cliente** |
 | E2 · Prototipos del proceso principal | 13 pantallas en baja, media y alta fidelidad (Figma), descripción de procesos, fallas y problemas identificados, en [`03_Entrega_E2/1_Prototipos_y_Procesos.pdf`](03_Entrega_E2/1_Prototipos_y_Procesos.pdf). | **Listo para revisión de la clienta** (29 nov 2026) |
 | E3 · «3. Construir y validar» | Prototipo Figma en alta fidelidad del proceso principal (5 tareas, 15 pantallas y portada), con el v3 como aplicación parcial; historial de versiones con *tags*; pruebas, revisión con la clienta, SRS actualizado y registro de cambios y uso de IA. Se trabaja en `main`. | **En curso** (límite: 30 nov 2026) |
-| E2 · Servidor | NestJS + PostgreSQL: cuentas de prueba, permisos en la API, importación transaccional, evidencia de accesos rechazados y persistencia tras reinicio. Después: acta de aceptación y SRS v1.4. | Siguiente paso |
+| Incremento en servidor | API en NestJS sobre PostgreSQL 16 ([`05_Incremento_Servidor/`](05_Incremento_Servidor/)): cuentas de prueba, permisos en cada endpoint, importación transaccional con reversión y persistencia tras reinicios. Para repetir la evidencia: `node 05_Incremento_Servidor/pruebas/ejecutar.mjs`. | **Listo:** 20 de 20 casos en `v6.0-servidor`; falta compartirlo con la clienta |
 | E3 a E5 | Asignación y reglas · reportes y bitácora · pruebas de aceptación y documentación de uso. | Pendiente |
 
 ### Por qué se hizo un prototipo v3
