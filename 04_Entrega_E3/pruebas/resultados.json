@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-30T13:58:21.307Z",
+  "fecha": "2026-11-30T14:12:27.314Z",
   "aplicacion": "02_Prototipos/v3_actual/prototipo_v3.html",
   "total": 43,
   "pasan": 43,
@@ -92,7 +92,7 @@
       "req": "RNF-06 (900 estudiantes)",
       "caso": "Validar e importar 900 estudiantes y mostrar la lista",
       "esperado": "Se importan los 900 y la lista se muestra en menos de 2 segundos",
-      "obtenido": "0 errores; 908 filas en la lista; 6 ms",
+      "obtenido": "0 errores; 908 filas en la lista; 8 ms",
       "pasa": true
     },
     {

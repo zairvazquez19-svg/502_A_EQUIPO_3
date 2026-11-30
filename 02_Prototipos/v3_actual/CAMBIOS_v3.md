@@ -20,7 +20,9 @@ Qué hace el v3:
 
 Abre `prototipo_v3.html` en el navegador. Arriba elige el rol en **«Ver como»** y el usuario o campus en **«Usuario»**. Después entra a la pestaña que indica la tabla.
 
-La columna **«Código»** da el nombre de la función dentro de `prototipo_v3.html`. Para encontrarla, busca ese nombre con Ctrl/Cmd + F.
+La columna **«Código»** da el nombre de la función dentro de [`prototipo_v3.js`](prototipo_v3.js). Para encontrarla, busca ese nombre con Ctrl/Cmd + F.
+
+**Organización en capas (30 nov 2026):** el prototipo se separó en tres archivos que deben estar en la misma carpeta: [`prototipo_v3.html`](prototipo_v3.html) (estructura), [`prototipo_v3.css`](prototipo_v3.css) (estilos, tema claro y oscuro) y [`prototipo_v3.js`](prototipo_v3.js) (datos, reglas, permisos, importación, interfaz y verificación). El comportamiento no cambia: después de separarlo pasan los mismos 43 de 43 casos y 16 de 16 CA.
 
 | # | Cambio | Dónde verlo (rol → pestaña) | Código | Requisito |
 |---|---|---|---|---|

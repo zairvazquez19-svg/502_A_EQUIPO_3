@@ -1,4 +1,4 @@
-// Genera los PDF para la clienta de la entrega E3 («Construir y validar»), revisión 2:
+// Genera los PDF para la clienta de la entrega E3 («Construir y validar»), revisión 3 (aceptación registrada):
 //   1_Construir_y_validar_revision_clienta.pdf   acta (con el prototipo Figma como anexo)
 //   3_Resultados_de_pruebas.pdf                  resultado actualizado de las pruebas
 //
@@ -56,11 +56,12 @@ const pendientesServidor = tabla(['#', 'Pendiente del incremento en servidor', '
 const acta = `
 <h1>Construcción y validación del proceso principal</h1>
 <p class="sub">Prototipo en alta fidelidad, aplicación parcial, pruebas y problemas identificados</p>
-<p class="meta">Líder de equipo: Zair de Jesus Vazquez Moreno · <b>Revisión 2</b> · 30 de noviembre de 2026 · Base: <b>SRS v1.4</b></p>
+<p class="meta">Líder de equipo: Zair de Jesus Vazquez Moreno · <b>Revisión 3: aceptación registrada</b> · 30 de noviembre de 2026 · Base: <b>SRS v1.4</b></p>
 
-<div class="nota">Esta revisión atiende sus observaciones a la primera versión del acta. No agrega funciones fuera del SRS. Todos los datos son ficticios. Se comparte por el hilo junto con <b>prototipo_v3.html</b> (la aplicación parcial), <b>3_Resultados_de_pruebas.pdf</b> y el <b>SRS v1.4</b>.</div>
+<div class="hecho"><b>E3 aceptada funcionalmente por la clienta</b>, Elena Vargas, el 30 de noviembre de 2026, para el alcance de la <b>aplicación parcial local</b> (prototipo_v3 en HTML). La aceptación queda registrada en la sección 10 y vinculada al <b>SRS v1.4</b>, al recorrido de Ana (<b>PR-40</b>) y a las pruebas de <b>CA-16</b> (PR-31a, PR-31b, PR-31c y PR-41).</div>
+<div class="nota">La revisión 2 de esta acta atendió las observaciones de la clienta a la primera versión, y esta revisión 3 registra su aceptación. No agrega funciones fuera del SRS. Todos los datos son ficticios. Documentos relacionados: la aplicación parcial (<b>prototipo_v3.html</b>, <b>.css</b> y <b>.js</b>), <b>3_Resultados_de_pruebas.pdf</b> y el <b>SRS v1.4</b>.</div>
 
-<h2>1. Sus observaciones y cómo las atendimos</h2>
+<h2>1. Observaciones de la primera revisión y cómo se atendieron</h2>
 ${tabla(['Su observación', 'Qué hicimos', 'Dónde verlo'], [
   ['Acepta con observaciones el diseño documentado del recorrido.', 'Registramos la aceptación del diseño con observaciones. La observación sobre la continuidad del recorrido se atiende abajo.', 'Esta sección'],
   ['La aceptación funcional sigue pendiente: necesita revisar el archivo ejecutable.', `Compartimos por el hilo <b>prototipo_v3.html</b> y el resultado actualizado de las pruebas: <b>${R.pasan} de ${R.total} casos</b> y <b>${VI.pasan} de ${VI.total} criterios de aceptación</b>.`, 'Secciones 5 y 6; 3_Resultados_de_pruebas.pdf'],
@@ -69,14 +70,12 @@ ${tabla(['Su observación', 'Qué hicimos', 'Dónde verlo'], [
   ['Dejar identificados como pendientes del servidor la autenticación por perfil, la persistencia y la importación transaccional con reversión.', 'Quedan identificados como pendientes del incremento en servidor en esta acta y en el SRS v1.4 (nueva sección 12).', 'Sección 7; SRS v1.4 §9 y §12'],
 ], 'envolver')}
 
-<h2>2. Qué necesitamos de usted</h2>
-<div class="pide">
-<ol>
-<li><b>Abrir prototipo_v3.html</b> y recorrer las 5 tareas con Ana siguiendo el guion de la sección 5.</li>
-<li><b>Revisar</b> el resultado actualizado de las pruebas (3_Resultados_de_pruebas.pdf) y el SRS v1.4.</li>
-<li><b>Responder en el hilo</b> con su aceptación funcional de E3, como se indica en la sección 10.</li>
-</ol>
-</div>
+<h2>2. Historial de la revisión</h2>
+${tabla(['Paso', 'Resultado'], [
+  ['Revisión 1 del acta', 'La clienta aceptó con observaciones el diseño documentado del recorrido. Dejó pendiente la aceptación funcional hasta revisar el HTML y eligió la opción B para P-03.'],
+  ['Revisión 2 del acta', 'Se atendieron las observaciones (sección 1). Se compartieron por el hilo la aplicación parcial, el informe de pruebas y el SRS v1.4.'],
+  ['<b>Revisión 3 del acta</b>', '<b>La clienta aceptó funcionalmente E3 para la aplicación parcial local</b> y confirmó que sus dos observaciones quedaron atendidas. Esta acta registra su respuesta (sección 10).'],
+], 'envolver')}
 
 <h2>3. Proceso principal: «Alta y seguimiento de un estudiante»</h2>
 <p>Las cinco tareas siguen a <b>una misma estudiante, Ana Cruz López</b>, desde que se importa hasta que su expediente muestra el seguimiento registrado.</p>
@@ -101,7 +100,7 @@ ${tabla(['Caso', 'Expediente', 'Qué permite revisar', 'Pantalla', 'Requisitos',
 <p>Usted aceptó este diseño con observaciones. En él, la pantalla <b>P4.3</b> muestra el expediente de Ana con la sesión, el acuerdo y el seguimiento guardados, y las pantallas <b>P5.1 a P5.3</b> corresponden a los casos complementarios C-1 a C-3. El cierre del recorrido con el expediente de Ana se comprueba en la aplicación parcial (figura 1).</p>
 
 <h2>5. Aplicación parcial: guion del recorrido de Ana</h2>
-<p>Es el archivo <b>prototipo_v3.html</b>, que se comparte por el hilo: se abre con doble clic en el navegador, sin instalar nada. Arriba se elige el rol en «Ver como» y el usuario. La fecha del sistema es el <b>3 nov 2026</b>. <b>Los datos se reinician al recargar</b>, así que las cinco tareas se recorren en orden, en la misma sesión y sin recargar.</p>
+<p>Se comparte por el hilo en la carpeta <b>prototipo_v3</b>, con tres archivos separados por capas: <b>prototipo_v3.html</b> (estructura), <b>prototipo_v3.css</b> (estilos) y <b>prototipo_v3.js</b> (lógica). Los tres deben quedar en la misma carpeta; se abre <b>prototipo_v3.html</b> con doble clic en el navegador, sin instalar nada. Arriba se elige el rol en «Ver como» y el usuario. La fecha del sistema es el <b>3 nov 2026</b>. <b>Los datos se reinician al recargar</b>, así que las cinco tareas se recorren en orden, en la misma sesión y sin recargar.</p>
 ${tabla(['Tarea', 'Cómo recorrerla'], [
   ['1', '«Ver como»: <b>Coordinación de campus</b>, usuario <b>Campus OAX</b> → pestaña <b>Importar CSV</b> → Paso 1: «Cargar estudiantes_oax_con_errores.csv» → «Validar archivo» (rechazado con 7 errores). Después «Cargar estudiantes_oax_corregido.csv» → «Validar archivo» → «Confirmar e importar» (8 → 12).'],
   ['2', 'En la misma pestaña, Paso 2: lo mismo con los archivos de antecedentes (rechazado con 7 errores; después 13 → 17).'],
@@ -153,22 +152,56 @@ ${tabla(['Versión', 'Fecha', 'Qué incluye'], [
   ['v3.0-prototipo', '26 nov', 'Prototipo v3: corrige sus observaciones y verifica los criterios de aceptación.'],
   ['v4.0-E2', '29 nov', 'Prototipos E2 y documento de procesos.'],
   ['v5.0-E3-figma', '29 nov', 'Prototipo en alta fidelidad de este documento.'],
-  ['v5.0-E3', '30 nov', 'Entrega E3 completa, con esta revisión 2 y el SRS v1.4 (se marca al recibir su aceptación).'],
+  ['v5.0-E3', '30 nov', 'Entrega E3 aceptada por la clienta: esta acta (revisión 3), el SRS v1.4, la aplicación parcial y el informe de pruebas.'],
 ])}
 
 <h2>9. Siguiente paso</h2>
-<p>Con su aceptación funcional cerramos E3 y marcamos la versión v5.0-E3. Después se construirá el servidor (NestJS, PostgreSQL y node-postgres), que atiende los tres pendientes de la sección 7. Le avisaremos por el mismo hilo cuando esté listo para comprobarlo.</p>
+<p>Con la aceptación de la clienta se cierra E3 y se marca la versión v5.0-E3. La clienta autorizó avanzar con el <b>incremento en servidor</b> (NestJS, PostgreSQL y node-postgres). Ahí se verificarán los tres pendientes de la sección 7 y sus resultados se compartirán por el mismo hilo para su revisión.</p>
+
+<h2>10. Registro de la aceptación de la clienta</h2>
+${tabla(['Dato', 'Registro'], [
+  ['Resultado', '<span class="ok">Aceptada funcionalmente</span>'],
+  ['Alcance', 'Entrega E3 · aplicación parcial local (prototipo_v3: HTML, CSS y JavaScript que se ejecutan en el navegador). No incluye el servidor.'],
+  ['Aceptó', 'Elena Vargas, clienta'],
+  ['Fecha y medio', '30 de noviembre de 2026 · respuesta en el hilo de seguimiento'],
+  ['Documentos revisados', 'Acta firmada por el líder (revisión 2), SRS v1.4, informe de pruebas (3_Resultados_de_pruebas.pdf) y la aplicación parcial'],
+  ['Fecha de referencia del prototipo', '<b>3 de noviembre de 2026</b>. Las pruebas usan esa fecha como «hoy» para que se puedan reproducir.'],
+], 'envolver')}
+
+<h3>10.1 Qué se aceptó y con qué se vincula</h3>
+${tabla(['Elemento aceptado', 'SRS v1.4', 'Casos de prueba', 'Resultado'], [
+  ['<b>Recorrido de Ana</b>: las cinco tareas. La consulta final muestra en el expediente de Ana la sesión, el acuerdo y el seguimiento registrados en la tarea 4.', 'Proceso principal (sección 3 de esta acta): RF-IMP-01 a 08, RF-ASG-01 a 04, RF-SES-01 a 05, RF-ACU-01 y 04; CA-01 a CA-05, CA-11, CA-12', '<b>PR-40</b>', estado(caso('PR-40'))],
+  ['<b>P-03, opción B</b>: un acuerdo nuevo debe tener fecha límite de hoy o posterior, y los acuerdos registrados antes que ya vencieron se conservan en el historial.', 'RF-ACU-01, RF-ACU-04, modelo de datos (Acuerdo), excepciones y <b>CA-16</b>', '<b>PR-31a</b> (fecha anterior: 2 nov) · <b>PR-31b</b> (fecha de referencia: 3 nov) · <b>PR-31c</b> (futura: 17 nov) · <b>PR-41</b> (vencidos conservados)', ['PR-31a', 'PR-31b', 'PR-31c', 'PR-41'].every(i => caso(i).pasa) ? '<span class="ok">Pasan los 4</span>' : '<span class="alta">Falla alguno</span>'],
+  ['Casos separados del recorrido: Diego, Gabriela y Carla', 'RN-06, RN-07, RN-08, RF-ACU-03, permisos (sección 7); CA-09, CA-10', 'PR-32, PR-33, PR-36, PR-37', ['PR-32', 'PR-33', 'PR-36', 'PR-37'].every(i => caso(i).pasa) ? '<span class="ok">Pasan los 4</span>' : '<span class="alta">Falla alguno</span>'],
+  ['Informe de la aplicación parcial', 'CA-01 a CA-16', `${R.total} casos · verificación integrada`, `<b>${R.pasan} de ${R.total}</b> casos · <b>${VI.pasan} de ${VI.total}</b> criterios`],
+], 'envolver')}
+
+<h3>10.2 Pendiente de verificar en el incremento en servidor</h3>
+<p>La aceptación no cubre estos puntos. Se verificarán en el servidor y sus resultados se compartirán por el hilo para revisión de la clienta.</p>
+${tabla(['#', 'Verificación pendiente', 'SRS v1.4', 'Estado'], [
+  ['1', 'Autenticación y aplicación de los permisos de cada perfil', 'RNF-01; sección 7; sección 12', 'Por verificar'],
+  ['2', 'Persistencia de los datos en PostgreSQL', 'RNF-05; sección 12', 'Por verificar'],
+  ['3', 'Importación transaccional y reversión completa si se produce una falla a mitad del proceso', 'RNF-02; excepciones; sección 12', 'Por verificar'],
+])}
+
+<section style="break-inside:avoid">
+<h3>10.3 Texto de la respuesta de la clienta (hilo de seguimiento, 30 nov 2026)</h3>
+<div class="nota" style="font-size:9pt">
+<p><b>Aceptado en E3 · Aplicación parcial local</b></p>
+<p>Recorrido de Ana (PR-40). Acepto las cinco tareas del recorrido. La consulta final muestra en el expediente de Ana la sesión, el acuerdo y el seguimiento registrados en la tarea anterior.</p>
+<p>P-03, opción B (CA-16). Acepto la regla incorporada al SRS v1.4. Un acuerdo nuevo debe tener fecha límite de hoy o posterior. Los acuerdos registrados previamente que ya vencieron se conservan en el historial. El informe documenta las pruebas con una fecha anterior, la fecha de referencia y una futura.</p>
+<p>El informe de la aplicación parcial registra 43 de 43 casos y 16 de 16 criterios aprobados. Asienten en el acta la aceptación funcional de E3 para el HTML local y vincúlenla al SRS v1.4 y a los casos de prueba correspondientes.</p>
+<p><b>Pendiente de verificar en el incremento de servidor:</b> autenticación y aplicación de los permisos de cada perfil; persistencia de los datos en PostgreSQL; importación transaccional y reversión completa si se produce una falla a mitad del proceso. Pueden avanzar con el servidor. Cuando tengan los resultados de esas tres verificaciones, compártanlos por este hilo para mi revisión.</p>
+<p style="margin:0">— Elena Vargas</p>
+</div>
+</section>
 
 <section class="firmas" style="break-inside:avoid">
-<h2>10. Aceptación</h2>
-<p>Con esta revisión solicitamos su <b>aceptación funcional de E3</b>: la aplicación parcial con el recorrido completo de Ana, los resultados actualizados de las pruebas, la corrección de P-03 con la opción B y el SRS v1.4 con los pendientes del incremento en servidor.</p>
-<div class="pide">
-<p style="margin-bottom:4pt"><b>Para aceptar, responda en el hilo de seguimiento</b> con un mensaje como este:</p>
-<p style="margin:0 0 4pt 10pt"><i>«Revisé prototipo_v3.html y los resultados de las pruebas. Acepto funcionalmente E3.»</i></p>
-<p style="margin:0">Su respuesta en el hilo queda como evidencia de la aceptación. Si tiene observaciones, puede escribirlas en el mismo mensaje.</p>
+<p style="margin-top:8pt">La firma del líder confirma que esta acta describe lo construido y probado por el equipo, y que registra fielmente la respuesta de la clienta.</p>
+<div style="display:flex;gap:40pt;margin-top:34pt">
+<div style="flex:1;border-top:1px solid #1f2a33;padding-top:4pt;font-size:9pt"><b>Zair de Jesus Vazquez Moreno</b><br>Líder de equipo · Equipo 3<br><br>Fecha: 30 de noviembre de 2026</div>
+<div style="flex:1;border-top:1px solid #1f2a33;padding-top:4pt;font-size:9pt"><b>Elena Vargas</b><br>Clienta<br><br>Aceptación por respuesta en el hilo, 30 de noviembre de 2026 (sección 10.3)</div>
 </div>
-<p style="margin-top:8pt">La firma del líder confirma que este documento describe lo construido y probado por el equipo.</p>
-<div style="display:flex;margin-top:34pt"><div style="flex:0 0 46%;border-top:1px solid #1f2a33;padding-top:4pt;font-size:9pt"><b>Zair de Jesus Vazquez Moreno</b><br>Líder de equipo · Equipo 3<br><br>Fecha: 30 de noviembre de 2026</div></div>
 </section>
 
 <section style="break-before:page;padding-top:160pt;text-align:center">
@@ -216,7 +249,7 @@ const doc = (titulo, cuerpo, extra = '') => `<!doctype html><html lang="es"><hea
 const tmp = mkdtempSync(join(tmpdir(), 'acta-e3-'));
 try {
   const actaSola = join(tmp, 'acta.pdf');
-  await htmlAPdf(doc('Construcción y validación · E3', acta), actaSola, 'Incremento E3 · Sistema de Seguimiento de Tutorías · Revisión 2');
+  await htmlAPdf(doc('Construcción y validación · E3', acta), actaSola, 'Incremento E3 · Sistema de Seguimiento de Tutorías · Revisión 3 · Aceptada');
   execFileSync('pdfunite', [actaSola, ANEXO, ACTA]);
   console.log('PDF generado:', ACTA);
   // Tabla de casos ancha: letra más chica para que quepan las 8 columnas
