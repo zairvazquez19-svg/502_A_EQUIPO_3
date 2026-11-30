@@ -1,0 +1,38 @@
+# Sistema de Seguimiento de Tutorías · incremento en servidor (supuesto I del SRS)
+# Uso: docker compose up -d --build   ·   docker compose exec api npm run db:preparar
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: tutorias
+      POSTGRES_PASSWORD: tutorias
+      POSTGRES_DB: tutorias
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --no-locale"
+    ports:
+      - "5432:5432"
+    volumes:
+      - tutorias_datos:/var/lib/postgresql/data   # RNF-05: los datos sobreviven a down/up
+      - ./servidor/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tutorias -d tutorias"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./servidor
+    environment:
+      DATABASE_URL: postgres://tutorias:tutorias@db:5432/tutorias
+      JWT_SECRETO: ${JWT_SECRETO:-secreto-de-desarrollo-cambiar}
+      # Fecha de referencia de la evidencia (RNF-08). Quitar para usar la fecha vigente.
+      FECHA_REFERENCIA: ${FECHA_REFERENCIA:-2026-11-03T12:00}
+      PUERTO: "3000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  tutorias_datos:
+    name: tutorias_datos

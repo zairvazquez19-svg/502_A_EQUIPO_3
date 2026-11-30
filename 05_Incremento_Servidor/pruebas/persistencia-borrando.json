@@ -1,0 +1,19 @@
+{
+  "entorno": "procesos locales (PostgreSQL 16 en 5433 con datos en servidor/.pgdatos-persistencia, API en 3000)",
+  "casos": [
+    {
+      "id": "PS-D01",
+      "caso": "Importar, asignar y registrar una sesión; reiniciar la API",
+      "esperado": "OAX 12; tutor de Ana: Lucía Herrera; sesiones de Ana: 1 antes y después",
+      "observado": "antes: OAX 12; tutor de Ana: Lucía Herrera; sesiones de Ana: 1 · después de reiniciar la API: OAX 12; tutor de Ana: Lucía Herrera; sesiones de Ana: 1",
+      "pasa": true
+    },
+    {
+      "id": "PS-D02",
+      "caso": "Reiniciar PostgreSQL y la API; luego bajar y subir todo BORRANDO los datos (comprobación de que el caso puede fallar)",
+      "esperado": "OAX 12; tutor de Ana: Lucía Herrera; sesiones de Ana: 1 después de cada reinicio",
+      "observado": "tras reiniciar PostgreSQL y la API: OAX 12; tutor de Ana: Lucía Herrera; sesiones de Ana: 1 · tras bajar y subir: OAX 8; tutor de Ana: sin tutor; sesiones de Ana: 0",
+      "pasa": false
+    }
+  ]
+}
