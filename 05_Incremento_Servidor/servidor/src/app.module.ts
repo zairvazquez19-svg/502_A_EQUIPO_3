@@ -7,10 +7,12 @@ import { EstudiantesController } from './estudiantes/estudiantes.controller';
 import { EstudiantesService } from './estudiantes/estudiantes.service';
 import { ImportacionesController } from './importaciones/importaciones.controller';
 import { ImportacionesService } from './importaciones/importaciones.service';
+import { SeguimientoController } from './seguimiento/seguimiento.controller';
+import { SeguimientoService } from './seguimiento/seguimiento.service';
 
 @Module({
   imports: [ComunModule, AuthModule],
-  controllers: [EstudiantesController, ImportacionesController, AsignacionesController],
-  providers: [EstudiantesService, ImportacionesService, AsignacionesService],
+  controllers: [EstudiantesController, ImportacionesController, AsignacionesController, SeguimientoController],
+  providers: [EstudiantesService, ImportacionesService, AsignacionesService, SeguimientoService],
 })
 export class AppModule {}
