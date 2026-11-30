@@ -84,6 +84,7 @@ La batería de pruebas de [`04_Entrega_E3/pruebas/`](../../04_Entrega_E3/pruebas
 | P-02 (media): se podía asignar un tutor de otra sede si se llamaba directamente a la función | `doAssign` exige que el tutor sea de la sede del estudiante | `doAssign` | RF-ASG-03, SRS §7 |
 | P-04 (baja): un campo CSV entre comillas con coma se partía en dos columnas | Lector de CSV que respeta comillas y comillas escapadas | nueva función `cells`, usada por `validateStu` y `validateAnt` | RF-IMP-02 |
 | P-05 (baja): la hora de la bitácora salía del reloj real y no de la fecha de prueba | La marca de tiempo se toma de `NOW` | `log` | RF-AUD-03, RNF-08 |
+| Problema 2 de E2: la tutora ficticia de PUE se llamaba igual que la clienta | Se renombra a «Marina Solís» (30 nov 2026) | constante `TUT` | Datos de prueba |
 
 **Pendiente:** P-03 (se puede crear un acuerdo con fecha límite ya pasada) espera la decisión de la clienta: ¿se permiten acuerdos retroactivos?
 
