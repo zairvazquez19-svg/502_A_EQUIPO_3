@@ -71,10 +71,11 @@ const cuerpo = `
 
 <h2>1. Qué necesitamos de usted</h2>
 <div class="pide">
+<p style="margin-bottom:4pt">Le pedimos <b>aprobar todo lo presentado en este documento</b>: el prototipo, la aplicación parcial, los resultados de las pruebas y las correcciones realizadas.</p>
 <ol>
 <li><b>Revisar</b> el prototipo navegable (sección 4) y, si lo desea, probar la aplicación parcial (sección 5).</li>
-<li><b>Una decisión (problema P-03, sección 7):</b> ¿se permiten acuerdos cuya fecha límite ya pasó?</li>
-<li><b>Firmar</b> la sección 10 con el resultado de su revisión.</li>
+<li><b>Elegir una opción para P-03</b> (sección 7): ¿se permiten acuerdos cuya fecha límite ya pasó?</li>
+<li><b>Responder en el hilo</b> con su aprobación y su opción para P-03, como se indica en la sección 10. No necesita firmar este documento.</li>
 </ol>
 </div>
 
@@ -129,7 +130,7 @@ ${tabla(['Tarea', 'Primera ejecución', 'Después de corregir'], [
 ${tabla(['#', 'Problema', 'Qué hicimos', '¿Requiere su decisión?'], [
   ['P-01<br><span class="alta">Alta</span>', 'Se aceptaba un antecedente académico de un periodo que aún no termina (2026-2). Al concluir el periodo, el dato real se rechazaría como «ya existe» y el dato prematuro quedaría fijo.', '<span class="ok">Corregido.</span> Solo se aceptan antecedentes de periodos concluidos.', 'No.'],
   ['P-02<br>Media', 'La regla «el tutor debe ser de la misma sede» solo estaba en la pantalla, no en la lógica.', '<span class="ok">Corregido.</span> La lógica la valida; también se aplicará en el servidor.', 'No.'],
-  ['P-03<br>Baja', 'Se puede registrar un acuerdo con fecha límite ya pasada. Por RN-04, el estudiante pasa en ese momento a «Requiere atención» por un acuerdo que nunca estuvo vigente.', 'Pendiente de su decisión.', '<b>Sí.</b> Marque una opción en la sección 10.'],
+  ['P-03<br>Baja', 'Se puede registrar un acuerdo con fecha límite ya pasada. Por RN-04, el estudiante pasa en ese momento a «Requiere atención» por un acuerdo que nunca estuvo vigente.', 'Pendiente de su decisión.', '<b>Sí.</b> Indique la opción A o B al responder (sección 10).'],
   ['P-04<br>Baja', 'Un nombre con coma entre comillas, como «"López, Ana María"» (así lo guarda Excel), se rechazaba.', '<span class="ok">Corregido.</span> El lector de CSV respeta las comillas.', 'No.'],
   ['P-05<br>Baja', 'La hora de la bitácora salía del reloj real y no de la fecha de prueba del sistema.', '<span class="ok">Corregido.</span>', 'No.'],
 ])}
@@ -155,21 +156,21 @@ ${tabla(['Versión', 'Fecha', 'Qué incluye'], [
 <p>Con su revisión y su decisión sobre P-03 actualizaremos el SRS a la versión 1.4 y el registro de cambios. Después se construirá el servidor (NestJS, PostgreSQL y node-postgres), que resuelve las limitaciones L-01 a L-03. Le avisaremos por el mismo hilo cuando esté listo para comprobarlo.</p>
 
 <section class="firmas">
-<h2>10. Revisión y firmas</h2>
-<p>La firma del líder confirma que este documento describe lo construido y probado. La firma de la clienta confirma que revisó el prototipo, la aplicación parcial y los resultados de las pruebas; no constituye la aceptación final del sistema.</p>
-<div class="casillas">
-<p><b>Resultado de la revisión:</b></p>
-<p>☐ Sin observaciones: se continúa con este diseño.</p>
-<p>☐ Con observaciones (anotarlas abajo o en el hilo de seguimiento).</p>
-<p style="margin-top:8pt"><b>Decisión sobre P-03</b> (acuerdos con fecha límite ya pasada):</p>
-<p>☐ A. Se permiten, con un aviso al tutor (por ejemplo, para registrar acuerdos tomados antes).</p>
-<p>☐ B. No se permiten: la fecha límite debe ser hoy o posterior.</p>
+<h2>10. Aprobación y firma</h2>
+<p>Con este documento solicitamos su <b>aprobación de todo lo presentado</b>: el prototipo en alta fidelidad, la aplicación parcial con el proceso principal completo, los resultados de las pruebas y las correcciones de los problemas P-01, P-02, P-04 y P-05.</p>
+<div class="pide">
+<p style="margin-bottom:4pt"><b>Para aprobar, responda en el hilo de seguimiento</b> con un mensaje como este:</p>
+<p style="margin:0 0 4pt 10pt"><i>«Apruebo lo presentado en el documento de E3. Para P-03 elijo la opción ___.»</i></p>
+<p style="margin:0">Su respuesta en el hilo queda como evidencia de la aprobación; no necesita firmar este documento. Si tiene observaciones, puede escribirlas en el mismo mensaje.</p>
 </div>
-<p style="margin-top:8pt"><b>Observaciones:</b></p>
-<div class="lineas"></div><div class="lineas"></div><div class="lineas"></div>
+<div class="casillas">
+<p style="margin-top:8pt"><b>Opciones para P-03</b> (acuerdos con fecha límite ya pasada):</p>
+<p>A. Se permiten, con un aviso al tutor (por ejemplo, para registrar acuerdos tomados antes).</p>
+<p>B. No se permiten: la fecha límite debe ser hoy o posterior.</p>
+</div>
+<p style="margin-top:8pt">La firma del líder confirma que este documento describe lo construido y probado por el equipo.</p>
 <div class="firma">
-<div><b>Zair de Jesus Vazquez Moreno</b><br>Líder de equipo · Equipo 3<br><br>Fecha: ____________________</div>
-<div><b>Elena Vargas</b><br>Clienta<br><br>Fecha: ____________________</div>
+<div style="flex:0 0 46%"><b>Zair de Jesus Vazquez Moreno</b><br>Líder de equipo · Equipo 3<br><br>Fecha: 30 de noviembre de 2026</div>
 </div>
 </section>
 
