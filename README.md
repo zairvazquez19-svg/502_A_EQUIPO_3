@@ -12,6 +12,33 @@ Este sistema da seguimiento a la tutoría de los estudiantes de tres campus:
 
 Hay cuatro roles: estudiante, tutor, coordinación de campus y coordinación nacional.
 
+## Entrega E3 · «3. Construir y validar»: estado de las evidencias
+
+**Objetivo:** demostrar un proceso principal funcional y gestionar la retroalimentación. **Fecha límite:** lunes 30 nov 2026, 9:59 a. m.
+
+**Proceso principal:** «Alta y seguimiento de un estudiante», con 5 tareas: importar estudiantes, importar antecedentes, asignar tutor, registrar sesión y acuerdo, y consultar el expediente.
+
+**Avance: 4 de 6 evidencias listas.**
+
+| # | Evidencia | Estado | Qué hay | Dónde |
+|---|---|---|---|---|
+| 1 | Desarrollo de prototipos (Figma) | ✅ Lista | 15 pantallas en alta fidelidad más una portada, navegables. Cada una tiene una ficha con la pantalla, el rol, el requisito y el criterio de aceptación. También en PDF. | [`02_Prototipos/figma_alta_fidelidad/`](02_Prototipos/figma_alta_fidelidad/) |
+| 2 | Aplicación parcial con un proceso principal completo (3 a 5 tareas) | ✅ Lista | El prototipo v3 en HTML hace las 5 tareas completas. Se abre en el navegador sin instalar nada. | [`02_Prototipos/v3_actual/prototipo_v3.html`](02_Prototipos/v3_actual/prototipo_v3.html) |
+| 3 | Código e historial de versiones (GitHub) | ✅ Lista | 5 *tags* de versión (`v1.0-E1` a `v5.0-E3-figma`), lo que cambió en cada commit y el flujo de ramas. | [`04_Entrega_E3/HISTORIAL_DE_VERSIONES.md`](04_Entrega_E3/HISTORIAL_DE_VERSIONES.md) |
+| 4 | Pruebas con resultados y problemas identificados | ✅ Lista | 39 casos automáticos: pasan 38. Se encontraron 5 problemas y ya se corrigieron 4 (P-01, P-02, P-04 y P-05). | [`04_Entrega_E3/pruebas/PRUEBAS_Y_RESULTADOS.md`](04_Entrega_E3/pruebas/PRUEBAS_Y_RESULTADOS.md) |
+| 5 | Revisión con la clienta y SRS actualizado | ⏳ Falta | Revisar con la clienta el prototipo y los resultados de las pruebas, con su firma de aprobación. Ella decide P-03 (¿se permiten acuerdos con fecha límite ya pasada?). Después, actualizar el SRS a v1.4. | — |
+| 6 | Registro de cambios y uso de IA | ⏳ Falta | Registro de cambios respecto al alcance y un apartado sobre el uso de IA en la entrega. Ya hay insumos en [`CAMBIOS_v3.md`](02_Prototipos/v3_actual/CAMBIOS_v3.md) y en el historial de versiones. | — |
+
+### Pendientes de esta entrega
+
+- [ ] **Evidencia 5:** revisión con la clienta, con su firma, la decisión sobre P-03 y el SRS v1.4.
+- [ ] **Evidencia 6:** registro de cambios y uso de IA.
+- [ ] **Figma:** compartir el archivo con «Anyone with the link → can view», para que el maestro pueda abrir el enlace.
+- [ ] **Figma:** corregir en la portada «16 pantallas» por «15 pantallas y portada» y volver a exportar el PDF.
+- [ ] **P-03:** cuando la clienta decida, ajustar `doAcu` y el caso PR-31, y volver a ejecutar las pruebas.
+- [ ] **Opcional (evidencia 2):** guía breve para recorrer las 5 tareas dentro del v3: qué rol elegir y qué botón pulsar.
+- [ ] **Al final:** marcar la versión entregada con el *tag* `v5.0-E3`.
+
 ## Qué se está haciendo ahora
 
 | Etapa | Qué es | Estado |
