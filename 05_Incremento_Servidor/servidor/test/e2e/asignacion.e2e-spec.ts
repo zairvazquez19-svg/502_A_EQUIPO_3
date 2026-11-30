@@ -50,6 +50,14 @@ describe('Asignación de tutor', () => {
     registrarObservado('PS-P06', `asignar tutor: ${r.status}`);
   });
 
+  it('GET /tutores lista solo los tutores de la sede de la coordinación', async () => {
+    const r = await get('coord.oax@mixteca.edu.mx', '/tutores');
+    expect(r.status).toBe(200);
+    expect(r.body.map((t: any) => t.nombre)).toEqual(['Lucía Herrera', 'Raúl Mendoza']);
+    expect(r.body[0].id).toBe(await idDe('lucia.herrera@mixteca.edu.mx'));
+    expect((await get('lucia.herrera@mixteca.edu.mx', '/tutores')).status).toBe(403);
+  });
+
   it('el motivo es obligatorio (sin contar espacios)', async () => {
     const r = await asignar('coord.oax@mixteca.edu.mx', 'OAX/00260101', { tutorId: await idDe('lucia.herrera@mixteca.edu.mx'), motivo: '   ' });
     expect(r.status).toBe(422);
