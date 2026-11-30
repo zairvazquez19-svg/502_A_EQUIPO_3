@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Entrega E3 · Evidencias completas</title>
+<!-- Fuente del PDF 0_Entrega_E3_completa.pdf. Se genera con: bash 04_Entrega_E3/_generar_entrega_completa.sh
+     Las marcas {{P_...}} se sustituyen por el número de página real de cada anexo dentro del PDF final. -->
+<style>
+@page { size: letter; margin: 0.85in 0.85in 0.8in 0.85in; }
+html { font: 10pt/1.45 Helvetica, Arial, sans-serif; color: #1f2a33; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; }
+.banda { border-bottom: 2px solid #2a7f8f; color: #14284b; font: bold 8.5pt Helvetica, Arial, sans-serif; padding-bottom: 4pt; margin-bottom: 14pt; }
+h1 { color: #14284b; font-size: 22pt; margin: 0 0 4pt; line-height: 1.15; }
+.sub { color: #5b6b78; font-size: 11.5pt; margin: 0 0 2pt; }
+.meta { color: #5b6b78; font-size: 9pt; margin: 6pt 0 12pt; }
+h2 { color: #14284b; font-size: 14pt; margin: 18pt 0 6pt; break-after: avoid; border-bottom: 1px solid #d3dce1; padding-bottom: 3pt; }
+h2 .num { display: inline-block; background: #14284b; color: #fff; border-radius: 3pt; padding: 0 6pt; margin-right: 6pt; font-size: 11pt; }
+h3 { color: #14284b; font-size: 10.5pt; margin: 10pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin: 0 0 2pt; }
+a { color: #1d5f8a; word-break: break-all; }
+code { font: 8.6pt Consolas, Menlo, monospace; background: #eef2f5; padding: 0 2pt; }
+.nota { background: #eaf0f3; padding: 8pt 10pt; color: #3d4d59; margin: 8pt 0; }
+.hecho { background: #e3f2ec; border-left: 4px solid #1f7a5a; padding: 8pt 10pt; margin: 8pt 0; }
+.pide { background: #fdf3e1; border-left: 4px solid #c98a1b; padding: 8pt 10pt; margin: 8pt 0; }
+.ok { color: #1f7a5a; font-weight: 700; }
+.alta { color: #b3261e; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 8.6pt; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { background: #14284b; color: #fff; text-align: left; padding: 4pt 5pt; font-weight: 700; }
+td { border-bottom: 1px solid #d3dce1; padding: 4pt 5pt; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f4f7f9; }
+td.nw { white-space: nowrap; }
+.salto { break-before: page; }
+.cifras { display: flex; gap: 8pt; margin: 8pt 0 10pt; }
+.cifras div { flex: 1; background: #f4f7f9; border-top: 3px solid #2a7f8f; padding: 6pt 8pt; }
+.cifras b { display: block; font-size: 16pt; color: #14284b; }
+.cifras span { font-size: 8pt; color: #5b6b78; }
+.firma { margin-top: 26pt; display: flex; gap: 40pt; }
+.firma div { flex: 1; border-top: 1px solid #1f2a33; padding-top: 4pt; font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<div class="banda">Entrega E3 · «3. Construir y validar» · Sistema de Seguimiento de Tutorías · Equipo 3 (502 A)</div>
+
+<h1>Entrega E3 · Construir y validar</h1>
+<p class="sub">Evidencias completas: prototipo, aplicación parcial, versiones, pruebas, revisión con la clienta, registro de cambios y uso de IA</p>
+<p class="meta">Universidad Tecnológica de la Mixteca · Ingeniería de Software · Líder de equipo: Zair de Jesus Vazquez Moreno · Clienta: Elena Vargas · 30 de noviembre de 2026 · Base: <b>SRS v1.4</b> · Todos los datos son ficticios</p>
+
+<div class="hecho"><b>E3 aceptada funcionalmente por la clienta</b> el 30 de noviembre de 2026 para la aplicación parcial local: <b>43 de 43</b> casos de prueba y <b>16 de 16</b> criterios de aceptación. Este documento reúne en un solo PDF las <b>6 evidencias</b> que pide la entrega y anexa los documentos completos que respaldan cada una.</div>
+
+<div class="cifras">
+  <div><b>5</b><span>tareas del proceso principal</span></div>
+  <div><b>15</b><span>pantallas en alta fidelidad y portada (Figma)</span></div>
+  <div><b>43 / 43</b><span>casos de prueba automáticos</span></div>
+  <div><b>16 / 16</b><span>criterios de aceptación</span></div>
+  <div><b>5 / 5</b><span>problemas corregidos</span></div>
+</div>
+
+<h3>Proceso principal: «Alta y seguimiento de un estudiante»</h3>
+<p>Las cinco tareas siguen a una misma estudiante ficticia, <b>Ana Cruz López</b>: (1) importar estudiantes desde CSV, (2) importar antecedentes académicos, (3) asignar tutor, (4) registrar sesión y acuerdo, y (5) consultar el expediente. Los roles que intervienen son coordinación de campus y tutora.</p>
+
+<h3>Índice de evidencias</h3>
+<table>
+<thead><tr><th>#</th><th>Evidencia que pide la entrega</th><th>Estado</th><th>En este documento</th><th>Respaldo completo (página del PDF)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Desarrollo de prototipos (Figma)</td><td class="ok">Lista</td><td>Sección 1</td><td>Anexo A, prototipo en alta fidelidad: pág. {{P_FIGMA}}</td></tr>
+<tr><td>2</td><td>Aplicación parcial con un proceso principal completo (3 a 5 tareas)</td><td class="ok">Lista</td><td>Sección 2</td><td>Anexo A, acta desde la pág. {{P_ACTA}} (ver su sección 5)</td></tr>
+<tr><td>3</td><td>Código e historial de versiones (GitHub)</td><td class="ok">Lista</td><td>Sección 3</td><td>Repositorio y <code>HISTORIAL_DE_VERSIONES.md</code></td></tr>
+<tr><td>4</td><td>Pruebas con resultados y problemas identificados</td><td class="ok">Lista</td><td>Sección 4</td><td>Anexo C, resultados de pruebas: pág. {{P_RES}}</td></tr>
+<tr><td>5</td><td>Revisión con la clienta y SRS actualizado</td><td class="ok">Lista</td><td>Sección 5</td><td>Anexo A, acta: pág. {{P_ACTA}} · Anexo B, SRS v1.4: pág. {{P_SRS}}</td></tr>
+<tr><td>6</td><td>Registro de cambios y uso de IA</td><td class="ok">Lista</td><td>Sección 6 (completa aquí)</td><td>—</td></tr>
+</tbody>
+</table>
+<p class="nota" style="font-size:9pt">Repositorio: <a href="https://github.com/zairvazquez19-svg/502_A_EQUIPO_3">https://github.com/zairvazquez19-svg/502_A_EQUIPO_3</a> · Versión entregada: <i>tag</i> <code>v5.0-E3</code>.</p>
+
+<!-- ───────────────────────────── 1 ───────────────────────────── -->
+<h2 class="salto"><span class="num">1</span>Desarrollo de prototipos (Figma)</h2>
+<p>Prototipo navegable en <b>alta fidelidad</b> del proceso principal: <b>15 pantallas más una portada</b>, de P1.1 a P5.3. Sustituye a las tres fidelidades (baja, media y alta) de la entrega E2. Los textos y datos de cada pantalla se tomaron del prototipo v3 ejecutado en el navegador, así que el diseño coincide con la aplicación parcial.</p>
+<p>Cada pantalla empieza con una <b>ficha</b> (banda morada) que indica el código, el nombre, la tarea, el rol, el requisito del SRS, el criterio de aceptación y qué valida.</p>
+<table>
+<thead><tr><th>Tarea</th><th>Pantallas</th><th>Rol</th><th>Criterios</th></tr></thead>
+<tbody>
+<tr><td>1. Importar estudiantes desde CSV</td><td>P1.1 a P1.4</td><td>Coordinación de campus (OAX)</td><td>CA-01, CA-02</td></tr>
+<tr><td>2. Importar antecedentes académicos</td><td>P2.1, P2.2</td><td>Coordinación de campus (OAX)</td><td>CA-03, CA-04</td></tr>
+<tr><td>3. Asignar tutor con motivo</td><td>P3.1 a P3.3</td><td>Coordinación de campus (OAX)</td><td>CA-02, CA-05</td></tr>
+<tr><td>4. Registrar sesión, acuerdo y seguimiento</td><td>P4.1 a P4.3</td><td>Tutora (Lucía Herrera)</td><td>CA-11</td></tr>
+<tr><td>5. Consultar el expediente</td><td>P5.1 a P5.3</td><td>Tutora y estudiante</td><td>CA-09, CA-10</td></tr>
+</tbody>
+</table>
+<ul>
+<li><b>Prototipo navegable:</b> <a href="https://www.figma.com/proto/yr6CiT60vetUCcyweKJ6Ee/Tutor%C3%ADas-%C2%B7-Proceso-principal-%C2%B7-Alta-fidelidad?node-id=8-937&amp;starting-point-node-id=8%3A937&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;show-proto-sidebar=1">abrir en Figma</a> (empieza en la portada; se avanza con los botones o con clic en la banda morada).</li>
+<li><b>Archivo de diseño:</b> <a href="https://www.figma.com/design/yr6CiT60vetUCcyweKJ6Ee">https://www.figma.com/design/yr6CiT60vetUCcyweKJ6Ee</a></li>
+<li><b>Las 16 páginas</b> (portada y 15 pantallas) están en este PDF a partir de la <b>página {{P_FIGMA}}</b>.</li>
+</ul>
+
+<!-- ───────────────────────────── 2 ───────────────────────────── -->
+<h2><span class="num">2</span>Aplicación parcial con el proceso principal completo</h2>
+<p>La aplicación parcial es el <b>prototipo v3</b>: ejecuta las <b>5 tareas completas</b> en el navegador, sin instalar nada. Desde el 30 nov está separada en capas, en tres archivos que van en la misma carpeta:</p>
+<table>
+<thead><tr><th>Archivo</th><th>Contenido</th></tr></thead>
+<tbody>
+<tr><td class="nw"><code>prototipo_v3.html</code></td><td>Estructura. Es el archivo que se abre con doble clic.</td></tr>
+<tr><td class="nw"><code>prototipo_v3.css</code></td><td>Estilos (tema claro y oscuro).</td></tr>
+<tr><td class="nw"><code>prototipo_v3.js</code></td><td>Lógica: datos, reglas, permisos, importación «todo o nada», interfaz y verificación de criterios.</td></tr>
+</tbody>
+</table>
+<p>Ubicación: <code>02_Prototipos/v3_actual/</code>. Arriba se elige el rol en «Ver como» y el usuario. La fecha de referencia del sistema es el <b>3 nov 2026</b> y los datos se reinician al recargar, por eso las tareas se recorren en orden y en la misma sesión.</p>
+<h3>Recorrido de Ana (resumen)</h3>
+<table>
+<thead><tr><th>Tarea</th><th>Rol</th><th>Qué se hace</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Coordinación de campus OAX</td><td>Validar el CSV con errores y después el corregido; confirmar e importar.</td><td>Rechazado con 7 errores; después 8 → 12 estudiantes.</td></tr>
+<tr><td>2</td><td>Coordinación de campus OAX</td><td>Lo mismo con el archivo de antecedentes.</td><td>Rechazado con 7 errores; después 13 → 17.</td></tr>
+<tr><td>3</td><td>Coordinación de campus OAX</td><td>Asignar a Ana la tutora Lucía Herrera, con motivo «Asignación inicial».</td><td>Un solo tutor activo, historial y bitácora.</td></tr>
+<tr><td>4</td><td>Tutora Lucía Herrera</td><td>Registrar sesión (asistió), acuerdo con límite 17 nov y próxima fecha de seguimiento.</td><td>Un acuerdo con fecha anterior al 3 nov se rechaza (P-03, opción B).</td></tr>
+<tr><td>5</td><td>Tutora Lucía Herrera</td><td>Abrir el expediente de Ana.</td><td>Muestra la sesión, el acuerdo «Pendiente» y el seguimiento; ya no está pendiente de asignación.</td></tr>
+</tbody>
+</table>
+<p>El guion paso a paso, con campos y botones, está en la sección 5 del acta (Anexo A, que empieza en la página {{P_ACTA}}). La pestaña <b>Verificación</b> de la aplicación ejecuta los criterios CA-01 a CA-16 y muestra lo esperado frente a lo obtenido.</p>
+
+<!-- ───────────────────────────── 3 ───────────────────────────── -->
+<h2><span class="num">3</span>Código e historial de versiones (GitHub)</h2>
+<p>Todo el código y los documentos están en el repositorio del equipo: <a href="https://github.com/zairvazquez19-svg/502_A_EQUIPO_3">https://github.com/zairvazquez19-svg/502_A_EQUIPO_3</a>. Cada etapa quedó marcada con un <i>tag</i> anotado de Git:</p>
+<table>
+<thead><tr><th>Versión</th><th>Fecha</th><th>Commit</th><th>Qué incluye</th></tr></thead>
+<tbody>
+<tr><td class="nw"><code>v1.0-E1</code></td><td class="nw">12 nov</td><td><code>0f36142</code></td><td>Entrega E1 · Requerimientos: entrevistas, SRS, método y métricas, plan y minuta de alcance.</td></tr>
+<tr><td class="nw"><code>v2.0-prototipo</code></td><td class="nw">25 nov</td><td><code>886d750</code></td><td>Prototipo v2 en HTML; el que revisó la clienta (12 observaciones).</td></tr>
+<tr><td class="nw"><code>v3.0-prototipo</code></td><td class="nw">26 nov</td><td><code>d9e47fc</code></td><td>Prototipo v3: corrige el v2, completa lo que faltaba frente al SRS y verifica CA-01 a CA-15.</td></tr>
+<tr><td class="nw"><code>v4.0-E2</code></td><td class="nw">29 nov</td><td><code>8ab97b3</code></td><td>Entrega E2: 13 pantallas en tres fidelidades, procesos y problemas.</td></tr>
+<tr><td class="nw"><code>v5.0-E3-figma</code></td><td class="nw">29 nov</td><td><code>f5bc53e</code></td><td>Prototipo Figma en alta fidelidad (15 pantallas y portada).</td></tr>
+<tr><td class="nw"><code>v5.0-E3</code></td><td class="nw">30 nov</td><td>—</td><td>Entrega E3 aceptada: aplicación parcial en capas, pruebas 43/43 y 16/16, acta revisión 3, SRS v1.4 y este documento.</td></tr>
+</tbody>
+</table>
+<h3>Ramas y convención de mensajes</h3>
+<ul>
+<li><b><code>main</code></b>: versión estable. La rama <code>entrega-lunes</code> se unió a <code>main</code> con <code>git merge --no-ff</code> (commit <code>ad06188</code>, 29 nov) y después se eliminó.</li>
+<li><b><code>incremento-servidor</code></b>: trabajo del siguiente incremento (NestJS y PostgreSQL), autorizado por la clienta al aceptar E3.</li>
+<li>Desde E3, cada commit dice en español <b>qué cambió</b>, un commit por cambio con sentido propio, y los que se hicieron con ayuda de IA lo indican con la línea <code>Co-Authored-By</code> (sección 6.2).</li>
+<li>Los primeros commits tienen mensajes genéricos («prototipo», «Cambios 3»). <b>No se reescribió el historial</b>; <code>HISTORIAL_DE_VERSIONES.md</code> explica qué cambió en cada uno.</li>
+</ul>
+<p class="nota" style="font-size:9pt">Para verificarlo: <code>git log --oneline --graph --all --decorate</code> · <code>git tag -n</code> · página de <i>tags</i>: <a href="https://github.com/zairvazquez19-svg/502_A_EQUIPO_3/tags">github.com/zairvazquez19-svg/502_A_EQUIPO_3/tags</a></p>
+
+<!-- ───────────────────────────── 4 ───────────────────────────── -->
+<h2><span class="num">4</span>Pruebas con resultados y problemas identificados</h2>
+<p>Las pruebas son <b>automáticas y repetibles</b>: cada caso abre la aplicación parcial en una página nueva, actúa sobre la interfaz como lo haría una persona y compara lo obtenido con lo esperado. Última ejecución: 30 nov 2026. Se repiten con <code>node 04_Entrega_E3/pruebas/ejecutar_pruebas.mjs</code>.</p>
+<table>
+<thead><tr><th>Tarea</th><th>1.ª ejecución</th><th>Tras corregir P-01, P-02, P-04, P-05</th><th>Final (revisión 2)</th></tr></thead>
+<tbody>
+<tr><td>1. Importar estudiantes</td><td>7 de 8</td><td>9 de 9</td><td class="ok">9 de 9</td></tr>
+<tr><td>2. Importar antecedentes</td><td>5 de 6</td><td>6 de 6</td><td class="ok">6 de 6</td></tr>
+<tr><td>3. Asignar tutor</td><td>6 de 7</td><td>7 de 7</td><td class="ok">7 de 7</td></tr>
+<tr><td>4. Registrar sesión y acuerdo</td><td>9 de 10</td><td>9 de 10</td><td class="ok">13 de 13</td></tr>
+<tr><td>5. Consultar el expediente</td><td>6 de 6</td><td>6 de 6</td><td class="ok">6 de 6</td></tr>
+<tr><td>Recorrido completo de Ana (PR-40)</td><td>—</td><td>—</td><td class="ok">1 de 1</td></tr>
+<tr><td>Bitácora (transversal)</td><td>0 de 1</td><td>1 de 1</td><td class="ok">1 de 1</td></tr>
+<tr><td><b>Total</b></td><td><b>33 de 38</b></td><td><b>38 de 39</b></td><td class="ok"><b>43 de 43</b></td></tr>
+<tr><td>Verificación integrada (criterios)</td><td>15 de 15</td><td>15 de 15</td><td class="ok"><b>16 de 16</b></td></tr>
+</tbody>
+</table>
+<h3>Problemas identificados</h3>
+<table>
+<thead><tr><th>#</th><th>Severidad</th><th>Problema</th><th>Corrección</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>P-01</td><td class="alta">Alta</td><td>Se aceptaba un antecedente de un periodo que aún no termina (2026-2).</td><td>Solo se aceptan periodos concluidos.</td><td class="ok">Corregido (PR-14)</td></tr>
+<tr><td>P-02</td><td>Media</td><td>La regla «tutor de la misma sede» solo estaba en la pantalla.</td><td>La valida la lógica; también el servidor.</td><td class="ok">Corregido (PR-21)</td></tr>
+<tr><td>P-03</td><td>Baja</td><td>Se podía registrar un acuerdo con fecha límite pasada.</td><td>Opción B de la clienta: fecha de hoy o posterior; los vencidos ya registrados se conservan (CA-16).</td><td class="ok">Corregido (PR-31a a c, PR-41)</td></tr>
+<tr><td>P-04</td><td>Baja</td><td>Un nombre con coma entre comillas (como lo guarda Excel) se rechazaba.</td><td>El lector de CSV respeta las comillas.</td><td class="ok">Corregido (PR-07, PR-39)</td></tr>
+<tr><td>P-05</td><td>Baja</td><td>La hora de la bitácora salía del reloj real y no de la fecha del sistema.</td><td>La bitácora usa la fecha del sistema.</td><td class="ok">Corregido (PR-38)</td></tr>
+</tbody>
+</table>
+<p>Limitaciones conocidas que <b>no son fallas</b> de esta versión y pasan al incremento en servidor: autenticación por perfil (L-01, RNF-01), persistencia en PostgreSQL (L-02, RNF-05) e importación transaccional con reversión ante una falla (L-03, RNF-02). El detalle de los 43 casos está en el Anexo C, a partir de la página {{P_RES}}.</p>
+
+<!-- ───────────────────────────── 5 ───────────────────────────── -->
+<h2><span class="num">5</span>Revisión con la clienta y SRS actualizado</h2>
+<table>
+<thead><tr><th>Paso</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td class="nw">Revisión 1 del acta</td><td>La clienta aceptó con observaciones el diseño del recorrido, dejó pendiente la aceptación funcional hasta revisar el HTML y eligió la <b>opción B</b> para P-03.</td></tr>
+<tr><td class="nw">Revisión 2 del acta</td><td>Se atendieron sus observaciones: el recorrido cierra en el expediente de Ana (PR-40), los demás expedientes pasan a casos complementarios, P-03 se incorporó al SRS v1.4 con CA-16 y se identificaron los pendientes del servidor.</td></tr>
+<tr><td class="nw"><b>Revisión 3 del acta</b></td><td><span class="ok">Aceptada funcionalmente</span> el <b>30 nov 2026</b> por Elena Vargas, por el hilo de seguimiento, para la aplicación parcial local. Autorizó avanzar con el incremento en servidor.</td></tr>
+</tbody>
+</table>
+<h3>SRS v1.4: qué cambió</h3>
+<ul>
+<li><b>RF-ACU-01:</b> la fecha límite de un acuerdo nuevo debe ser hoy o posterior; si es anterior, se rechaza con un mensaje que indica la fecha mínima.</li>
+<li><b>RF-ACU-04:</b> los acuerdos vencidos ya registrados se conservan en el historial y siguen contando para RN-04.</li>
+<li>Restricción en el modelo de datos (Acuerdo), nueva excepción y nuevo criterio <b>CA-16</b> (pruebas PR-31a a PR-31c y PR-41).</li>
+<li><b>RNF-02</b> precisa la reversión completa ante una falla a mitad de la importación.</li>
+<li>Nueva <b>sección 12</b>: pendientes del incremento en servidor (RNF-01, RNF-02 y RNF-05).</li>
+</ul>
+<p>Acta completa con la respuesta textual de la clienta: Anexo A, página {{P_ACTA}}. SRS v1.4 completo: Anexo B, página {{P_SRS}}.</p>
+
+<!-- ───────────────────────────── 6 ───────────────────────────── -->
+<h2 class="salto"><span class="num">6</span>Registro de cambios y uso de IA</h2>
+
+<h3>6.1 Registro de cambios respecto al alcance</h3>
+<p>El alcance lo aprobó la clienta el 3 nov 2026 (minuta de E1). La regla del equipo fue <b>no agregar funciones fuera del SRS</b>: cada cambio corrige, aclara o completa algo ya acordado, y los que modifican una regla se aprobaron por la clienta y se registraron en el SRS.</p>
+<table>
+<thead><tr><th>Fecha</th><th>Cambio</th><th>Motivo</th><th>¿Cambia el alcance?</th><th>Aprobación / registro</th></tr></thead>
+<tbody>
+<tr><td class="nw">3 nov</td><td>Supuestos A a I adoptados por decisión ejecutiva del líder y el equipo.</td><td>La clienta no respondió algunos puntos de las entrevistas.</td><td>No: se eligió el menor alcance posible.</td><td>SRS §3; pendientes de confirmación por escrito.</td></tr>
+<tr><td class="nw">26 nov</td><td>Prototipo v3: corrige 3 errores del v2 y completa lo que faltaba frente al SRS (antecedentes, historial de asignaciones, aporte del estudiante, filtros, bitácora por sede).</td><td>Observaciones de la clienta (minuta §6) y huecos frente al SRS.</td><td>No: todo estaba en el SRS.</td><td><code>CAMBIOS_v3.md</code>; tag <code>v3.0-prototipo</code>.</td></tr>
+<tr><td class="nw">29 nov</td><td>Prototipo Figma solo en alta fidelidad (15 pantallas y portada) en lugar de tres fidelidades.</td><td>La entrega E3 pide el prototipo del proceso principal; se unificó con la aplicación.</td><td>No (forma de presentarlo).</td><td>Tag <code>v5.0-E3-figma</code>.</td></tr>
+<tr><td class="nw">29 nov</td><td>Corrección de P-01, P-02, P-04 y P-05.</td><td>Problemas encontrados en las pruebas.</td><td>No: hacen cumplir reglas existentes.</td><td>Commit <code>a86ecef</code>.</td></tr>
+<tr><td class="nw">30 nov</td><td>Tutora ficticia de PUE renombrada a «Marina Solís».</td><td>Coincidía con el nombre de la clienta (problema 2 de E2).</td><td>No (solo datos de prueba).</td><td>Commit <code>fae2079</code>.</td></tr>
+<tr><td class="nw">30 nov</td><td><b>P-03, opción B:</b> la fecha límite de un acuerdo nuevo debe ser hoy o posterior.</td><td>Decisión de la clienta en la revisión 1.</td><td><b>Sí, precisa una regla</b> (RF-ACU-01, RF-ACU-04).</td><td>Aprobada por la clienta; SRS v1.4 y CA-16.</td></tr>
+<tr><td class="nw">30 nov</td><td>El recorrido cierra en el expediente de Ana; Diego, Gabriela y Carla pasan a casos complementarios.</td><td>Observación de continuidad de la clienta.</td><td>No (orden de la demostración).</td><td>Acta revisión 2; PR-40.</td></tr>
+<tr><td class="nw">30 nov</td><td>Aplicación parcial separada en HTML, CSS y JS.</td><td>Organización del código por capas.</td><td>No: pasan los mismos 43/43 y 16/16.</td><td>Commit <code>262e963</code>.</td></tr>
+<tr><td class="nw">30 nov</td><td>Autenticación, persistencia e importación transaccional se mueven al incremento en servidor.</td><td>La aplicación parcial corre solo en el navegador.</td><td>No: se reprograman, no se quitan.</td><td>Aceptado por la clienta; SRS v1.4 §12.</td></tr>
+</tbody>
+</table>
+
+<h3>6.2 Uso de inteligencia artificial</h3>
+<p><b>Herramienta:</b> Claude Code (asistente de programación de Anthropic, modelo Claude Opus 5.5), usado desde el editor y la terminal sobre el repositorio del equipo.</p>
+<p><b>Cómo se registra:</b> cada commit hecho con ayuda de la IA lleva al final la línea <code>Co-Authored-By: Claude Opus 5.5</code>, así cualquiera puede comprobarlo en el historial (<code>git log</code>). De los 29 commits del repositorio, <b>19</b> tienen esa marca: 13 de la entrega E2/E3 y 6 del incremento en servidor.</p>
+<table>
+<thead><tr><th>Para qué se usó</th><th>Ejemplos (commit)</th><th>Qué hizo el equipo</th></tr></thead>
+<tbody>
+<tr><td>Escribir las pruebas automáticas y el ejecutor que genera los resultados.</td><td><code>9b370f5</code></td><td>Definió los casos a partir de los criterios del SRS y revisó que lo «esperado» coincidiera con lo acordado con la clienta.</td></tr>
+<tr><td>Corregir los problemas encontrados en las pruebas.</td><td><code>a86ecef</code> (P-01, P-02, P-04, P-05)</td><td>Decidió cómo corregir cada problema; volvió a ejecutar las pruebas para comprobarlo.</td></tr>
+<tr><td>Fichas y textos del prototipo Figma a partir del v3.</td><td><code>f5bc53e</code>, <code>a83d2d2</code></td><td>Armó y revisó el prototipo en Figma; corrigió el conteo de pantallas.</td></tr>
+<tr><td>Redactar y ordenar documentación: README, historial de versiones, plan del servidor.</td><td><code>3d9c9f1</code>, <code>785ee4d</code>, <code>5fbadae</code>, <code>b713635</code></td><td>Revisó que lo escrito reflejara lo ocurrido; no se reescribió el historial de Git.</td></tr>
+<tr><td>Scripts que generan los PDF para la clienta (acta, resultados, SRS) y este documento.</td><td><code>fae2079</code>, <code>e5ee536</code></td><td>Revisó el contenido antes de enviarlo; la firma y las decisiones son del líder.</td></tr>
+<tr><td>Incremento en servidor (NestJS y PostgreSQL): esquema, autenticación, permisos, importación transaccional y asignación.</td><td><code>944d69f</code> a <code>99a9ec3</code></td><td>Trabajo del siguiente incremento; se verificará con pruebas propias y se compartirá con la clienta.</td></tr>
+</tbody>
+</table>
+<h3>Lo que no hizo la IA</h3>
+<ul>
+<li><b>Las decisiones:</b> la decisión ejecutiva sobre los supuestos A a I la tomaron el líder y el equipo; la opción B de P-03 y la aceptación de E3 son de la clienta.</li>
+<li><b>Las entrevistas y la relación con la clienta:</b> las condujo el equipo por el hilo de seguimiento.</li>
+<li><b>La validación final:</b> ningún resultado se dio por bueno sin ejecutar las pruebas; las cifras de este documento (43/43 y 16/16) salen de la última ejecución.</li>
+</ul>
+<h3>Controles aplicados</h3>
+<ul>
+<li>Todo el código generado o modificado con IA pasa por las <b>pruebas automáticas</b> antes de entregarse.</li>
+<li>Solo se usan <b>datos ficticios</b>: no se compartió con la IA información real de estudiantes.</li>
+<li>La autoría queda <b>marcada en cada commit</b> y la responsabilidad de lo entregado es del equipo.</li>
+</ul>
+
+<div class="firma">
+  <div><b>Zair de Jesus Vazquez Moreno</b><br>Líder de equipo · Equipo 3</div>
+  <div><b>Fecha de entrega</b><br>30 de noviembre de 2026</div>
+</div>
+
+<h2 class="salto">Anexos</h2>
+<table>
+<thead><tr><th>Anexo</th><th>Documento</th><th>Evidencias</th><th>Páginas de este PDF</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Acta «Construcción y validación del proceso principal», revisión 3 (aceptada), con el prototipo Figma en alta fidelidad al final</td><td>1, 2, 5</td><td>{{P_ACTA}} a {{P_ACTA_FIN}} (prototipo: {{P_FIGMA}} a {{P_ACTA_FIN}})</td></tr>
+<tr><td>B</td><td>SRS v1.4 · Sistema de Seguimiento de Tutorías</td><td>5</td><td>{{P_SRS}} a {{P_SRS_FIN}}</td></tr>
+<tr><td>C</td><td>Resultados de las pruebas (43 casos y 16 criterios)</td><td>4</td><td>{{P_RES}} a {{P_RES_FIN}}</td></tr>
+</tbody>
+</table>
+<p class="nota">Los anexos son los mismos documentos que revisó y aceptó la clienta; se incluyen sin cambios.</p>
+
+</body>
+</html>
