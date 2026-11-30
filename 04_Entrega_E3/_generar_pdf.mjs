@@ -1,211 +1,227 @@
-// Genera el PDF para la clienta de la entrega E3 («Construir y validar»).
+// Genera los PDF para la clienta de la entrega E3 («Construir y validar»), revisión 2:
+//   1_Construir_y_validar_revision_clienta.pdf   acta (con el prototipo Figma como anexo)
+//   3_Resultados_de_pruebas.pdf                  resultado actualizado de las pruebas
 //
-// Uso (desde la raíz del repositorio):
+// Uso (desde la raíz del repositorio), después de ejecutar las pruebas:
+//   node 04_Entrega_E3/pruebas/ejecutar_pruebas.mjs
 //   node 04_Entrega_E3/_generar_pdf.mjs
 //
-// Requisitos: Node 22+, Google Chrome y pdfunite (poppler). Toma las cifras de las pruebas de
-// pruebas/resultados.json y agrega como anexo el PDF exportado de Figma.
-// Resultado: 04_Entrega_E3/1_Construir_y_validar_revision_clienta.pdf
+// Requisitos: Node 22+, Google Chrome y pdfunite (poppler). Toma las cifras de pruebas/resultados.json
+// y la captura del recorrido de Ana de pruebas/recorrido_ana_expediente.png.
 
-import { spawn, execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { CSS, esc, tabla, htmlAPdf } from './_pdf.mjs';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = resolve(aqui, '..');
-const SALIDA = join(aqui, '1_Construir_y_validar_revision_clienta.pdf');
+const ACTA = join(aqui, '1_Construir_y_validar_revision_clienta.pdf');
+const RESULTADOS = join(aqui, '3_Resultados_de_pruebas.pdf');
 const ANEXO = join(raiz, '02_Prototipos/figma_alta_fidelidad/Prototipo_alta_fidelidad.pdf');
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const FIGMA_PROTO = 'https://www.figma.com/proto/yr6CiT60vetUCcyweKJ6Ee/Tutor%C3%ADas-%C2%B7-Proceso-principal-%C2%B7-Alta-fidelidad?node-id=8-937&starting-point-node-id=8%3A937&scaling=min-zoom&content-scaling=fixed&show-proto-sidebar=1';
 const FIGMA_ARCHIVO = 'https://www.figma.com/design/yr6CiT60vetUCcyweKJ6Ee/Tutor%C3%ADas-%C2%B7-Proceso-principal-%C2%B7-Alta-fidelidad?node-id=0-1&t=js6OkWAEQn5ySnFp-1';
 const REPO = 'https://github.com/zairvazquez19-svg/502_A_EQUIPO_3';
 
 const R = JSON.parse(readFileSync(join(aqui, 'pruebas/resultados.json'), 'utf8'));
+const caso = id => R.resultados.find(r => r.id === id);
 const porTarea = t => { const x = R.resultados.filter(r => r.tarea.startsWith(t)); return `${x.filter(r => r.pasa).length} de ${x.length}`; };
+const estado = r => r.pasa ? '<span class="ok">Pasa</span>' : '<span class="alta">Falla</span>';
+const FOTO = `data:image/png;base64,${readFileSync(join(aqui, 'pruebas/recorrido_ana_expediente.png')).toString('base64')}`;
+const fechaEjec = new Date(R.fecha).toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short', timeZone: 'America/Mexico_City' });
+const VI = R.verificacionIntegrada;
 
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const tabla = (enc, filas, cls = '') => `<table class="${cls}"><thead><tr>${enc.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+// Pasos del recorrido de Ana (PR-40), tal como los reporta la prueba
+const pasosAna = caso('PR-40').obtenido.split('; ').map(p => { const i = p.lastIndexOf(': '); return [esc(p.slice(0, i)), p.slice(i + 2) === 'sí' ? '<span class="ok">Sí</span>' : '<span class="alta">No</span>']; });
 
-const CSS = `
-@page { size: letter; margin: 0.95in 0.85in 0.8in 0.85in; }
-html { font: 10pt/1.45 Helvetica, Arial, sans-serif; color: #1f2a33; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { margin: 0; }
-h1 { color: #14284b; font-size: 21pt; margin: 0 0 4pt; line-height: 1.15; }
-.sub { color: #5b6b78; font-size: 11pt; margin: 0 0 2pt; }
-.meta { color: #5b6b78; font-size: 9pt; margin: 6pt 0 12pt; }
-h2 { color: #14284b; font-size: 13.5pt; margin: 16pt 0 6pt; break-after: avoid; }
-h3 { color: #14284b; font-size: 10.5pt; margin: 10pt 0 4pt; break-after: avoid; }
-p { margin: 0 0 6pt; }
-ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
-li { margin: 0 0 2pt; }
-a { color: #1d5f8a; word-break: break-all; }
-.nota { background: #eaf0f3; padding: 8pt 10pt; color: #3d4d59; margin: 8pt 0; }
-.pide { background: #fdf3e1; border-left: 4px solid #c98a1b; padding: 8pt 10pt; margin: 8pt 0; }
-.ok { color: #1f7a5a; font-weight: 700; }
-.alta { color: #b3261e; font-weight: 700; }
-table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 8.6pt; }
-thead { display: table-header-group; }
-tr { break-inside: avoid; }
-th { background: #14284b; color: #fff; text-align: left; padding: 4pt 5pt; font-weight: 700; }
-td { border-bottom: 1px solid #d3dce1; padding: 4pt 5pt; vertical-align: top; }
-tbody tr:nth-child(even) td { background: #f4f7f9; }
-td:first-child { white-space: nowrap; }
-.firmas { break-inside: avoid; }
-.casillas p { margin: 3pt 0; }
-.lineas { border-bottom: 1px solid #9aa8b2; height: 16pt; margin: 0 0 2pt; }
-.firma { display: flex; gap: 40pt; margin-top: 34pt; }
-.firma div { flex: 1; border-top: 1px solid #1f2a33; padding-top: 4pt; font-size: 9pt; }
-.anexo { break-before: page; padding-top: 160pt; text-align: center; }
-.anexo h2 { font-size: 18pt; }
-`;
+const tablaP03 = tabla(['Caso', 'Fecha límite', 'Esperado', 'Obtenido', 'Resultado'], [
+  ['PR-31a', '<b>Ayer</b> · 2 nov 2026', 'Rechazado; no se agrega', esc(caso('PR-31a').obtenido), estado(caso('PR-31a'))],
+  ['PR-31b', '<b>Hoy</b> · 3 nov 2026', 'Registrado como «Pendiente»', esc(caso('PR-31b').obtenido), estado(caso('PR-31b'))],
+  ['PR-31c', '<b>Futura</b> · 17 nov 2026', 'Registrado como «Pendiente»', esc(caso('PR-31c').obtenido), estado(caso('PR-31c'))],
+  ['PR-41', 'Acuerdo vencido ya registrado (15 oct 2026)', 'Se conserva como «Vencido» y sigue contando para RN-04', esc(caso('PR-41').obtenido), estado(caso('PR-41'))],
+]);
 
-const cuerpo = `
+const figura = n => `<figure><img src="${FOTO}" alt="Expediente de Ana Cruz López al cerrar el recorrido"><figcaption>Figura ${n}. Expediente de Ana Cruz López en la vista de la tutora Lucía Herrera al cerrar la tarea 5. Muestra la sesión, el acuerdo y la próxima fecha de seguimiento registrados en la tarea 4. Captura tomada automáticamente por el ejecutor de pruebas al terminar el recorrido PR-40 (${fechaEjec}).</figcaption></figure>`;
+
+const pendientesServidor = tabla(['#', 'Pendiente del incremento en servidor', 'Hoy, en la aplicación parcial', 'Requisito (SRS v1.4)'], [
+  ['L-01', '<b>Autenticación por perfil</b>: cuentas de prueba con contraseña con hash; cada petición valida rol y alcance en el servidor.', '«Ver como» elige el rol sin autenticación.', 'RNF-01'],
+  ['L-02', '<b>Persistencia</b> en PostgreSQL que sobrevive a reinicios.', 'Los datos se reinician al recargar la página.', 'RNF-05'],
+  ['L-03', '<b>Importación transaccional en PostgreSQL</b>, con restricciones únicas e <b>incluida la reversión ante una falla</b>: si algo falla a mitad de la importación, no queda ninguna fila incorporada.', 'El «todo o nada» se simula en memoria.', 'RNF-02'],
+]);
+
+// ─────────────────────────────── Acta (revisión 2) ───────────────────────────────
+const acta = `
 <h1>Construcción y validación del proceso principal</h1>
 <p class="sub">Prototipo en alta fidelidad, aplicación parcial, pruebas y problemas identificados</p>
-<p class="meta">Líder de equipo: Zair de Jesus Vazquez Moreno · Fecha: 30 de noviembre de 2026 · Base: SRS v1.3</p>
+<p class="meta">Líder de equipo: Zair de Jesus Vazquez Moreno · <b>Revisión 2</b> · 30 de noviembre de 2026 · Base: <b>SRS v1.4</b></p>
 
-<div class="nota">Documento para revisión de la clienta. Presenta lo que el equipo construyó y comprobó en este incremento: el prototipo navegable del proceso principal, la aplicación parcial que lo ejecuta, las pruebas realizadas y los problemas encontrados. <b>No agrega funciones fuera del SRS.</b> Todos los datos son ficticios.</div>
+<div class="nota">Esta revisión atiende sus observaciones a la primera versión del acta. No agrega funciones fuera del SRS. Todos los datos son ficticios. Se comparte por el hilo junto con <b>prototipo_v3.html</b> (la aplicación parcial), <b>3_Resultados_de_pruebas.pdf</b> y el <b>SRS v1.4</b>.</div>
 
-<h2>1. Qué necesitamos de usted</h2>
+<h2>1. Sus observaciones y cómo las atendimos</h2>
+${tabla(['Su observación', 'Qué hicimos', 'Dónde verlo'], [
+  ['Acepta con observaciones el diseño documentado del recorrido.', 'Registramos la aceptación del diseño con observaciones. La observación sobre la continuidad del recorrido se atiende abajo.', 'Esta sección'],
+  ['La aceptación funcional sigue pendiente: necesita revisar el archivo ejecutable.', `Compartimos por el hilo <b>prototipo_v3.html</b> y el resultado actualizado de las pruebas: <b>${R.pasan} de ${R.total} casos</b> y <b>${VI.pasan} de ${VI.total} criterios de aceptación</b>.`, 'Secciones 5 y 6; 3_Resultados_de_pruebas.pdf'],
+  ['Continuidad: cerrar el recorrido con el expediente de Ana y dejar los otros expedientes como casos separados.', 'La tarea 5 termina en el expediente de Ana Cruz López, con la sesión, el acuerdo y el seguimiento de la tarea 4. Diego, Gabriela y Carla pasan a «casos complementarios». El recorrido completo se prueba como un solo caso (PR-40).', 'Secciones 3 y 5; figura 1'],
+  ['P-03: opción B. Incorporarla al SRS v1.4, identificar el caso de prueba y reportar ayer, hoy y futura.', 'Implementada en la aplicación. En el SRS v1.4: RF-ACU-01, RF-ACU-04, excepción y nuevo <b>CA-16</b>. Caso de prueba asociado: <b>PR-31</b>, con tres fechas (PR-31a, PR-31b y PR-31c), más PR-41 para los acuerdos vencidos ya registrados.', 'Sección 6.2; SRS v1.4'],
+  ['Dejar identificados como pendientes del servidor la autenticación por perfil, la persistencia y la importación transaccional con reversión.', 'Quedan identificados como pendientes del incremento en servidor en esta acta y en el SRS v1.4 (nueva sección 12).', 'Sección 7; SRS v1.4 §9 y §12'],
+], 'envolver')}
+
+<h2>2. Qué necesitamos de usted</h2>
 <div class="pide">
-<p style="margin-bottom:4pt">Le pedimos <b>aprobar todo lo presentado en este documento</b>: el prototipo, la aplicación parcial, los resultados de las pruebas y las correcciones realizadas.</p>
 <ol>
-<li><b>Revisar</b> el prototipo navegable (sección 4) y, si lo desea, probar la aplicación parcial (sección 5).</li>
-<li><b>Elegir una opción para P-03</b> (sección 7): ¿se permiten acuerdos cuya fecha límite ya pasó?</li>
-<li><b>Responder en el hilo</b> con su aprobación y su opción para P-03, como se indica en la sección 10. No necesita firmar este documento.</li>
+<li><b>Abrir prototipo_v3.html</b> y recorrer las 5 tareas con Ana siguiendo el guion de la sección 5.</li>
+<li><b>Revisar</b> el resultado actualizado de las pruebas (3_Resultados_de_pruebas.pdf) y el SRS v1.4.</li>
+<li><b>Responder en el hilo</b> con su aceptación funcional de E3, como se indica en la sección 10.</li>
 </ol>
 </div>
 
-<h2>2. Qué cambió desde la entrega E2</h2>
-<p>El alcance acordado <b>no cambia</b>. Sí cambió cómo presentamos y construimos este incremento, y queremos decírselo con claridad:</p>
-${tabla(['Tema', 'En E2 le dijimos', 'Lo que hicimos en E3', 'Por qué'], [
-  ['Proceso principal', 'Cinco tareas: iniciar sesión, importar estudiantes, importar antecedentes, permisos por perfil y RN-06 / RN-07.', 'Cinco tareas que siguen a un estudiante de principio a fin: importar estudiantes, importar antecedentes, asignar tutor, registrar sesión y acuerdo, y consultar el expediente.', 'Así se comprueba un ciclo completo. Los permisos por perfil se siguen probando dentro de las tareas (CA-06 y 4 casos de prueba). El inicio de sesión pasa al incremento con servidor.'],
-  ['Aplicación', 'Construir el servidor (NestJS y PostgreSQL) con cuentas de prueba.', 'La aplicación parcial es el prototipo v3: ejecuta las 5 tareas en el navegador, sin instalar nada.', 'El servidor no se alcanzó en este incremento. Inicio de sesión, persistencia y transacción en base de datos quedan pendientes (sección 7, L-01 a L-03).'],
-  ['Prototipos', '13 pantallas en baja, media y alta fidelidad.', '15 pantallas en alta fidelidad y una portada, navegables. Cada una indica pantalla, rol, requisito y criterio de aceptación.', 'Facilita revisar cada pantalla contra el SRS.'],
-  ['Nombre ficticio', 'Problema 2: una tutora ficticia se llamaba igual que usted.', 'La tutora ficticia de PUE ahora se llama «Marina Solís».', 'Evitar confusiones con una persona real.'],
-])}
-
 <h2>3. Proceso principal: «Alta y seguimiento de un estudiante»</h2>
+<p>Las cinco tareas siguen a <b>una misma estudiante, Ana Cruz López</b>, desde que se importa hasta que su expediente muestra el seguimiento registrado.</p>
 ${tabla(['Tarea', 'Rol', 'Qué permite comprobar', 'Pantallas', 'Requisitos', 'Criterios'], [
-  ['1. Importar estudiantes desde CSV', 'Coordinación de campus', 'Archivo con errores rechazado completo; archivo válido importado de una vez', 'P1.1 a P1.4', 'RF-IMP-01 a 08', 'CA-01, CA-02'],
-  ['2. Importar antecedentes académicos', 'Coordinación de campus', 'Mismo «todo o nada» para antecedentes; evaluación incompleta cuando falta el último periodo', 'P2.1, P2.2', 'RF-IMP-01 a 08, RN-06', 'CA-03, CA-04'],
-  ['3. Asignar tutor', 'Coordinación de campus', 'Motivo obligatorio, un solo tutor activo, historial y bitácora; el tutor anterior pierde acceso', 'P3.1 a P3.3', 'RF-ASG-01 a 04', 'CA-05, CA-06'],
-  ['4. Registrar sesión y acuerdo', 'Tutor', 'Reglas de asistencia y cancelación; acuerdo con fecha límite; próxima fecha de seguimiento', 'P4.1 a P4.3', 'RF-SES-01 a 05, RF-ACU-01, RN-05', 'CA-11, CA-12'],
-  ['5. Consultar el expediente', 'Tutor y estudiante', '«Evaluación incompleta» frente a «aún no aplicable»; el estudiante aporta a un acuerdo', 'P5.1 a P5.3', 'RN-06 a 08, RF-ACU-03', 'CA-09, CA-10, CA-15'],
+  ['1. Importar estudiantes desde CSV', 'Coordinación de campus', 'Archivo con errores rechazado completo; archivo válido importado de una vez (Ana entra como pendiente de asignación)', 'P1.1 a P1.4', 'RF-IMP-01 a 08', 'CA-01, CA-02'],
+  ['2. Importar antecedentes académicos', 'Coordinación de campus', 'Mismo «todo o nada» para antecedentes (incluido el 2026-1 de Ana)', 'P2.1, P2.2', 'RF-IMP-01 a 08, RN-06', 'CA-03, CA-04'],
+  ['3. Asignar tutor', 'Coordinación de campus', 'Ana queda con Lucía Herrera: motivo obligatorio, un solo tutor activo, historial y bitácora', 'P3.1 a P3.3', 'RF-ASG-01 a 04', 'CA-05, CA-06'],
+  ['4. Registrar sesión y acuerdo', 'Tutora', 'Sesión de Ana, acuerdo con fecha límite hoy o posterior y próxima fecha de seguimiento', 'P4.1 a P4.3', 'RF-SES-01 a 05, RF-ACU-01, RN-05', 'CA-11, CA-12, CA-16'],
+  ['<b>5. Consultar el expediente de Ana</b>', 'Tutora', 'El expediente de Ana muestra la sesión, el acuerdo y el seguimiento de la tarea 4; Ana ya no está pendiente de asignación ni de programación', 'P4.3 en el diseño; figura 1 en la aplicación', 'RF-SES-05, RF-ACU-04, IND-03', 'PR-40'],
+])}
+<h3>Casos complementarios (separados del recorrido principal)</h3>
+${tabla(['Caso', 'Expediente', 'Qué permite revisar', 'Pantalla', 'Requisitos', 'Criterios'], [
+  ['C-1', 'Diego Morales Sánchez', '«Evaluación incompleta»: falta el antecedente 2026-1', 'P5.1', 'RN-06, RN-08, IND-01', 'CA-10'],
+  ['C-2', 'Gabriela Ramos Torres', '«Evaluación académica aún no aplicable» (ingreso 2026-2)', 'P5.2', 'RN-07, RN-08', 'CA-09'],
+  ['C-3', 'Carla Jiménez Ríos (estudiante)', 'Permisos del estudiante: ve solo su expediente y aporta a un acuerdo sin cambiar su estado', 'P5.3', 'RF-ACU-03, SRS §7', 'PR-36, PR-37'],
 ])}
 
 <h2>4. Prototipo en alta fidelidad (Figma)</h2>
-<p><b>Prototipo navegable:</b> <a href="${FIGMA_PROTO}">abrir el prototipo</a>. Se abre en el navegador. El recorrido empieza en la portada; se avanza con los botones y filas de cada pantalla, o haciendo clic en la banda morada superior.</p>
+<p><b>Prototipo navegable:</b> <a href="${FIGMA_PROTO}">abrir el prototipo</a>. El recorrido empieza en la portada; se avanza con los botones y filas de cada pantalla, o haciendo clic en la banda morada superior.</p>
 <p class="nota" style="font-style:normal">${esc(FIGMA_PROTO)}</p>
-<p>Cada pantalla empieza con una <b>ficha</b> (banda morada) que indica el código, el nombre, la tarea, el rol, el requisito del SRS, el criterio de aceptación y qué valida. Las 16 páginas (portada y 15 pantallas) se incluyen en el <b>anexo</b> de este documento. Archivo de diseño: <a href="${FIGMA_ARCHIVO}">ver en Figma</a>.</p>
+<p>Cada pantalla empieza con una <b>ficha</b> que indica el código, el nombre, la tarea, el rol, el requisito del SRS, el criterio de aceptación y qué valida. Las 16 páginas (portada y 15 pantallas) están en el <b>anexo</b>. Archivo de diseño: <a href="${FIGMA_ARCHIVO}">ver en Figma</a>.</p>
+<p>Usted aceptó este diseño con observaciones. En él, la pantalla <b>P4.3</b> muestra el expediente de Ana con la sesión, el acuerdo y el seguimiento guardados, y las pantallas <b>P5.1 a P5.3</b> corresponden a los casos complementarios C-1 a C-3. El cierre del recorrido con el expediente de Ana se comprueba en la aplicación parcial (figura 1).</p>
 
-<h2>5. Aplicación parcial</h2>
-<p>Es el archivo <b>prototipo_v3.html</b>: se abre con doble clic en el navegador, sin instalar nada. Arriba se elige el rol en «Ver como» y el usuario. <b>Los datos se reinician al recargar</b>, así que las tareas se recorren en orden, en la misma sesión. Se le compartirá por el mismo hilo; también está en el repositorio (sección 8).</p>
+<h2>5. Aplicación parcial: guion del recorrido de Ana</h2>
+<p>Es el archivo <b>prototipo_v3.html</b>, que se comparte por el hilo: se abre con doble clic en el navegador, sin instalar nada. Arriba se elige el rol en «Ver como» y el usuario. La fecha del sistema es el <b>3 nov 2026</b>. <b>Los datos se reinician al recargar</b>, así que las cinco tareas se recorren en orden, en la misma sesión y sin recargar.</p>
 ${tabla(['Tarea', 'Cómo recorrerla'], [
-  ['1', '«Ver como»: <b>Coordinación de campus</b>, usuario <b>Campus OAX</b> → pestaña <b>Importar CSV</b> → Paso 1: «Cargar estudiantes_oax_con_errores.csv» → «Validar archivo» (7 errores). Después «Cargar estudiantes_oax_corregido.csv» → «Validar archivo» → «Confirmar e importar».'],
-  ['2', 'En la misma pestaña, Paso 2: igual que el paso 1, con los archivos de antecedentes.'],
-  ['3', 'Pestaña <b>Estudiantes</b> → clic en <b>Ana Cruz López</b> → «Asignar tutor»: elegir Lucía Herrera, escribir el motivo → «Guardar asignación».'],
-  ['4', '«Ver como»: <b>Tutor</b>, usuario <b>Lucía Herrera (OAX)</b> → clic en Ana → «Registrar sesión» → «Guardar sesión». Luego «Nuevo acuerdo» con fecha límite → «Agregar acuerdo», y «Próxima fecha de seguimiento» → «Guardar fecha».'],
-  ['5', 'Como la tutora, abrir a <b>Diego Morales</b> (evaluación incompleta) y a <b>Gabriela Ramos</b> (aún no aplicable). Después «Ver como»: <b>Estudiante</b>, usuario <b>00260101 · Carla Jiménez Ríos</b> → «Mi expediente» → «Aportar» en un acuerdo.'],
+  ['1', '«Ver como»: <b>Coordinación de campus</b>, usuario <b>Campus OAX</b> → pestaña <b>Importar CSV</b> → Paso 1: «Cargar estudiantes_oax_con_errores.csv» → «Validar archivo» (rechazado con 7 errores). Después «Cargar estudiantes_oax_corregido.csv» → «Validar archivo» → «Confirmar e importar» (8 → 12).'],
+  ['2', 'En la misma pestaña, Paso 2: lo mismo con los archivos de antecedentes (rechazado con 7 errores; después 13 → 17).'],
+  ['3', 'Pestaña <b>Estudiantes</b> → clic en <b>Ana Cruz López</b> → «Asignar tutor»: Tutor <b>Lucía Herrera</b>, Motivo «Asignación inicial» → «Guardar asignación».'],
+  ['4', '«Ver como»: <b>Tutor</b>, usuario <b>Lucía Herrera (OAX)</b> → clic en <b>Ana Cruz López</b>. En «Registrar sesión»: Fecha 03/11/2026, Hora 10:00, Resultado <b>asistió</b>, Tema «Primera sesión» → «Guardar sesión». En «Nuevo acuerdo»: «Entregar plan de estudio semanal», Fecha límite <b>17/11/2026</b> → «Agregar acuerdo» (con una fecha anterior al 3 nov, el acuerdo se rechaza: P-03, opción B). En «Próxima fecha de seguimiento»: <b>17/11/2026</b> → «Guardar fecha».'],
+  ['<b>5</b>', 'Como la tutora, en <b>Mis estudiantes</b> → clic en <b>Ana Cruz López</b>. Su expediente muestra: tutora Lucía Herrera; la sesión «asistió · Primera sesión»; el acuerdo «Pendiente» con límite 17 nov; «Próximo seguimiento: 2026-11-17»; asistencia 1 de 1; y ya no aparece como pendiente de asignación ni de programación (figura 1).'],
 ])}
-<p>La pestaña <b>Verificación</b> ejecuta los 15 criterios de aceptación y muestra lo esperado frente a lo obtenido: hoy pasan <b>${R.verificacionIntegrada.pasan} de ${R.verificacionIntegrada.total}</b>.</p>
+${figura(1)}
+<p><b>Casos complementarios</b> (se revisan aparte, después del recorrido): como la tutora Lucía Herrera, abrir a <b>Diego Morales</b> (C-1) y a <b>Gabriela Ramos</b> (C-2). Después «Ver como»: <b>Estudiante</b>, usuario <b>00260101 · Carla Jiménez Ríos</b> → «Mi expediente» → «Aportar» en su acuerdo (C-3).</p>
+<p>La pestaña <b>Verificación</b> ejecuta los criterios de aceptación y muestra lo esperado frente a lo obtenido: hoy pasan <b>${VI.pasan} de ${VI.total}</b> (CA-01 a CA-16).</p>
 
 <h2>6. Pruebas realizadas</h2>
-<p>Se escribieron <b>${R.total} casos de prueba automáticos</b> sobre la aplicación parcial. Cada caso se ejecuta en una página recién abierta y compara el resultado obtenido con el esperado. Hay tres tipos: <b>funcionales</b> (el camino principal con datos válidos), de <b>validación</b> (datos o acciones que el sistema debe rechazar) y <b>exploratorios</b> (casos límite que el SRS no detalla).</p>
-${tabla(['Tarea', 'Primera ejecución', 'Después de corregir'], [
-  ['1. Importar estudiantes', '7 de 8', porTarea('T1')],
-  ['2. Importar antecedentes', '5 de 6', porTarea('T2')],
-  ['3. Asignar tutor', '6 de 7', porTarea('T3')],
-  ['4. Registrar sesión y acuerdo', '9 de 10', porTarea('T4') + ' (falta su decisión sobre P-03)'],
-  ['5. Consultar el expediente', '6 de 6', porTarea('T5')],
-  ['Bitácora (transversal)', '0 de 1', porTarea('Transversal')],
-  ['<b>Total</b>', '<b>33 de 38</b>', `<b>${R.pasan} de ${R.total}</b>`],
+<p>Las pruebas son <b>automáticas y repetibles</b>: cada caso se ejecuta sobre prototipo_v3.html en una página recién abierta y compara lo obtenido con lo esperado. Última ejecución: ${fechaEjec}. El detalle de los ${R.total} casos está en <b>3_Resultados_de_pruebas.pdf</b>.</p>
+<h3>6.1 Resumen</h3>
+${tabla(['Tarea', '1.ª ejecución', 'Tras corregir P-01, P-02, P-04 y P-05', '<b>Revisión 2</b> (P-03 y recorrido de Ana)'], [
+  ['1. Importar estudiantes', '7 de 8', '9 de 9', porTarea('T1')],
+  ['2. Importar antecedentes', '5 de 6', '6 de 6', porTarea('T2')],
+  ['3. Asignar tutor', '6 de 7', '7 de 7', porTarea('T3')],
+  ['4. Registrar sesión y acuerdo', '9 de 10', '9 de 10', porTarea('T4') + ' (PR-31 con tres fechas y PR-41)'],
+  ['5. Consultar el expediente', '6 de 6', '6 de 6', porTarea('T5')],
+  ['Recorrido completo de Ana (T1 → T5)', '—', '—', porTarea('Recorrido') + ' (PR-40)'],
+  ['Bitácora (transversal)', '0 de 1', '1 de 1', porTarea('Transversal')],
+  ['<b>Total</b>', '<b>33 de 38</b>', '<b>38 de 39</b>', `<b>${R.pasan} de ${R.total}</b>`],
+  ['Verificación integrada (criterios de aceptación)', '15 de 15', '15 de 15', `<b>${VI.pasan} de ${VI.total}</b>`],
 ])}
-<p><b>Resultado:</b> el proceso principal funciona completo. Todos los caminos válidos terminan bien y todas las acciones inválidas que pide el SRS se rechazan con un mensaje que explica cómo corregirlas. Los problemas aparecieron solo en casos límite. En la segunda ejecución se agregó un caso (PR-39) para comprobar una corrección.</p>
+<h3>6.2 P-03: fecha límite de un acuerdo nuevo (opción B)</h3>
+<p>Caso de prueba asociado: <b>PR-31</b>, que se ejecuta con tres fechas desde la interfaz (la fecha vigente del sistema es el 3 nov 2026). Criterio del SRS v1.4: <b>CA-16</b>.</p>
+${tablaP03}
+<h3>6.3 Recorrido completo de Ana (PR-40)</h3>
+<p>Un solo caso recorre las cinco tareas en la misma página, escribiendo en los campos de la interfaz como lo haría una persona. Resultado: <b>${caso('PR-40').pasa ? 'pasa' : 'falla'}</b>; cada paso se detalla en 3_Resultados_de_pruebas.pdf.</p>
 
-<h2>7. Problemas identificados</h2>
-${tabla(['#', 'Problema', 'Qué hicimos', '¿Requiere su decisión?'], [
-  ['P-01<br><span class="alta">Alta</span>', 'Se aceptaba un antecedente académico de un periodo que aún no termina (2026-2). Al concluir el periodo, el dato real se rechazaría como «ya existe» y el dato prematuro quedaría fijo.', '<span class="ok">Corregido.</span> Solo se aceptan antecedentes de periodos concluidos.', 'No.'],
-  ['P-02<br>Media', 'La regla «el tutor debe ser de la misma sede» solo estaba en la pantalla, no en la lógica.', '<span class="ok">Corregido.</span> La lógica la valida; también se aplicará en el servidor.', 'No.'],
-  ['P-03<br>Baja', 'Se puede registrar un acuerdo con fecha límite ya pasada. Por RN-04, el estudiante pasa en ese momento a «Requiere atención» por un acuerdo que nunca estuvo vigente.', 'Pendiente de su decisión.', '<b>Sí.</b> Indique la opción A o B al responder (sección 10).'],
-  ['P-04<br>Baja', 'Un nombre con coma entre comillas, como «"López, Ana María"» (así lo guarda Excel), se rechazaba.', '<span class="ok">Corregido.</span> El lector de CSV respeta las comillas.', 'No.'],
-  ['P-05<br>Baja', 'La hora de la bitácora salía del reloj real y no de la fecha de prueba del sistema.', '<span class="ok">Corregido.</span>', 'No.'],
+<h2>7. Problemas identificados y pendientes</h2>
+${tabla(['#', 'Problema', 'Qué hicimos', 'Estado'], [
+  ['P-01<br><span class="alta">Alta</span>', 'Se aceptaba un antecedente académico de un periodo que aún no termina (2026-2).', 'Solo se aceptan antecedentes de periodos concluidos.', '<span class="ok">Corregido</span> (PR-14)'],
+  ['P-02<br>Media', 'La regla «el tutor debe ser de la misma sede» solo estaba en la pantalla.', 'La lógica la valida; también se aplicará en el servidor.', '<span class="ok">Corregido</span> (PR-21)'],
+  ['P-03<br>Baja', 'Se podía registrar un acuerdo con fecha límite ya pasada.', '<b>Su decisión: opción B.</b> La fecha límite de un acuerdo nuevo debe ser hoy o posterior; los acuerdos vencidos ya registrados se conservan. Incorporado al SRS v1.4 (RF-ACU-01, RF-ACU-04, CA-16).', '<span class="ok">Corregido</span> (PR-31a a PR-31c, PR-41)'],
+  ['P-04<br>Baja', 'Un nombre con coma entre comillas (como lo guarda Excel) se rechazaba.', 'El lector de CSV respeta las comillas.', '<span class="ok">Corregido</span> (PR-07, PR-39)'],
+  ['P-05<br>Baja', 'La hora de la bitácora salía del reloj real y no de la fecha del sistema.', 'La bitácora usa la fecha y hora del sistema.', '<span class="ok">Corregido</span> (PR-38)'],
 ])}
-<h3>Limitaciones conocidas de la aplicación parcial</h3>
-<p>No son fallas: son partes del SRS que esta versión todavía no cubre, y que se atenderán con el servidor.</p>
-${tabla(['#', 'Limitación', 'Requisito pendiente'], [
-  ['L-01', '«Ver como» elige el rol sin autenticación.', 'RNF-01: cuentas de prueba y validación en servidor.'],
-  ['L-02', 'Los datos se pierden al recargar la página.', 'RNF-05: persistencia en PostgreSQL.'],
-  ['L-03', 'La importación en una sola transacción se simula en memoria.', 'RNF-02: transacción y restricciones únicas en base de datos.'],
-])}
+<h3>Pendientes del incremento en servidor</h3>
+<p>No son fallas de esta versión: son requisitos del SRS que la aplicación parcial no cubre y que quedan <b>pendientes del incremento en servidor</b> (NestJS y PostgreSQL). También están identificados en el SRS v1.4 (secciones 9 y 12).</p>
+${pendientesServidor}
 
 <h2>8. Código e historial de versiones</h2>
 <p>Todo está en el repositorio del equipo: <a href="${REPO}">${REPO}</a>. Cada etapa quedó marcada como una versión:</p>
 ${tabla(['Versión', 'Fecha', 'Qué incluye'], [
   ['v1.0-E1', '12 nov', 'Requerimientos: SRS, minuta, entrevistas, plan y métricas.'],
   ['v2.0-prototipo', '25 nov', 'Prototipo v2, el que usted revisó.'],
-  ['v3.0-prototipo', '26 nov', 'Prototipo v3: corrige sus observaciones y verifica los 15 criterios.'],
+  ['v3.0-prototipo', '26 nov', 'Prototipo v3: corrige sus observaciones y verifica los criterios de aceptación.'],
   ['v4.0-E2', '29 nov', 'Prototipos E2 y documento de procesos.'],
   ['v5.0-E3-figma', '29 nov', 'Prototipo en alta fidelidad de este documento.'],
+  ['v5.0-E3', '30 nov', 'Entrega E3 completa, con esta revisión 2 y el SRS v1.4 (se marca al recibir su aceptación).'],
 ])}
 
 <h2>9. Siguiente paso</h2>
-<p>Con su revisión y su decisión sobre P-03 actualizaremos el SRS a la versión 1.4 y el registro de cambios. Después se construirá el servidor (NestJS, PostgreSQL y node-postgres), que resuelve las limitaciones L-01 a L-03. Le avisaremos por el mismo hilo cuando esté listo para comprobarlo.</p>
+<p>Con su aceptación funcional cerramos E3 y marcamos la versión v5.0-E3. Después se construirá el servidor (NestJS, PostgreSQL y node-postgres), que atiende los tres pendientes de la sección 7. Le avisaremos por el mismo hilo cuando esté listo para comprobarlo.</p>
 
-<section class="firmas">
-<h2>10. Aprobación y firma</h2>
-<p>Con este documento solicitamos su <b>aprobación de todo lo presentado</b>: el prototipo en alta fidelidad, la aplicación parcial con el proceso principal completo, los resultados de las pruebas y las correcciones de los problemas P-01, P-02, P-04 y P-05.</p>
+<section class="firmas" style="break-inside:avoid">
+<h2>10. Aceptación</h2>
+<p>Con esta revisión solicitamos su <b>aceptación funcional de E3</b>: la aplicación parcial con el recorrido completo de Ana, los resultados actualizados de las pruebas, la corrección de P-03 con la opción B y el SRS v1.4 con los pendientes del incremento en servidor.</p>
 <div class="pide">
-<p style="margin-bottom:4pt"><b>Para aprobar, responda en el hilo de seguimiento</b> con un mensaje como este:</p>
-<p style="margin:0 0 4pt 10pt"><i>«Apruebo lo presentado en el documento de E3. Para P-03 elijo la opción ___.»</i></p>
-<p style="margin:0">Su respuesta en el hilo queda como evidencia de la aprobación; no necesita firmar este documento. Si tiene observaciones, puede escribirlas en el mismo mensaje.</p>
-</div>
-<div class="casillas">
-<p style="margin-top:8pt"><b>Opciones para P-03</b> (acuerdos con fecha límite ya pasada):</p>
-<p>A. Se permiten, con un aviso al tutor (por ejemplo, para registrar acuerdos tomados antes).</p>
-<p>B. No se permiten: la fecha límite debe ser hoy o posterior.</p>
+<p style="margin-bottom:4pt"><b>Para aceptar, responda en el hilo de seguimiento</b> con un mensaje como este:</p>
+<p style="margin:0 0 4pt 10pt"><i>«Revisé prototipo_v3.html y los resultados de las pruebas. Acepto funcionalmente E3.»</i></p>
+<p style="margin:0">Su respuesta en el hilo queda como evidencia de la aceptación. Si tiene observaciones, puede escribirlas en el mismo mensaje.</p>
 </div>
 <p style="margin-top:8pt">La firma del líder confirma que este documento describe lo construido y probado por el equipo.</p>
-<div class="firma">
-<div style="flex:0 0 46%"><b>Zair de Jesus Vazquez Moreno</b><br>Líder de equipo · Equipo 3<br><br>Fecha: 30 de noviembre de 2026</div>
-</div>
+<div style="display:flex;margin-top:34pt"><div style="flex:0 0 46%;border-top:1px solid #1f2a33;padding-top:4pt;font-size:9pt"><b>Zair de Jesus Vazquez Moreno</b><br>Líder de equipo · Equipo 3<br><br>Fecha: 30 de noviembre de 2026</div></div>
 </section>
 
-<section class="anexo">
-<h2>Anexo · Pantallas del prototipo</h2>
+<section style="break-before:page;padding-top:160pt;text-align:center">
+<h2 style="font-size:18pt">Anexo · Pantallas del prototipo</h2>
 <p>Portada y 15 pantallas en alta fidelidad, una por página, en el orden del recorrido.</p>
-<p class="meta">Nota: la portada dice «16 pantallas»; son 15 pantallas más la portada.</p>
+<p class="meta">Nota: la portada dice «16 pantallas»; son 15 pantallas más la portada. P5.1 a P5.3 son los casos complementarios C-1 a C-3.</p>
 </section>
 `;
 
-const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Construcción y validación · E3</title><style>${CSS}</style></head><body>${cuerpo}</body></html>`;
+// ─────────────────────────────── Resultados de pruebas ───────────────────────────────
+const resultados = `
+<h1>Resultados de las pruebas</h1>
+<p class="sub">Aplicación parcial prototipo_v3.html · proceso principal «Alta y seguimiento de un estudiante»</p>
+<p class="meta">Equipo 3 (502 A) · Entrega E3, revisión 2 · Ejecución: ${fechaEjec} · Base: SRS v1.4</p>
 
-const tmp = mkdtempSync(join(tmpdir(), 'pdf-e3-'));
-const htmlPath = join(tmp, 'doc.html'), docPdf = join(tmp, 'doc.pdf');
-writeFileSync(htmlPath, html);
+<div class="hecho"><b>${R.pasan} de ${R.total} casos pasan</b> y la verificación integrada cumple <b>${VI.pasan} de ${VI.total} criterios de aceptación</b> (CA-01 a CA-16). Recorrido completo de Ana: <b>PR-40</b>. P-03 (opción B): <b>PR-31a, PR-31b y PR-31c</b>, más PR-41.</div>
 
-const puerto = 9800 + Math.floor(Math.random() * 150);
-const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${puerto}`, `--user-data-dir=${join(tmp, 'perfil')}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
-const espera = ms => new Promise(r => setTimeout(r, ms));
-let destinos = [];
-for (let i = 0; i < 50 && !destinos.length; i++) { try { destinos = await (await fetch(`http://127.0.0.1:${puerto}/json/list`)).json(); } catch { await espera(200); } }
-const ws = new WebSocket(destinos.find(t => t.type === 'page').webSocketDebuggerUrl);
-await new Promise(r => (ws.onopen = r));
-let id = 0; const pend = {};
-ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m); delete pend[m.id]; } };
-const cdp = (method, params = {}) => new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
-await cdp('Page.enable');
-await cdp('Page.navigate', { url: pathToFileURL(htmlPath).href });
-await espera(1200);
-const pie = '<div style="width:100%;font:7.5px Helvetica,Arial,sans-serif;color:#6b7a86;padding:0 0.85in;display:flex;justify-content:space-between"><span>Universidad Tecnológica de la Mixteca · Ingeniería de Software · Noviembre 2026</span><span>Página <span class="pageNumber"></span></span></div>';
-const cab = '<div style="width:100%;font:bold 8.5px Helvetica,Arial,sans-serif;color:#14284b;padding:0 0.85in;border-bottom:2px solid #2a7f8f;padding-bottom:5px;margin:0 0.85in">Incremento E3 · Sistema de Seguimiento de Tutorías</div>';
-const r = await cdp('Page.printToPDF', { printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true, headerTemplate: cab, footerTemplate: pie });
-writeFileSync(docPdf, Buffer.from(r.result.data, 'base64'));
-ws.close(); chrome.kill();
+<h2>1. Cómo se ejecutan</h2>
+<p>Un ejecutor abre prototipo_v3.html en Google Chrome sin interfaz, carga una página nueva para cada caso (ningún caso depende de otro), ejecuta los pasos y compara lo obtenido con lo esperado. La fecha del sistema es el 3 nov 2026 a las 12:00. Se repite con <code>node 04_Entrega_E3/pruebas/ejecutar_pruebas.mjs</code> en el repositorio. Tipos de caso: <b>funcional</b> (camino principal con datos válidos), <b>validación</b> (datos o acciones que se deben rechazar) y <b>exploratoria</b> (casos límite que el SRS no detalla).</p>
+${tabla(['Tarea', 'Casos que pasan'], [
+  ['T1 · Importar estudiantes', porTarea('T1')], ['T2 · Importar antecedentes', porTarea('T2')], ['T3 · Asignar tutor', porTarea('T3')],
+  ['T4 · Registrar sesión y acuerdo', porTarea('T4')], ['T5 · Consultar expediente (casos complementarios)', porTarea('T5')],
+  ['Recorrido completo de Ana (PR-40)', porTarea('Recorrido')], ['Transversal (bitácora)', porTarea('Transversal')],
+  ['<b>Total</b>', `<b>${R.pasan} de ${R.total}</b>`],
+])}
 
-execFileSync('pdfunite', [docPdf, ANEXO, SALIDA]);
-rmSync(tmp, { recursive: true, force: true });
-console.log('PDF generado:', SALIDA);
+<h2>2. Recorrido completo de Ana Cruz López (PR-40)</h2>
+<p>Recorre las cinco tareas en una sola página, en el mismo orden del guion del acta y solo desde la interfaz: importar estudiantes y antecedentes como Coordinación OAX, asignar a Lucía Herrera, registrar como tutora la sesión, el acuerdo (límite 17 nov) y el seguimiento (17 nov), y terminar en el expediente de Ana.</p>
+${tabla(['Paso comprobado', '¿Se cumple?'], pasosAna)}
+${figura(1)}
+
+<h2>3. P-03 · Fecha límite de un acuerdo nuevo (opción B, CA-16)</h2>
+<p>Fecha vigente del sistema: <b>3 nov 2026</b>. Ayer = 2 nov, hoy = 3 nov, futura = 17 nov.</p>
+${tablaP03}
+
+<h2>4. Todos los casos</h2>
+${tabla(['ID', 'Tarea', 'Tipo', 'Requisito', 'Caso', 'Esperado', 'Obtenido', 'Resultado'], R.resultados.map(r => [r.id, esc(r.tarea), r.tipo, esc(r.req), esc(r.caso), esc(r.esperado), esc(r.obtenido), estado(r)]))}
+
+<h2>5. Verificación integrada (pestaña «Verificación» del prototipo)</h2>
+${tabla(['CA', 'Caso', 'Esperado', 'Obtenido', 'Resultado'], VI.criterios.map(c => [c.id, esc(c.caso), esc(c.esp), esc(c.obt), estado({ pasa: c.pass })]))}
+`;
+
+const doc = (titulo, cuerpo, extra = '') => `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${titulo}</title><style>${CSS}${extra}</style></head><body>${cuerpo}</body></html>`;
+
+const tmp = mkdtempSync(join(tmpdir(), 'acta-e3-'));
+try {
+  const actaSola = join(tmp, 'acta.pdf');
+  await htmlAPdf(doc('Construcción y validación · E3', acta), actaSola, 'Incremento E3 · Sistema de Seguimiento de Tutorías · Revisión 2');
+  execFileSync('pdfunite', [actaSola, ANEXO, ACTA]);
+  console.log('PDF generado:', ACTA);
+  // Tabla de casos ancha: letra más chica para que quepan las 8 columnas
+  await htmlAPdf(doc('Resultados de las pruebas · E3', resultados, 'table{font-size:7.6pt} td{padding:3pt 4pt}'), RESULTADOS, 'Incremento E3 · Resultados de las pruebas · Revisión 2');
+  console.log('PDF generado:', RESULTADOS);
+} finally {
+  rmSync(tmp, { recursive: true, force: true });
+}

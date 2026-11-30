@@ -5,14 +5,14 @@
 //
 // Requisitos: Node 22 o superior (usa fetch y WebSocket nativos) y Google Chrome instalado.
 // Cada caso se ejecuta en una página recién cargada, para que ningún caso dependa de otro.
-// Resultado: resultados.json y resultados.md en esta misma carpeta.
+// Resultado: resultados.json, resultados.md y recorrido_ana_expediente.png en esta misma carpeta.
 
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { PRELUDIO, CASOS } from './casos.mjs';
+import { PRELUDIO, CASOS, RECORRIDO_ANA } from './casos.mjs';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const app = resolve(aqui, '../../02_Prototipos/v3_actual/prototipo_v3.html');
@@ -53,6 +53,16 @@ for (const c of CASOS) {
 // Verificación integrada del propio prototipo (pestaña «Verificación»: CA-01 a CA-15)
 await cargar();
 const ca = (await cdp('Runtime.evaluate', { expression: 'runCA()', returnByValue: true })).result?.result?.value || [];
+
+// Evidencia del recorrido completo (PR-40): captura del expediente de Ana al cerrar la tarea 5
+await cargar();
+await cdp('Runtime.evaluate', { expression: `(()=>{${PRELUDIO}\n${RECORRIDO_ANA}\n})()` });
+// Tema claro (para el PDF) y recorte del encabezado del expediente hasta la tabla de acuerdos
+const caja = (await cdp('Runtime.evaluate', { expression: `(()=>{document.documentElement.dataset.theme='light';
+  const a=document.getElementById('exp').getBoundingClientRect(), c=[...document.querySelectorAll('#app .card')].find(x=>/^Acuerdos/.test(x.innerText)).getBoundingClientRect();
+  return {x:a.x+scrollX-8,y:a.y+scrollY-8,width:a.width+16,height:c.bottom-a.top+16}})()`, returnByValue: true })).result.result.value;
+const foto = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { ...caja, scale: 1 } });
+writeFileSync(join(aqui, 'recorrido_ana_expediente.png'), Buffer.from(foto.result.data, 'base64'));
 
 ws.close(); chrome.kill();
 try { rmSync(perfil, { recursive: true, force: true }); } catch { }

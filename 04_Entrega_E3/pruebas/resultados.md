@@ -1,9 +1,9 @@
 # Resultados de la ejecución
 
-Generado por `ejecutar_pruebas.mjs` el 30 de noviembre de 2026 a las 12:12 a.m..
+Generado por `ejecutar_pruebas.mjs` el 30 de noviembre de 2026 a las 7:58 a.m..
 
-- **Casos de prueba:** 38 de 39 pasan.
-- **Verificación integrada del v3 (CA-01 a CA-15):** 15 de 15 pasan.
+- **Casos de prueba:** 43 de 43 pasan.
+- **Verificación integrada del v3 (CA-01 a CA-15):** 16 de 16 pasan.
 
 | ID | Tarea | Tipo | Requisito | Caso | Esperado | Obtenido | Resultado |
 |---|---|---|---|---|---|---|---|
@@ -38,13 +38,17 @@ Generado por `ejecutar_pruebas.mjs` el 30 de noviembre de 2026 a las 12:12 a.m..
 | PR-28 | T4 · Registrar sesión y acuerdo | Funcional | RF-ACU-01, RF-ACU-04, RF-SES-05 | Registrar un acuerdo con fecha límite y fijar la próxima fecha de seguimiento | El acuerdo queda «Pendiente»; con fecha de seguimiento futura deja de estar pendiente de programación | acuerdo guardado, seguimiento guardado; acuerdo cumplido: no; pendiente de programación: no | Pasa |
 | PR-29 | T4 · Registrar sesión y acuerdo | Funcional | RF-SES-05 · CA-12 | Héctor López Medina con fecha de seguimiento vencida | Vuelve a «Pendiente de programación» | Pendiente de programación; fecha 2026-10-20 | Pasa |
 | PR-30 | T4 · Registrar sesión y acuerdo | Validación | RF-SES-01 (permisos) | Lucía Herrera intenta registrar una sesión de Carla (tutor activo: Raúl) | Rechazado: solo el tutor activo registra sesiones | Solo el tutor activo registra sesiones. | Pasa |
-| PR-31 | T4 · Registrar sesión y acuerdo | Exploratoria | RF-ACU-01, RN-04 | Registrar un acuerdo con fecha límite ya pasada (1 oct) | Debería rechazarse o advertirse: con RN-04 el estudiante pasaría al instante a «Requiere atención» por un acuerdo que nunca estuvo vigente | aceptado; requiere atención: no → sí | **Falla** |
+| PR-31a | T4 · Registrar sesión y acuerdo | Validación | RF-ACU-01 (SRS v1.4) · CA-16 · P-03 | Acuerdo con fecha límite de AYER (2 nov 2026), desde la interfaz | Rechazado: «La fecha límite debe ser hoy (2026-11-03) o posterior»; no se agrega y la situación del estudiante no cambia | «La fecha límite debe ser hoy (2026-11-03) o posterior. Los acuerdos ya registrados que vencieron se conservan en el historial.»; acuerdos 0 → 0; requiere atención: no → no | Pasa |
+| PR-31b | T4 · Registrar sesión y acuerdo | Validación | RF-ACU-01 (SRS v1.4) · CA-16 · P-03 | Acuerdo con fecha límite de HOY (3 nov 2026), desde la interfaz | Registrado como «Pendiente» (no «Vencido»): hoy todavía está vigente | «Acuerdo registrado.»; acuerdos 0 → 1; límite 2026-11-03; estado en pantalla: Pendiente | Pasa |
+| PR-31c | T4 · Registrar sesión y acuerdo | Validación | RF-ACU-01 (SRS v1.4) · CA-16 · P-03 | Acuerdo con fecha límite FUTURA (17 nov 2026), desde la interfaz | Registrado como «Pendiente» | «Acuerdo registrado.»; acuerdos 0 → 1; límite 2026-11-17; estado: Pendiente | Pasa |
+| PR-41 | T4 · Registrar sesión y acuerdo | Validación | RF-ACU-04, RN-04 · P-03 | Acuerdos ya registrados que vencieron (Mario Gil Reyes, límite 15 oct 2026) tras aplicar la regla de P-03 | El acuerdo vencido se conserva en el historial como «Vencido» y sigue contando para RN-04; un acuerdo nuevo con fecha pasada se rechaza sin tocarlo | nuevo con fecha pasada: rechazado; acuerdos 2 → 2; «Asistir a asesoría de cálculo» (2026-10-15): Vencido, en el historial; motivo de atención: 1 acuerdo(s) vencido(s) sin cumplir | Pasa |
 | PR-32 | T5 · Consultar expediente | Funcional | RN-06, IND-01 · CA-10 | Expediente de Diego Morales (sin antecedente 2026-1) | «Evaluación incompleta»; la evolución compara 2025-1 → 2025-2 (+0.6) y la nota aclara que no significa «sin problemas» | Evaluación incompleta; 2025-1 → 2025-2: +0.6; nota: sí | Pasa |
 | PR-33 | T5 · Consultar expediente | Funcional | RN-07 · CA-09 | Expediente de Gabriela Ramos (ingresó en 2026-2) | «Evaluación académica aún no aplicable», distinto de incompleta | aún no aplicable; en pantalla: sí | Pasa |
 | PR-34 | T5 · Consultar expediente | Funcional | RN-06 · CA-15 | Expediente de Paula Ortega (ingreso 2026-1, sin antecedente 2026-1) | «Evaluación incompleta» (no «aún no aplicable») | Evaluación incompleta | Pasa |
 | PR-35 | T5 · Consultar expediente | Funcional | RN-08 | Gabriela («aún no aplicable») acumula 2 «no asistió» en el periodo actual | Pasa a «Requiere atención»: las reglas de inasistencia sí aplican | Requiere atención: 2 inasistencias a tutoría en 2026-2 | Pasa |
 | PR-36 | T5 · Consultar expediente | Funcional | RF-ACU-03 | Carla (estudiante) aporta información a su acuerdo | El aporte queda guardado y el estado del acuerdo no cambia | aporte guardado; aportes: 1; estado cumplido → cumplido | Pasa |
 | PR-37 | T5 · Consultar expediente | Validación | SRS §7 (permisos del estudiante) | Carla (estudiante) intenta ver el expediente de Diego | Solo ve el suyo; el de Diego muestra «Sin acceso» | expedientes visibles: 1; Diego: «Sin acceso» | Pasa |
+| PR-40 | Recorrido | Funcional | Proceso principal T1 a T5 · CA-01 a CA-05, CA-11, CA-12 | Recorrido completo de Ana Cruz López en una sola sesión y solo desde la interfaz: T1 importar estudiantes → T2 antecedentes → T3 asignar a Lucía Herrera → T4 sesión, acuerdo y seguimiento → T5 expediente de Ana | Cada paso termina bien y el expediente de Ana muestra la sesión, el acuerdo «Pendiente» y la próxima fecha de seguimiento de la T4, con Lucía Herrera como tutora y sin «Pendiente de asignación» ni «Pendiente de programación» | T1 archivo con errores rechazado: sí; T1 importado (8 → 12): sí; T2 archivo con errores rechazado: sí; T2 importado (13 → 17): sí; T3 Ana asignada a Lucía Herrera: sí; T4 sesión: sí; T4 acuerdo: sí; T4 seguimiento: sí; T5 expediente de Ana con tutora Lucía Herrera: sí; T5 sesión «asistió · Primera sesión»: sí; T5 acuerdo «Pendiente» al 17 nov: sí; T5 próximo seguimiento 2026-11-17: sí; T5 asistencia 1 de 1: sí; T5 sin pendientes de asignación ni de programación: sí | Pasa |
 | PR-38 | Transversal | Exploratoria | RF-AUD-03, RNF-08 | Hora registrada en la bitácora al asignar un tutor | La fecha y hora salen de la fecha vigente del sistema (3 nov 2026, 12:00), así que no puede ser posterior a «ahora» | bitácora: 2026-11-03 12:00; «ahora» del sistema: 2026-11-03 12:00 | Pasa |
 
 ## Verificación integrada (pestaña «Verificación» del v3)
@@ -66,3 +70,4 @@ Generado por `ejecutar_pruebas.mjs` el 30 de noviembre de 2026 a las 12:12 a.m..
 | CA-13 | Mario Gil Reyes: acuerdo cumplido que aún no vence | No entra en numerador ni denominador | acuerdos cumplidos no vencidos: 1; cumplimiento: 0 de 1 vencidos | Pasa |
 | CA-14 | Resumen nacional | Sin nombres ni matrículas; varios motivos cuentan una vez | identificadores en el resumen: 0; Sofía tiene 2 motivos; requieren atención en la red: 6 (estudiantes distintos: 6) | Pasa |
 | CA-15 | Paula Ortega Ruiz (ingreso 2026-1, sin antecedente 2026-1) | Evaluación incompleta (RN-06) | Evaluación incompleta | Pasa |
+| CA-16 | Registrar acuerdos de Diego con fecha límite de ayer (2026-11-02), de hoy (2026-11-03) y futura (2026-11-17) | Ayer: rechazado; hoy y futura: registrados como pendientes; el acuerdo vencido de Mario se conserva | ayer: rechazado; hoy: registrado; futura: registrado; acuerdos 0 → 2; vencido de Mario: «Asistir a asesoría de cálculo» (2026-10-15) conservado | Pasa |
