@@ -33,6 +33,7 @@ const estado = r => r.pasa ? '<span class="ok">Pasa</span>' : '<span class="alta
 const FOTO = `data:image/png;base64,${readFileSync(join(aqui, 'pruebas/recorrido_ana_expediente.png')).toString('base64')}`;
 const fechaEjec = new Date(R.fecha).toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short', timeZone: 'America/Mexico_City' });
 const VI = R.verificacionIntegrada;
+const FIRMA_LIDER = `data:image/png;base64,${readFileSync(join(raiz, 'recursos/firmas/firma_zair_vazquez.png')).toString('base64')}`;
 
 // Pasos del recorrido de Ana (PR-40), tal como los reporta la prueba
 const pasosAna = caso('PR-40').obtenido.split('; ').map(p => { const i = p.lastIndexOf(': '); return [esc(p.slice(0, i)), p.slice(i + 2) === 'sí' ? '<span class="ok">Sí</span>' : '<span class="alta">No</span>']; });
@@ -198,9 +199,9 @@ ${tabla(['#', 'Verificación pendiente', 'SRS v1.4', 'Estado'], [
 
 <section class="firmas" style="break-inside:avoid">
 <p style="margin-top:8pt">La firma del líder confirma que esta acta describe lo construido y probado por el equipo, y que registra fielmente la respuesta de la clienta.</p>
-<div style="display:flex;gap:40pt;margin-top:34pt">
-<div style="flex:1;border-top:1px solid #1f2a33;padding-top:4pt;font-size:9pt"><b>Zair de Jesus Vazquez Moreno</b><br>Líder de equipo · Equipo 3<br><br>Fecha: 30 de noviembre de 2026</div>
-<div style="flex:1;border-top:1px solid #1f2a33;padding-top:4pt;font-size:9pt"><b>Elena Vargas</b><br>Clienta<br><br>Aceptación por respuesta en el hilo, 30 de noviembre de 2026 (sección 10.3)</div>
+<div style="display:flex;gap:40pt;margin-top:10pt;align-items:flex-start">
+<div style="flex:1"><img src="${FIRMA_LIDER}" alt="Firma de Zair de Jesus Vazquez Moreno" style="display:block;height:62pt;margin:0 0 -4pt 40pt"><div style="border-top:1px solid #1f2a33;padding-top:4pt;font-size:9pt"><b>Zair de Jesus Vazquez Moreno</b><br>Líder de equipo · Equipo 3<br><br>Fecha: 30 de noviembre de 2026</div></div>
+<div style="flex:1;margin-top:58pt;border-top:1px solid #1f2a33;padding-top:4pt;font-size:9pt"><b>Elena Vargas</b><br>Clienta<br><br>Aceptación por respuesta en el hilo, 30 de noviembre de 2026 (sección 10.3)</div>
 </div>
 </section>
 
