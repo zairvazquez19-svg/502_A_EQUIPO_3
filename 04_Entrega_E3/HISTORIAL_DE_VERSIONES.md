@@ -43,12 +43,14 @@ A partir del commit 7, los mensajes ya describen el cambio.
 
 | Rama | Para qué |
 |---|---|
-| `main` | Versión estable. Solo recibe trabajo revisado, mediante *pull request*. |
-| `entrega-lunes` | Trabajo de la entrega E3. Se une a `main` con un *pull request* que revisa otro integrante del equipo. |
+| `main` | Versión estable. Recibe el trabajo terminado de cada entrega. |
+| `entrega-lunes` | Trabajo de la entrega E3. Se une a `main` con un commit de unión (`git merge --no-ff`), para que quede registrado cuándo se integró. |
+
+La primera unión fue el commit `ad06188` (29 nov). Integró en `main` el prototipo Figma y este historial.
 
 ```text
-v1.0-E1 ── v2.0-prototipo ── v3.0-prototipo ── v4.0-E2 ──┬── (main)
-                                                         └── 3d9c9f1 ── 58aaf41 ── v5.0-E3-figma ── … (entrega-lunes) ──► PR a main
+v1.0-E1 ── v2.0-prototipo ── v3.0-prototipo ── v4.0-E2 ── 3d9c9f1 ──────────────────────────────┬── ad06188 (main)
+                                                                     └── 58aaf41 ── v5.0-E3-figma ── 785ee4d ──┘ (entrega-lunes)
 ```
 
 ## 4. Convención de mensajes desde E3
