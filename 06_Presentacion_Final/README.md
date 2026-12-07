@@ -42,7 +42,7 @@
 | 3 | Matriz de trazabilidad: cada RF, RN, RNF y CA del SRS v1.4 con su prueba, lo esperado, lo obtenido, la evidencia y el estado (cumple, falla o sin probar) | Claude | ✅ |
 | 4 | Instrucciones básicas de uso: el v3 por rol y la API con las cuentas de prueba | Claude | ✅ |
 | 5 | Lista de pendientes y limitaciones, cada uno con el requisito que afecta y su impacto para la clienta | Claude | ✅ |
-| 6 | Declaración de uso de IA con el texto exacto del maestro (Claude de Anthropic y Figma AI). **Falta confirmar para qué se usó Figma AI:** el PDF lo marca en amarillo hasta que se escriba en `FIGMA_AI`, dentro de `_generar_502_A_3.mjs` | Equipo | ⏳ |
+| 6 | Declaración de uso de IA con el texto exacto del maestro (Claude de Anthropic y Figma AI). Figma AI se usó para generar las pantallas del prototipo | Equipo | ✅ |
 | 7 | Generar `502_A_3.pdf` y revisar la ortografía (pueden quitar hasta 2 puntos) | Claude genera (hecho, 22 páginas); **el equipo lo lee completo** | ⏳ Falta la lectura del equipo |
 | 8 | Activar GitHub Pages para tener un enlace a la aplicación: *Settings → Pages → Deploy from a branch → `main` / root* | **Zair**, porque es el dueño del repositorio | ⏳ |
 | 9 | Guion de la demostración (unos 12 minutos) y quién presenta cada parte | Claude escribe el guion (hecho); el equipo reparte las partes | ⏳ Falta el reparto |

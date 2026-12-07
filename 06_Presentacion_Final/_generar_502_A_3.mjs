@@ -22,7 +22,7 @@ const REPO = 'https://github.com/zairvazquez19-svg/502_A_EQUIPO_3';
 const APP = 'https://zairvazquez19-svg.github.io/502_A_EQUIPO_3/';
 const FECHA_ENTREGA = '10 de diciembre de 2026';
 // Actividades en las que se usó Figma AI. Si queda en null, el PDF lo marca como pendiente de confirmar.
-const FIGMA_AI = null;
+const FIGMA_AI = 'la generación de las pantallas del prototipo en Figma';
 
 /* ---------- Versión: las dos suites deben venir del mismo commit ---------- */
 const vV3 = V3.version ?? {}, vSV = SV.version ?? {};
@@ -143,7 +143,7 @@ const svPor = (v) => SV.casos.filter((c) => c.verificacion === v);
 const filasSV = (cs) => cs.map((c) => [`<b>${c.id}</b>`, esc(c.caso), esc(c.esperado), esc(limpio(c.observado)), res(c.pasa)]);
 const firma = join(RAIZ, 'recursos', 'firmas', 'firma_zair_vazquez.png');
 
-const declaracionIA = `Para la elaboración de este trabajo se utilizó Claude Code (Anthropic) y Figma AI (Figma, Inc.) como apoyo en `
+const declaracionIA = `Para la elaboración de este trabajo se utilizaron Claude Code (Anthropic) y Figma AI (Figma, Inc.) como apoyo en `
   + `la programación y las pruebas automáticas del prototipo v3 y de la API, la redacción y revisión de la documentación y de este documento, `
   + `los scripts que generan los PDF${FIGMA_AI ? ` y ${esc(FIGMA_AI)}` : ' y <span class="falta">[FALTA: actividades realizadas con Figma AI]</span>'}. `
   + 'Quienes firman este trabajo han revisado y editado el contenido, verificado las fuentes y asumen plena responsabilidad por la versión final.';
