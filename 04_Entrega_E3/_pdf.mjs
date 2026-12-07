@@ -49,8 +49,8 @@ figcaption { font-size: 8.5pt; color: #5b6b78; margin-top: 3pt; }
 export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export const tabla = (enc, filas, cls = '') => `<table class="${cls}"><thead><tr>${enc.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${filas.map(f => Array.isArray(f) ? `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>` : `<tr class="${f.cls || ''}">${f.celdas.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
-// Imprime `html` (documento completo) en `salida`. `encabezado` es el texto de la cabecera de cada página.
-export async function htmlAPdf(html, salida, encabezado) {
+// Imprime `html` (documento completo) en `salida`. `encabezado` es el texto de la cabecera de cada página; `pie`, el pie (por omisión, PIE).
+export async function htmlAPdf(html, salida, encabezado, pie = PIE) {
   const tmp = mkdtempSync(join(tmpdir(), 'pdf-e3-'));
   const htmlPath = join(tmp, 'doc.html');
   writeFileSync(htmlPath, html);
@@ -68,7 +68,7 @@ export async function htmlAPdf(html, salida, encabezado) {
     await cdp('Page.enable');
     await cdp('Page.navigate', { url: pathToFileURL(htmlPath).href });
     await espera(1200);
-    const r = await cdp('Page.printToPDF', { printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true, headerTemplate: cabecera(encabezado), footerTemplate: PIE });
+    const r = await cdp('Page.printToPDF', { printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true, headerTemplate: cabecera(encabezado), footerTemplate: pie });
     writeFileSync(salida, Buffer.from(r.result.data, 'base64'));
     ws.close();
   } finally {

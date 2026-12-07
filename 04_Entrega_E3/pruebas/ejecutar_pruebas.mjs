@@ -7,7 +7,7 @@
 // Cada caso se ejecuta en una página recién cargada, para que ningún caso dependa de otro.
 // Resultado: resultados.json, resultados.md y recorrido_ana_expediente.png en esta misma carpeta.
 
-import { spawn } from 'node:child_process';
+import { spawn, execSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
@@ -50,7 +50,7 @@ for (const c of CASOS) {
   process.stdout.write(`${v && v.pass ? 'PASA ' : 'FALLA'}  ${c.id}  ${c.caso}\n`);
 }
 
-// Verificación integrada del propio prototipo (pestaña «Verificación»: CA-01 a CA-15)
+// Verificación integrada del propio prototipo (pestaña «Verificación»: CA-01 a CA-16)
 await cargar();
 const ca = (await cdp('Runtime.evaluate', { expression: 'runCA()', returnByValue: true })).result?.result?.value || [];
 
@@ -67,14 +67,23 @@ writeFileSync(join(aqui, 'recorrido_ana_expediente.png'), Buffer.from(foto.resul
 ws.close(); chrome.kill();
 try { rmSync(perfil, { recursive: true, force: true }); } catch { }
 
+// Versión probada: commit y tag, y si había cambios sin commit en la aplicación o en las pruebas
+// (los archivos que genera este mismo ejecutor no cuentan).
+const git = c => { try { return execSync('git ' + c, { cwd: aqui, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
+const sinCommit = (git('status --porcelain -- ../../02_Prototipos/v3_actual .') || '').split('\n')
+  .filter(l => l.trim() && !/pruebas\/(resultados\.(json|md)|recorrido_ana_expediente\.png)$/.test(l));
+const version = { tag: git('describe --tags --exact-match HEAD'), commit: git('rev-parse HEAD'), cambiosSinCommit: sinCommit.length > 0 };
+
 const pasan = resultados.filter(r => r.pasa).length;
 const caPasan = ca.filter(r => r.pass).length;
-const salida = { fecha: inicio.toISOString(), aplicacion: '02_Prototipos/v3_actual/prototipo_v3.html', total: resultados.length, pasan, fallan: resultados.length - pasan, resultados, verificacionIntegrada: { total: ca.length, pasan: caPasan, criterios: ca } };
+const salida = { fecha: inicio.toISOString(), version, aplicacion: '02_Prototipos/v3_actual/prototipo_v3.html', total: resultados.length, pasan, fallan: resultados.length - pasan, resultados, verificacionIntegrada: { total: ca.length, pasan: caPasan, criterios: ca } };
 writeFileSync(join(aqui, 'resultados.json'), JSON.stringify(salida, null, 2) + '\n');
 
 const esc = s => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
-let md = `# Resultados de la ejecución\n\nGenerado por \`ejecutar_pruebas.mjs\` el ${inicio.toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' })}.\n\n`;
-md += `- **Casos de prueba:** ${pasan} de ${resultados.length} pasan.\n- **Verificación integrada del v3 (CA-01 a CA-15):** ${caPasan} de ${ca.length} pasan.\n\n`;
+const fecha = inicio.toLocaleString('es-MX', { timeZone: 'America/Mexico_City', dateStyle: 'long', timeStyle: 'short' });
+let md = `# Resultados de la ejecución\n\nGenerado por \`ejecutar_pruebas.mjs\`. Fecha: ${fecha} (hora del centro de México).\n\n`;
+md += `**Versión probada:** ${version.tag ? `\`${version.tag}\` · ` : ''}commit \`${version.commit ?? 'desconocido'}\`${version.cambiosSinCommit ? ' **con cambios sin commit**' : ''}.\n\n`;
+md += `- **Casos de prueba:** ${pasan} de ${resultados.length} pasan.\n- **Verificación integrada del v3 (CA-01 a CA-16):** ${caPasan} de ${ca.length} pasan.\n\n`;
 md += '| ID | Tarea | Tipo | Requisito | Caso | Esperado | Obtenido | Resultado |\n|---|---|---|---|---|---|---|---|\n';
 for (const r of resultados) md += `| ${r.id} | ${r.tarea} | ${r.tipo} | ${esc(r.req)} | ${esc(r.caso)} | ${esc(r.esperado)} | ${esc(r.obtenido)} | ${r.pasa ? 'Pasa' : '**Falla**'} |\n`;
 md += '\n## Verificación integrada (pestaña «Verificación» del v3)\n\n| CA | Caso | Esperado | Obtenido | Resultado |\n|---|---|---|---|---|\n';

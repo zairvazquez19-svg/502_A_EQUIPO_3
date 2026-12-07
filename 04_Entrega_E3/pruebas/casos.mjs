@@ -348,4 +348,68 @@ export const CASOS = [
     esperado: 'La fecha y hora salen de la fecha vigente del sistema (3 nov 2026, 12:00), así que no puede ser posterior a «ahora»',
     js: `importarEstudiantes(); doAssign(F('00260105'), 't1', 'prueba'); const t = LOG[0].t;
       return R('bitácora: ' + t + '; «ahora» del sistema: ' + NOW.replace('T', ' '), t <= NOW.replace('T', ' '));` },
+
+  // ───────────── Aceptación final: requisitos del SRS v1.4 que no tenían una prueba directa ─────────────
+  { id: 'PR-42', tarea: T4, tipo: 'Funcional', req: 'RF-ACU-02, RF-AUD-03',
+    caso: 'Confirmar el cumplimiento del acuerdo vencido de Mario Gil Reyes (tutor activo: Raúl Mendoza)',
+    esperado: 'Lucía (no es la tutora activa) es rechazada; sin evidencia se rechaza; con evidencia queda «Cumplido» con la fecha del día y la bitácora registra Vencido → Cumplido',
+    js: `const m = F('00260107');
+      comoTutor('t1'); const e1 = doCum(m, 0, 'Constancia');
+      comoTutor('t2'); const e2 = doCum(m, 0, '   '); const e3 = doCum(m, 0, 'Constancia de asesoría de cálculo');
+      return R('Lucía: ' + (e1 || 'aceptado') + ' · sin evidencia: ' + (e2 || 'aceptado') + ' · con evidencia: ' + (e3 || 'cumplido el ' + m.a[0].on) + '; bitácora: ' + LOG[0].antes + ' → ' + LOG[0].desp,
+        !!e1 && !!e2 && !e3 && m.a[0].done && m.a[0].on === T && LOG[0].antes === 'Vencido' && LOG[0].desp === 'Cumplido ' + T);` },
+
+  { id: 'PR-43', tarea: 'Transversal', tipo: 'Funcional', req: 'RF-AUD-01, RF-AUD-03',
+    caso: 'El tutor activo (Raúl Mendoza) corrige su propia sesión de Carla; otra tutora lo intenta',
+    esperado: 'Raúl corrige sin justificación (corrección propia) y la bitácora guarda autor original, valor anterior y valor nuevo; Lucía es rechazada',
+    js: `const c = F('00260101');
+      comoTutor('t2'); const e = doCorr(c, 0, 'Buen avance; se acordó un horario fijo', ''); const l = LOG[0];
+      comoTutor('t1'); const e2 = doCorr(c, 0, 'Otro texto', '');
+      return R('Raúl: ' + (e || 'corrección guardada') + '; bitácora: autor original ' + l.orig + ', «' + l.antes + '» → «' + l.desp + '», motivo «' + l.mot + '» · Lucía: ' + (e2 || 'aceptado'),
+        !e && l.orig === 'Raúl Mendoza' && l.antes === 'Buen avance' && l.mot === 'Corrección propia del tutor' && !!e2 && c.s[0].o === 'Buen avance; se acordó un horario fijo');` },
+
+  { id: 'PR-44', tarea: T5, tipo: 'Funcional', req: 'RF-ATN-01, RN-01, RN-02',
+    caso: 'Expediente de Sofía Cruz Pérez (2026-1: promedio 6.4, 3 reprobadas de 6)',
+    esperado: '«Requiere atención» con dos motivos que muestran el periodo y el dato: promedio menor a 7 y 2 o más reprobadas',
+    js: `comoCC('OAX'); const x = exp('00260120'), r = ev(F('00260120')).r;
+      return R('motivos: ' + r.join('; ') + '; etiqueta «Requiere atención»: ' + (/Requiere atención/.test(x) ? 'sí' : 'no'),
+        r.length === 2 && /^Promedio 6.4 en 2026-1/.test(r[0]) && /^3 materias reprobadas de 6 cursadas en 2026-1/.test(r[1]) && /Requiere atención/.test(x));` },
+
+  { id: 'PR-45', tarea: T4, tipo: 'Funcional', req: 'RN-03, RN-05',
+    caso: 'Inasistencias del periodo actual: Diego (1 «no asistió» y 1 «cancelada por el tutor») y Paula (2 «no asistió»)',
+    esperado: 'La cancelación del tutor no cuenta como inasistencia: Diego no tiene motivo de inasistencia; Paula sí («2 inasistencias a tutoría en 2026-2»)',
+    js: `comoTutor('t1'); const d = F('00260103');
+      const e1 = doSes(d, { f: '2026-10-01', h: '10:00', r: 'no asistió', m: 'Presencial', tm: 'Seguimiento', o: '', af: '', ah: '' });
+      const e2 = doSes(d, { f: '2026-10-15', h: '10:00', r: 'cancelada por el tutor', m: 'Presencial', tm: 'Seguimiento', o: 'Junta académica', af: '2026-10-14', ah: '09:00' });
+      const rd = ev(d).r, rp = ev(F('00260106')).r, inas = rd.some(x => /inasistencias/.test(x));
+      return R('Diego: ' + (inas ? 'con' : 'sin') + ' motivo de inasistencia (' + d.s.length + ' sesiones registradas) · Paula: ' + rp.join('; '),
+        !e1 && !e2 && !inas && rp.some(x => /^2 inasistencias a tutoría en 2026-2/.test(x)));` },
+
+  { id: 'PR-46', tarea: T5, tipo: 'Funcional', req: 'RF-ATN-02, SRS §7 (permisos del estudiante)',
+    caso: 'Sofía (estudiante) consulta su expediente',
+    esperado: 'Ve sus motivos en lenguaje claro y respetuoso («Para apoyarte mejor, conviene platicar con tu tutor sobre…») y no ve acciones de tutor o de coordinación',
+    js: `comoEst('00260120'); const x = app();
+      const claro = /Para apoyarte mejor, conviene platicar con tu tutor sobre: promedio 6.4 en 2026-1/.test(x) && /conviene platicar con tu tutor sobre: 3 materias reprobadas/.test(x);
+      const acciones = /Registrar sesión|Corregir|Cambiar tutor|Historial de asignaciones/.test(x);
+      return R('motivos en lenguaje claro: ' + (claro ? 'sí' : 'no') + '; acciones de tutor o coordinación visibles: ' + (acciones ? 'sí' : 'no'), claro && !acciones);` },
+
+  { id: 'PR-47', tarea: 'Reportes', tipo: 'Funcional', req: 'RF-REP-01, RNF-04',
+    caso: 'Filtros de reportes: coordinación OAX filtra por tutora (Lucía Herrera) y coordinación nacional filtra por campus (PUE)',
+    esperado: 'Con el filtro de tutora solo aparecen sus estudiantes; con el filtro de campus el resumen nacional solo muestra PUE, sin nombres ni matrículas',
+    js: `comoCC('OAX'); go(2); rt = 't1'; render(); const x = app();
+      const soloLucia = /Sofía Cruz Pérez/.test(x) && !/Mario Gil Reyes|Paula Ortega Ruiz|Héctor López Medina|Carla Jiménez Ríos/.test(x);
+      $('role').value = 'cn'; setRole(); rc = 'PUE'; render();
+      const camp = [...document.querySelectorAll('#app table tr')].map(r => r.cells[0].innerText.trim()).filter(t => t !== 'Campus');
+      const ids = /\\d{8}|Andrea Núñez|Jorge Castillo|Valeria Soto/.test(app());
+      return R('OAX con filtro Lucía Herrera: ' + (soloLucia ? 'solo sus estudiantes' : 'aparecen estudiantes de otro tutor') + ' · nacional con filtro PUE, filas: ' + camp.join(', ') + '; nombres o matrículas: ' + (ids ? 'sí' : 'no'),
+        soloLucia && camp.length && camp.every(t => t === 'PUE' || t === 'Total') && !ids);` },
+
+  { id: 'PR-48', tarea: 'Reportes', tipo: 'Funcional', req: 'RF-REP-02',
+    caso: 'Reporte de campus OAX: cambiar el periodo de actividad de 2026-2 a 2025-2',
+    esperado: 'La «Situación actual» no cambia; la «Actividad del periodo» sí (5 sesiones en 2026-2; 0 en 2025-2)',
+    js: `comoCC('OAX'); go(2);
+      const cards = () => [...document.querySelectorAll('#app .card')].map(c => c.innerText);
+      const sit = () => cards().find(t => /^Situación actual/.test(t)), ses = () => +(cards().find(t => /^Actividad del periodo/.test(t)).match(/(\\d+)\\s*Sesiones ocurridas/) || [])[1];
+      const s1 = sit(), a1 = ses(); rp = '2025-2'; render(); const s2 = sit(), a2 = ses();
+      return R('situación actual igual: ' + (s1 === s2 ? 'sí' : 'no') + '; sesiones ocurridas 2026-2: ' + a1 + ', 2025-2: ' + a2, s1 === s2 && a1 === 5 && a2 === 0);` },
 ];

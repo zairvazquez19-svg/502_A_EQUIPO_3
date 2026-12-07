@@ -12,13 +12,17 @@ Este sistema da seguimiento a la tutoría de los estudiantes de tres campus:
 
 Hay cuatro roles: estudiante, tutor, coordinación de campus y coordinación nacional.
 
+## Presentación final (10 dic 2026)
+
+Lo que está y lo que falta para la presentación final, con la rúbrica, está en [`06_Presentacion_Final/README.md`](06_Presentacion_Final/README.md). El documento que se entrega es `06_Presentacion_Final/502_A_3.pdf`.
+
 ## Entrega E3 · «3. Construir y validar»: estado de las evidencias
 
 **Objetivo:** demostrar un proceso principal funcional y gestionar la retroalimentación. **Fecha límite:** lunes 30 nov 2026, 9:59 a. m.
 
 **Proceso principal:** «Alta y seguimiento de un estudiante», con 5 tareas: importar estudiantes, importar antecedentes, asignar tutor, registrar sesión y acuerdo, y consultar el expediente.
 
-**Avance: 5 de 6 evidencias listas.** E3 fue aceptada por la clienta el 30 nov 2026.
+**Avance: 6 de 6 evidencias listas.** E3 fue aceptada por la clienta el 30 nov 2026.
 
 | # | Evidencia | Estado | Qué hay | Dónde |
 |---|---|---|---|---|
@@ -27,7 +31,7 @@ Hay cuatro roles: estudiante, tutor, coordinación de campus y coordinación nac
 | 3 | Código e historial de versiones (GitHub) | ✅ Lista | 5 *tags* de versión (`v1.0-E1` a `v5.0-E3-figma`), lo que cambió en cada commit y el flujo de ramas. | [`04_Entrega_E3/HISTORIAL_DE_VERSIONES.md`](04_Entrega_E3/HISTORIAL_DE_VERSIONES.md) |
 | 4 | Pruebas con resultados y problemas identificados | ✅ Lista | 43 casos automáticos: pasan los 43, más 16 de 16 criterios de aceptación. Los 5 problemas encontrados están corregidos (P-03 con la opción B de la clienta). PR-40 prueba el recorrido completo de Ana. Resultado para la clienta en [`3_Resultados_de_pruebas.pdf`](04_Entrega_E3/3_Resultados_de_pruebas.pdf). | [`04_Entrega_E3/pruebas/PRUEBAS_Y_RESULTADOS.md`](04_Entrega_E3/pruebas/PRUEBAS_Y_RESULTADOS.md) |
 | 5 | Revisión con la clienta y SRS actualizado | ✅ Lista | **La clienta aceptó funcionalmente E3 el 30 nov 2026** para la aplicación parcial local (43 de 43 casos y 16 de 16 criterios). Su respuesta está registrada en el acta (revisión 3, sección 10), vinculada al SRS v1.4, a PR-40 y a las pruebas de CA-16. Autorizó avanzar con el incremento en servidor. | [Acta](04_Entrega_E3/1_Construir_y_validar_revision_clienta.pdf) · [SRS v1.4](04_Entrega_E3/2_SRS_v1.4_Sistema_de_Seguimiento_de_Tutorias.pdf) |
-| 6 | Registro de cambios y uso de IA | ⏳ Falta | Registro de cambios respecto al alcance y un apartado sobre el uso de IA en la entrega. Ya hay insumos en [`CAMBIOS_v3.md`](02_Prototipos/v3_actual/CAMBIOS_v3.md) y en el historial de versiones. | — |
+| 6 | Registro de cambios y uso de IA | ✅ Lista | Registro de cambios respecto al alcance y uso de IA, en la sección 6 del PDF completo de E3. | [`04_Entrega_E3/0_Entrega_E3_completa.pdf`](04_Entrega_E3/0_Entrega_E3_completa.pdf) |
 
 ### Pendientes de esta entrega
 
@@ -37,23 +41,23 @@ Hay cuatro roles: estudiante, tutor, coordinación de campus y coordinación nac
 - [x] **Incremento en servidor:** autenticación y permisos por perfil, persistencia en PostgreSQL y reversión completa de una importación que falla a mitad del proceso. **Pasan 20 de 20 casos** en la versión `v6.0-servidor`: [`05_Incremento_Servidor/Resultados_incremento_servidor.pdf`](05_Incremento_Servidor/Resultados_incremento_servidor.pdf).
 - [ ] **Incremento en servidor:** compartir la versión probada y los resultados por el hilo de la clienta.
 - [x] **Datos de prueba:** la tutora ficticia de PUE se renombró a «Marina Solís» (problema 2 de E2).
-- [ ] **Evidencia 6:** registro de cambios y uso de IA.
+- [x] **Evidencia 6:** registro de cambios y uso de IA (sección 6 de `0_Entrega_E3_completa.pdf`).
 - [ ] **Figma:** compartir el archivo con «Anyone with the link → can view», para que el maestro pueda abrir el enlace.
 - [ ] **Figma:** corregir en la portada «16 pantallas» por «15 pantallas y portada» y volver a exportar el PDF.
 - [x] **P-03:** opción B aplicada en `doAcu`; PR-31 con tres fechas (PR-31a a PR-31c), PR-41 y CA-16. Pasan 43 de 43.
 - [x] **Guion del recorrido de Ana** con rol, campos y botones de cada tarea: acta, sección 5.
-- [ ] **Al final:** marcar la versión entregada con el *tag* `v5.0-E3`.
+- [x] **Al final:** marcar la versión entregada con el *tag* `v5.0-E3`.
 
 ## Qué se está haciendo ahora
 
 | Etapa | Qué es | Estado |
 |---|---|---|
 | E1 · Requerimientos | SRS, evidencia de entrevistas, método y métricas, plan y minuta de alcance, más el prototipo v2. El cliente aprobó el alcance el 3 nov 2026. | Entregada |
-| Prototipo v3 | Corrige los errores del v2, completa lo que faltaba frente al SRS y comprueba por sí mismo los 15 criterios de aceptación (CA-01 a CA-15). | **Listo para revisión del cliente** |
-| E2 · Prototipos del proceso principal | 13 pantallas en baja, media y alta fidelidad (Figma), descripción de procesos, fallas y problemas identificados, en [`03_Entrega_E2/1_Prototipos_y_Procesos.pdf`](03_Entrega_E2/1_Prototipos_y_Procesos.pdf). | **Listo para revisión de la clienta** (29 nov 2026) |
-| E3 · «3. Construir y validar» | Prototipo Figma en alta fidelidad del proceso principal (5 tareas, 15 pantallas y portada), con el v3 como aplicación parcial; historial de versiones con *tags*; pruebas, revisión con la clienta, SRS actualizado y registro de cambios y uso de IA. Se trabaja en `main`. | **En curso** (límite: 30 nov 2026) |
+| Prototipo v3 | Corrige los errores del v2, completa lo que faltaba frente al SRS y comprueba por sí mismo los 16 criterios de aceptación (CA-01 a CA-16). | **Aceptado** por la clienta en E3 |
+| E2 · Prototipos del proceso principal | 13 pantallas en baja, media y alta fidelidad (Figma), descripción de procesos, fallas y problemas identificados, en [`03_Entrega_E2/1_Prototipos_y_Procesos.pdf`](03_Entrega_E2/1_Prototipos_y_Procesos.pdf). | Entregada |
+| E3 · «3. Construir y validar» | Prototipo Figma en alta fidelidad del proceso principal (5 tareas, 15 pantallas y portada), con el v3 como aplicación parcial; historial de versiones con *tags*; pruebas, revisión con la clienta, SRS actualizado y registro de cambios y uso de IA. Se trabaja en `main`. | **Aceptada** por la clienta el 30 nov 2026 |
 | Incremento en servidor | API en NestJS sobre PostgreSQL 16 ([`05_Incremento_Servidor/`](05_Incremento_Servidor/)): cuentas de prueba, permisos en cada endpoint, importación transaccional con reversión y persistencia tras reinicios. Para repetir la evidencia: `node 05_Incremento_Servidor/pruebas/ejecutar.mjs`. | **Listo:** 20 de 20 casos en `v6.0-servidor`; falta compartirlo con la clienta |
-| E3 a E5 | Asignación y reglas · reportes y bitácora · pruebas de aceptación y documentación de uso. | Pendiente |
+| Presentación final | Demostración por escenarios, pruebas de aceptación contra el SRS v1.4, versión exacta en GitHub, instrucciones de uso y pendientes conocidos, en un solo PDF ([`06_Presentacion_Final/`](06_Presentacion_Final/)). | **En curso** (10 dic 2026) |
 
 ### Por qué se hizo un prototipo v3
 
@@ -168,7 +172,10 @@ Se entregaron los documentos de requerimientos y el prototipo v2. El cliente rev
     ├── 2_SRS_v1.4_Sistema_de_Seguimiento_de_Tutorias.pdf  ← SRS vigente
     ├── 3_Resultados_de_pruebas.pdf    ← resultado actualizado de las pruebas
     ├── HISTORIAL_DE_VERSIONES.md      ← versiones (tags), commits y flujo de ramas
-    └── pruebas/                       ← 43 casos automáticos, resultados y problemas identificados
+    └── pruebas/                       ← 50 casos automáticos del v3, resultados y problemas identificados
+└── 05_Incremento_Servidor/            ← API en NestJS y PostgreSQL 16, pruebas y resultados (v6.0-servidor)
+└── 06_Presentacion_Final/             ← presentación final: lista de control del equipo y 502_A_3.pdf
+└── index.html                         ← entrada para GitHub Pages: abre el prototipo v3
 ```
 
 ## Por dónde empezar
