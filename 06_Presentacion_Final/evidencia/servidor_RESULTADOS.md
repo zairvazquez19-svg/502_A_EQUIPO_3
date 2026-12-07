@@ -1,6 +1,6 @@
 # Resultados del incremento en servidor
 
-**Versión probada:** `v7.0-final` · commit `d0bf1b225ad35dbd89c2cfa7f6fb23bbcf809bab` · 2026-12-07T22:28:26.801Z
+**Versión probada:** `v7.0-final` · commit `f55b24602843c3bd1565e215087fcbf6eb205fe4` · 2026-12-07T23:08:57.573Z
 
 **Resultado:** 20 de 20 casos de las tres verificaciones pasan. Suites completas: unitarias 15 de 15; e2e 41 de 41.
 

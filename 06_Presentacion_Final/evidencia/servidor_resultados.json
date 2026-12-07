@@ -1,8 +1,8 @@
 {
   "version": {
     "tag": "v7.0-final",
-    "commit": "d0bf1b225ad35dbd89c2cfa7f6fb23bbcf809bab",
-    "fecha": "2026-12-07T22:28:26.801Z"
+    "commit": "f55b24602843c3bd1565e215087fcbf6eb205fe4",
+    "fecha": "2026-12-07T23:08:57.573Z"
   },
   "entornoPersistencia": "procesos locales (PostgreSQL 16 en 5433 con datos en servidor/.pgdatos-persistencia, API en 3000)",
   "total": 20,
