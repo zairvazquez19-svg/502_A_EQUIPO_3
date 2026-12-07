@@ -207,7 +207,7 @@ ${tabla(['Dato', 'Valor'], [
   ['Fecha', FECHA_ENTREGA],
 ], 'portada')}
 
-<div class="${mismaVersion ? 'hecho' : 'pide'}"><b>${mismaVersion ? 'La demostración y todas las pruebas corresponden a la misma versión' : 'AVISO: las pruebas no corresponden a un mismo commit limpio'}:</b> <code>${esc(TAG)}</code> (commit <code>${esc(COMMIT.slice(0, 7))}</code>). Fecha de ejecución de las pruebas del v3: ${esc(fechaMx(V3.fecha))}. Fecha de ejecución de las pruebas del servidor: ${esc(fechaMx(vSV.fecha))}</div>
+<div class="${mismaVersion ? 'hecho' : 'pide'}"><b>${mismaVersion ? 'La demostración y todas las pruebas corresponden a la misma versión' : 'AVISO: las pruebas no corresponden a un mismo commit limpio'}:</b> <code>${esc(TAG)}</code> (commit <code>${esc(COMMIT.slice(0, 7))}</code>). Pruebas ejecutadas el ${esc(fechaMx(V3.fecha))} (v3) y el ${esc(fechaMx(vSV.fecha))} (servidor), hora del centro de México</div>
 
 <div class="cifras">
   <div><b>${caOk} / ${criterios.length}</b><span>criterios de aceptación cumplidos</span></div>
@@ -321,7 +321,7 @@ node 04_Entrega_E3/pruebas/ejecutar_pruebas.mjs
 node 05_Incremento_Servidor/pruebas/ejecutar.mjs</pre>
 
 <!-- ───────────── 4 ───────────── -->
-<h2 class="salto">4. Instrucciones básicas de uso</h2>
+<h2>4. Instrucciones básicas de uso</h2>
 <h3>4.1 Aplicación v3 (en el navegador)</h3>
 <p>Arriba de la pantalla se elige <b>«Ver como»</b> (el rol) y <b>«Usuario»</b> (la persona o el campus). En el v3 esto no es un inicio de sesión: sirve para revisar cada perfil. Los datos son ficticios, la fecha del sistema es el 3 de noviembre de 2026 y todo regresa al estado inicial al recargar la página.</p>
 ${tabla(['Rol', 'Qué puede hacer', 'Cómo'], [
