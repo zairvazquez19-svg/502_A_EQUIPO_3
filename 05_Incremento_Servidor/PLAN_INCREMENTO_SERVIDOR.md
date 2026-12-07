@@ -1,5 +1,7 @@
 # Plan del incremento en servidor
 
+> **Estado:** plan completado. Las 9 tareas están implementadas y probadas: *tag* `v6.0-servidor`, 20 de 20 casos ([`Resultados_incremento_servidor.pdf`](Resultados_incremento_servidor.pdf)). Las casillas de abajo se dejaron como estaban en el plan original.
+
 > **Para agentes:** SUB-SKILL REQUERIDA: usar superpowers:subagent-driven-development (recomendado) o superpowers:executing-plans para implementar este plan tarea por tarea. Los pasos usan casillas (`- [ ]`) para el seguimiento.
 
 **Objetivo:** construir la API del Sistema de Seguimiento de Tutorías sobre PostgreSQL y comprobar, con casos automáticos, las tres verificaciones que la clienta dejó pendientes al cerrar E3:

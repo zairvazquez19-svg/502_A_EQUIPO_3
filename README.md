@@ -70,6 +70,13 @@ El cliente aprobó el alcance, pero **no ha respondido** a la confirmación por 
 
 ## Registro de cambios
 
+### 7 dic 2026 · Presentación final
+
+- **7 pruebas de aceptación nuevas** en el v3 (PR-42 a PR-48) para requisitos del SRS v1.4 que no tenían una prueba directa. Pasan **50 de 50** y **16 de 16 CA**.
+- **Versión presentada:** *tag* `v7.0-final`. Las pruebas del v3 y del servidor (20 de 20) se ejecutaron sobre ese mismo commit.
+- **[`06_Presentacion_Final/`](06_Presentacion_Final/):** `502_A_3.pdf` (pruebas de aceptación contra el SRS, versión, instrucciones de uso, pendientes y uso de IA), guion de la demostración, demo de la API y lista de control del equipo.
+- **`index.html`** en la raíz, para abrir el v3 desde GitHub Pages.
+
 ### 29 nov 2026 · E3: pruebas del proceso principal
 
 - **Casos de prueba automáticos** sobre el v3 en las 5 tareas. En la primera ejecución pasaron 33 de 38. La verificación integrada pasa 15 de 15 criterios.
@@ -89,7 +96,7 @@ El cliente aprobó el alcance, pero **no ha respondido** a la confirmación por 
 - **Procesos, fallas y 6 problemas identificados:** [`PROCESOS_Y_PROBLEMAS.md`](02_Prototipos/figma_proceso_principal/PROCESOS_Y_PROBLEMAS.md).
 - **PDF para la clienta** con firmas: [`03_Entrega_E2/1_Prototipos_y_Procesos.pdf`](03_Entrega_E2/1_Prototipos_y_Procesos.pdf) (20 páginas). Se genera con `_generar_pdf.py`.
 
-Pendiente de esta entrega: acta de aceptación (requiere la aplicación construida) y SRS v1.4. Ver [`03_Entrega_E2/README.md`](03_Entrega_E2/README.md).
+Pendiente de esta entrega: acta de aceptación (requiere la aplicación construida) y SRS v1.4. Ver [`03_Entrega_E2/README.md`](03_Entrega_E2/README.md). *(Ambos se completaron en E3.)*
 
 ### 26 nov 2026 · Prototipo v3
 

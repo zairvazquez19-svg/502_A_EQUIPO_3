@@ -7,6 +7,7 @@
 - **Problemas encontrados:** 5, todos en pruebas exploratorias (casos límite que el SRS no detalla). Uno es de severidad alta. Además se registran 3 limitaciones conocidas de esta versión parcial.
 - **Después de corregir:** se corrigieron 4 problemas (P-01, P-02, P-04 y P-05) y se agregó un caso para el lector de CSV nuevo (PR-39). Pasaron **38 de 39 casos** y los 15 de 15 CA. Solo fallaba PR-31 (P-03), que dependía de una decisión de la clienta.
 - **Revisión 2 (30 nov, tras la revisión de la clienta):** la clienta eligió la **opción B para P-03** (fecha límite de un acuerdo nuevo: hoy o posterior; los vencidos ya registrados se conservan). Se implementó, se agregó **CA-16** al SRS v1.4 y PR-31 se ejecuta con tres fechas (**PR-31a** ayer, **PR-31b** hoy, **PR-31c** futura), más **PR-41** para los acuerdos vencidos ya registrados. Además, **PR-40** prueba el **recorrido completo de Ana Cruz López** (T1 → T5) en una sola sesión, como pidió la clienta. Ahora pasan **43 de 43 casos** y **16 de 16 CA**.
+- **Presentación final (7 dic):** se agregaron PR-42 a PR-48 para requisitos del SRS v1.4 que no tenían una prueba directa. En `v7.0-final` pasan **50 de 50 casos** y **16 de 16 CA**. Esa evidencia está en [`06_Presentacion_Final/evidencia/`](../../06_Presentacion_Final/evidencia/); este documento conserva el estado de E3.
 
 ## 1. Cómo se hicieron las pruebas
 

@@ -61,3 +61,5 @@ Cada pantalla empieza con una **Ficha de pantalla** (la banda morada). Indica el
 ## Problema detectado al capturar los textos del v3
 
 En la Bitácora, la hora de cada registro sale del reloj real (por ejemplo, `2026-11-03 22:02`). En cambio, la fecha de prueba está fija en `2026-11-03 12:00`. Por eso un registro puede quedar con una hora posterior a «ahora». Se anota para la evidencia 4 (pruebas y problemas identificados).
+
+**Estado:** corregido en el v3 como P-05 (commit `a86ecef`). La prueba PR-38 lo comprueba.
