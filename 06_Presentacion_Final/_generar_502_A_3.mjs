@@ -354,7 +354,7 @@ ${tabla(['ID', 'Pendiente o limitación', 'Requisito o proceso que afecta', 'Imp
 <!-- ───────────── 6 ───────────── -->
 <h2>6. Declaración de uso de IA</h2>
 <p class="decl">${declaracionIA}</p>
-<p>Cada commit hecho con ayuda de la IA lleva la línea <code>Co-Authored-By: Claude</code>, así que se puede revisar en el historial de Git. Las decisiones del proyecto (supuestos, alcance y aceptación) son del equipo y de la clienta, y ningún resultado de prueba de este documento se escribió a mano: todos salen de la ejecución de las pruebas.</p>
+<p>Varios commits hechos con ayuda de la IA llevan la línea <code>Co-Authored-By: Claude</code>. En otros esa línea se perdió cuando se reorganizó el historial del repositorio el 7 de diciembre, así que el historial de Git no muestra todo el uso de IA: la referencia completa es esta declaración. Las decisiones del proyecto (supuestos, alcance y aceptación) son del equipo y de la clienta, y ningún resultado de prueba de este documento se escribió a mano: todos salen de la ejecución de las pruebas.</p>
 
 <div class="firma">${existsSync(firma) ? `<img src="${pathToFileURL(firma).href}" alt="Firma">` : ''}<div class="linea"><b>Zair de Jesus Vazquez Moreno</b><br>Líder del equipo 3 · grupo 502 A</div></div>
 
