@@ -1,6 +1,6 @@
 # Resultados del incremento en servidor
 
-**Versión probada:** `v6.0-servidor` · commit `19a65aa814c4afac33e3030e124a156c145d369b` · 2026-11-30T16:06:34.123Z
+**Versión probada:** `v6.0-servidor` · commit `ce3fdcefd7f906a4091f90cf9c7c11d459a1838c` · 2026-12-07T23:25:32.172Z
 
 **Resultado:** 20 de 20 casos de las tres verificaciones pasan. Suites completas: unitarias 15 de 15; e2e 41 de 41.
 
@@ -24,7 +24,7 @@ Generado con `node 05_Incremento_Servidor/pruebas/ejecutar.mjs`. Fecha de refere
 | PS-P03 | Tutor: intenta importar un CSV | 403 | Lucía Herrera → validar: 403 «Solo la coordinación de campus importa archivos de su sede.» | ✅ Pasa |
 | PS-P04 | Coord. campus: OAX importa un CSV de PUE y consulta un estudiante de PUE | Importación rechazada (campus de otra sede); consulta 404 «Sin acceso» | CSV de PUE importado por OAX: 422, 4 errores «Campus de otra sede: solo se importa la propia» · consulta de PUE/00250201: 404 «Sin acceso»; su lista: 8 estudiantes, todos de OAX | ✅ Pasa |
 | PS-P05 | Coord. campus: OAX intenta registrar una sesión | 403 | Coordinación OAX → sesión de Carla: 403 «Solo el tutor activo registra sesiones.»; sesiones 1 → 1 | ✅ Pasa |
-| PS-P06 | Coord. nacional: consulta un expediente de VER e intenta asignar tutor, importar y registrar una sesión | Consulta 200; las tres escrituras 403 | asignar tutor: 403 · importar: 403 · registrar sesión: 403 · consulta de VER/00250301: 200 (Iker Domínguez Paz) | ✅ Pasa |
+| PS-P06 | Coord. nacional: consulta un expediente de VER e intenta asignar tutor, importar y registrar una sesión | Consulta 200; las tres escrituras 403 | importar: 403 · registrar sesión: 403 · asignar tutor: 403 · consulta de VER/00250301: 200 (Iker Domínguez Paz) | ✅ Pasa |
 | PS-P07 | Alcance: OAX asigna a una estudiante de OAX una tutora de PUE (P-02) | 422 «El tutor debe ser de la misma sede que el estudiante.» | Marina Solís (PUE) a OAX/00260103: 422 «El tutor debe ser de la misma sede que el estudiante.» | ✅ Pasa |
 | PS-P08 | Tutor: Lucía registra una sesión de Carla cuando el tutor activo es Raúl | 403 «Solo el tutor activo registra sesiones.» | Lucía → sesión de Carla (tutor activo Raúl): 403 «Solo el tutor activo registra sesiones.»; Raúl: 201 | ✅ Pasa |
 

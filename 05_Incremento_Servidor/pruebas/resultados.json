@@ -1,8 +1,8 @@
 {
   "version": {
     "tag": "v6.0-servidor",
-    "commit": "19a65aa814c4afac33e3030e124a156c145d369b",
-    "fecha": "2026-11-30T16:06:34.123Z"
+    "commit": "ce3fdcefd7f906a4091f90cf9c7c11d459a1838c",
+    "fecha": "2026-12-07T23:25:32.172Z"
   },
   "entornoPersistencia": "procesos locales (PostgreSQL 16 en 5433 con datos en servidor/.pgdatos-persistencia, API en 3000)",
   "total": 20,
@@ -86,7 +86,7 @@
       "caso": "Coord. nacional: consulta un expediente de VER e intenta asignar tutor, importar y registrar una sesión",
       "esperado": "Consulta 200; las tres escrituras 403",
       "pasa": true,
-      "observado": "asignar tutor: 403 · importar: 403 · registrar sesión: 403 · consulta de VER/00250301: 200 (Iker Domínguez Paz)"
+      "observado": "importar: 403 · registrar sesión: 403 · asignar tutor: 403 · consulta de VER/00250301: 200 (Iker Domínguez Paz)"
     },
     {
       "id": "PS-P07",
