@@ -1,4 +1,4 @@
-// Genera los PDF para la clienta de la entrega E3 («Construir y validar»), revisión 3 (aceptación registrada):
+// Genera los PDF para la clienta de la entrega E3 («Construir y validar»), revisión 4 (aceptación de E3 y del incremento en servidor):
 //   1_Construir_y_validar_revision_clienta.pdf   acta (con el prototipo Figma como anexo)
 //   3_Resultados_de_pruebas.pdf                  resultado actualizado de las pruebas
 //
@@ -14,7 +14,7 @@ import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CSS, esc, tabla, htmlAPdf } from './_pdf.mjs';
+import { CSS, esc, tabla, htmlAPdf, PIE } from './_pdf.mjs';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = resolve(aqui, '..');
@@ -57,10 +57,11 @@ const pendientesServidor = tabla(['#', 'Pendiente del incremento en servidor', '
 const acta = `
 <h1>Construcción y validación del proceso principal</h1>
 <p class="sub">Prototipo en alta fidelidad, aplicación parcial, pruebas y problemas identificados</p>
-<p class="meta">Líder de equipo: Zair de Jesus Vazquez Moreno · <b>Revisión 3: aceptación registrada</b> · 30 de noviembre de 2026 · Base: <b>SRS v1.4</b></p>
+<p class="meta">Líder de equipo: Zair de Jesus Vazquez Moreno · <b>Revisión 4: aceptación del incremento en servidor registrada</b> · 7 de diciembre de 2026 · Base: <b>SRS v1.4</b></p>
 
 <div class="hecho"><b>E3 aceptada funcionalmente por la clienta</b>, Elena Vargas, el 30 de noviembre de 2026, para el alcance de la <b>aplicación parcial local</b> (prototipo_v3 en HTML). La aceptación queda registrada en la sección 10 y vinculada al <b>SRS v1.4</b>, al recorrido de Ana (<b>PR-40</b>) y a las pruebas de <b>CA-16</b> (PR-31a, PR-31b, PR-31c y PR-41).</div>
-<div class="nota">La revisión 2 de esta acta atendió las observaciones de la clienta a la primera versión, y esta revisión 3 registra su aceptación. No agrega funciones fuera del SRS. Todos los datos son ficticios. Documentos relacionados: la aplicación parcial (<b>prototipo_v3.html</b>, <b>.css</b> y <b>.js</b>), <b>3_Resultados_de_pruebas.pdf</b> y el <b>SRS v1.4</b>.</div>
+<div class="hecho"><b>Incremento en servidor aceptado por la clienta</b> el 7 de diciembre de 2026: versión <b>v6.0-servidor</b>, commit <b>ce3fdce</b>. Quedan atendidas las tres verificaciones pendientes de la sección 10.2. La aceptación se registra en la sección 11 y no constituye todavía la aceptación final del producto.</div>
+<div class="nota">La revisión 2 de esta acta atendió las observaciones de la clienta a la primera versión, la revisión 3 registró su aceptación de E3 y esta revisión 4 registra su aceptación del incremento en servidor (sección 11). No agrega funciones fuera del SRS. Todos los datos son ficticios. Documentos relacionados: la aplicación parcial (<b>prototipo_v3.html</b>, <b>.css</b> y <b>.js</b>), <b>3_Resultados_de_pruebas.pdf</b> y el <b>SRS v1.4</b>.</div>
 
 <h2>1. Observaciones de la primera revisión y cómo se atendieron</h2>
 ${tabla(['Su observación', 'Qué hicimos', 'Dónde verlo'], [
@@ -75,7 +76,8 @@ ${tabla(['Su observación', 'Qué hicimos', 'Dónde verlo'], [
 ${tabla(['Paso', 'Resultado'], [
   ['Revisión 1 del acta', 'La clienta aceptó con observaciones el diseño documentado del recorrido. Dejó pendiente la aceptación funcional hasta revisar el HTML y eligió la opción B para P-03.'],
   ['Revisión 2 del acta', 'Se atendieron las observaciones (sección 1). Se compartieron por el hilo la aplicación parcial, el informe de pruebas y el SRS v1.4.'],
-  ['<b>Revisión 3 del acta</b>', '<b>La clienta aceptó funcionalmente E3 para la aplicación parcial local</b> y confirmó que sus dos observaciones quedaron atendidas. Esta acta registra su respuesta (sección 10).'],
+  ['Revisión 3 del acta', 'La clienta aceptó funcionalmente E3 para la aplicación parcial local y confirmó que sus dos observaciones quedaron atendidas (sección 10).'],
+  ['<b>Revisión 4 del acta</b>', '<b>La clienta aceptó el incremento en servidor</b> (v6.0-servidor, commit ce3fdce) y dio por atendidas las tres verificaciones de la sección 10.2. Esta acta registra su respuesta (sección 11).'],
 ], 'envolver')}
 
 <h2>3. Proceso principal: «Alta y seguimiento de un estudiante»</h2>
@@ -154,10 +156,12 @@ ${tabla(['Versión', 'Fecha', 'Qué incluye'], [
   ['v4.0-E2', '29 nov', 'Prototipos E2 y documento de procesos.'],
   ['v5.0-E3-figma', '29 nov', 'Prototipo en alta fidelidad de este documento.'],
   ['v5.0-E3', '30 nov', 'Entrega E3 aceptada por la clienta: esta acta (revisión 3), el SRS v1.4, la aplicación parcial y el informe de pruebas.'],
+  ['<b>v6.0-servidor</b>', '30 nov', 'Incremento en servidor (API en NestJS y PostgreSQL 16), commit <b>ce3fdce</b>. Aceptado por la clienta el 7 dic (sección 11).'],
 ])}
 
 <h2>9. Siguiente paso</h2>
 <p>Con la aceptación de la clienta se cierra E3 y se marca la versión v5.0-E3. La clienta autorizó avanzar con el <b>incremento en servidor</b> (NestJS, PostgreSQL y node-postgres). Ahí se verificarán los tres pendientes de la sección 7 y sus resultados se compartirán por el mismo hilo para su revisión.</p>
+<p><b>Actualización (revisión 4):</b> el incremento en servidor se entregó como <b>v6.0-servidor</b> (commit ce3fdce) y la clienta lo aceptó el 7 de diciembre de 2026 (sección 11). El siguiente paso es la entrega final, con la interfaz conectada a la API (sección 11.2).</p>
 
 <h2>10. Registro de la aceptación de la clienta</h2>
 ${tabla(['Dato', 'Registro'], [
@@ -180,9 +184,9 @@ ${tabla(['Elemento aceptado', 'SRS v1.4', 'Casos de prueba', 'Resultado'], [
 <h3>10.2 Pendiente de verificar en el incremento en servidor</h3>
 <p>La aceptación no cubre estos puntos. Se verificarán en el servidor y sus resultados se compartirán por el hilo para revisión de la clienta.</p>
 ${tabla(['#', 'Verificación pendiente', 'SRS v1.4', 'Estado'], [
-  ['1', 'Autenticación y aplicación de los permisos de cada perfil', 'RNF-01; sección 7; sección 12', 'Por verificar'],
-  ['2', 'Persistencia de los datos en PostgreSQL', 'RNF-05; sección 12', 'Por verificar'],
-  ['3', 'Importación transaccional y reversión completa si se produce una falla a mitad del proceso', 'RNF-02; excepciones; sección 12', 'Por verificar'],
+  ['1', 'Autenticación y aplicación de los permisos de cada perfil', 'RNF-01; sección 7; sección 12', '<span class="ok">Aceptado</span> (sección 11)'],
+  ['2', 'Persistencia de los datos en PostgreSQL', 'RNF-05; sección 12', '<span class="ok">Aceptado</span> (sección 11)'],
+  ['3', 'Importación transaccional y reversión completa si se produce una falla a mitad del proceso', 'RNF-02; excepciones; sección 12', '<span class="ok">Aceptado</span> (sección 11)'],
 ])}
 
 <section style="break-inside:avoid">
@@ -197,11 +201,52 @@ ${tabla(['#', 'Verificación pendiente', 'SRS v1.4', 'Estado'], [
 </div>
 </section>
 
+<h2 style="break-before:page">11. Registro de la aceptación del incremento en servidor</h2>
+${tabla(['Dato', 'Registro'], [
+  ['Resultado', '<span class="ok">Aceptado</span>'],
+  ['Alcance', 'Incremento en servidor: API en NestJS sobre PostgreSQL 16. Las tres verificaciones pendientes de la sección 10.2.'],
+  ['Versión evaluada', '<i>tag</i> <b>v6.0-servidor</b> · commit <b>ce3fdcefd7f906a4091f90cf9c7c11d459a1838c</b>'],
+  ['Repositorio', `<a href="${REPO}/tree/v6.0-servidor">${REPO}/tree/v6.0-servidor</a>`],
+  ['Aceptó', 'Elena Vargas, clienta'],
+  ['Fecha y medio', '7 de diciembre de 2026 · respuesta en el hilo de seguimiento'],
+  ['Documento revisado', 'Resultados_incremento_servidor.pdf: 20 de 20 casos (autenticación 4 de 4, permisos 8 de 8, persistencia 2 de 2, importación 6 de 6) y regresión de E3 en la API 3 de 3'],
+  ['Límite de la aceptación', 'Corresponde exclusivamente al incremento en servidor. <b>No constituye todavía la aceptación final del producto.</b>'],
+], 'envolver')}
+
+<h3>11.1 Verificaciones atendidas</h3>
+${tabla(['#', 'Verificación (sección 10.2)', 'SRS v1.4', 'Casos', 'Estado'], [
+  ['1', 'Autenticación y permisos por perfil', 'RNF-01; sección 7', 'PS-A01 a PS-A04 · PS-P01 a PS-P08', '<span class="ok">Aceptado</span>'],
+  ['2', 'Persistencia de datos en PostgreSQL', 'RNF-05', 'PS-D01, PS-D02', '<span class="ok">Aceptado</span>'],
+  ['3', 'Importación con reversión completa ante fallas', 'RNF-02', 'PS-I01 a PS-I06', '<span class="ok">Aceptado</span>'],
+])}
+
+<h3>11.2 Lo que la clienta pide para la entrega final</h3>
+${tabla(['Solicitud', 'Cómo se atenderá'], [
+  ['Demostrar el funcionamiento integral de la aplicación, con la interfaz conectada a la API y el cumplimiento de los requerimientos acordados.', 'La interfaz se conectará a la API para el proceso principal y se agregarán a la API las funciones que hoy solo existen en la aplicación parcial (reportes, correcciones con bitácora, aportes del estudiante y confirmación de cumplimiento), con sus pruebas.'],
+  ['Confirmar qué funcionalidades siguen pendientes y si estarán disponibles para la demostración final.', 'Se responde por el mismo hilo, con la lista de pendientes y su disponibilidad.'],
+], 'envolver')}
+
+<section style="break-inside:avoid">
+<h3>11.3 Texto de la respuesta de la clienta (hilo de seguimiento, 7 dic 2026)</h3>
+<div class="nota" style="font-size:9pt">
+<p>He revisado el documento de resultados del incremento en servidor y considero satisfactorias las evidencias presentadas.</p>
+<p style="margin-bottom:2pt">Por este medio confirmo formalmente la aceptación del incremento en servidor, correspondiente a la versión v6.0-servidor, y doy por atendidas las tres verificaciones pendientes establecidas en la sección 10.2 del acta de E3:</p>
+<ul style="margin-top:0"><li>Autenticación y permisos por perfil.</li><li>Persistencia de datos en PostgreSQL.</li><li>Importación con reversión completa ante fallas.</li></ul>
+<p>Aprecio particularmente la trazabilidad de las pruebas, la posibilidad de reproducir los resultados y la transparencia con la que han documentado las limitaciones de esta versión.</p>
+<p>Les solicito registrar esta aceptación en el acta correspondiente, identificando la versión y el commit evaluados.</p>
+<p>Quiero precisar, sin embargo, que esta aceptación corresponde exclusivamente al incremento en servidor y no constituye todavía la aceptación final del producto.</p>
+<p>Para la entrega final, espero que puedan demostrar el funcionamiento integral de la aplicación, con la interfaz conectada a la API y el cumplimiento de los requerimientos acordados.</p>
+<p>Asimismo, les solicito confirmar cuáles son las funcionalidades que aún se encuentran pendientes y si estarán disponibles para la demostración final.</p>
+<p>Buen trabajo, equipo.</p>
+<p style="margin:0">Saludos,<br>Elena</p>
+</div>
+</section>
+
 <section class="firmas" style="break-inside:avoid">
-<p style="margin-top:8pt">La firma del líder confirma que esta acta describe lo construido y probado por el equipo, y que registra fielmente la respuesta de la clienta.</p>
+<p style="margin-top:8pt">La firma del líder confirma que esta acta describe lo construido y probado por el equipo, y que registra fielmente las respuestas de la clienta.</p>
 <div style="display:flex;gap:40pt;margin-top:10pt;align-items:flex-start">
-<div style="flex:1"><img src="${FIRMA_LIDER}" alt="Firma de Zair de Jesus Vazquez Moreno" style="display:block;height:62pt;margin:0 0 -4pt 40pt"><div style="border-top:1px solid #1f2a33;padding-top:4pt;font-size:9pt"><b>Zair de Jesus Vazquez Moreno</b><br>Líder de equipo · Equipo 3<br><br>Fecha: 30 de noviembre de 2026</div></div>
-<div style="flex:1;margin-top:58pt;border-top:1px solid #1f2a33;padding-top:4pt;font-size:9pt"><b>Elena Vargas</b><br>Clienta<br><br>Aceptación por respuesta en el hilo, 30 de noviembre de 2026 (sección 10.3)</div>
+<div style="flex:1"><img src="${FIRMA_LIDER}" alt="Firma de Zair de Jesus Vazquez Moreno" style="display:block;height:62pt;margin:0 0 -4pt 40pt"><div style="border-top:1px solid #1f2a33;padding-top:4pt;font-size:9pt"><b>Zair de Jesus Vazquez Moreno</b><br>Líder de equipo · Equipo 3<br><br>Fecha: 7 de diciembre de 2026 (revisión 4)</div></div>
+<div style="flex:1;margin-top:58pt;border-top:1px solid #1f2a33;padding-top:4pt;font-size:9pt"><b>Elena Vargas</b><br>Clienta<br><br>Aceptaciones por respuesta en el hilo: E3, 30 de noviembre de 2026 (sección 10.3); incremento en servidor, 7 de diciembre de 2026 (sección 11.3)</div>
 </div>
 </section>
 
@@ -250,7 +295,7 @@ const doc = (titulo, cuerpo, extra = '') => `<!doctype html><html lang="es"><hea
 const tmp = mkdtempSync(join(tmpdir(), 'acta-e3-'));
 try {
   const actaSola = join(tmp, 'acta.pdf');
-  await htmlAPdf(doc('Construcción y validación · E3', acta), actaSola, 'Incremento E3 · Sistema de Seguimiento de Tutorías · Revisión 3 · Aceptada');
+  await htmlAPdf(doc('Construcción y validación · E3', acta), actaSola, 'Incremento E3 · Sistema de Seguimiento de Tutorías · Revisión 4 · E3 y servidor aceptados', PIE.replace('Noviembre 2026', 'Diciembre 2026'));
   execFileSync('pdfunite', [actaSola, ANEXO, ACTA]);
   console.log('PDF generado:', ACTA);
   // Tabla de casos ancha: letra más chica para que quepan las 8 columnas
