@@ -1,8 +1,8 @@
 {
-  "fecha": "2026-12-07T23:09:20.456Z",
+  "fecha": "2026-12-10T01:04:48.591Z",
   "version": {
-    "tag": "v7.0-final",
-    "commit": "f55b24602843c3bd1565e215087fcbf6eb205fe4",
+    "tag": "v8.0-final",
+    "commit": "6b439519ab8d9aec886e7498bfd15f064316ba40",
     "cambiosSinCommit": false
   },
   "aplicacion": "02_Prototipos/v3_actual/prototipo_v3.html",
@@ -97,7 +97,7 @@
       "req": "RNF-06 (900 estudiantes)",
       "caso": "Validar e importar 900 estudiantes y mostrar la lista",
       "esperado": "Se importan los 900 y la lista se muestra en menos de 2 segundos",
-      "obtenido": "0 errores; 908 filas en la lista; 7 ms",
+      "obtenido": "0 errores; 908 filas en la lista; 8 ms",
       "pasa": true
     },
     {

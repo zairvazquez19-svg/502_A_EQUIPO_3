@@ -4,7 +4,9 @@
 
 **Fecha de la presentación:** jueves 10 de diciembre de 2026.
 **Entregable:** un solo PDF, `502_A_3.pdf`, más la demostración en vivo.
-**Actualizado:** 7 de diciembre de 2026.
+**Actualizado:** 9 de diciembre de 2026.
+
+> **Cambio del 9 dic:** la clienta pidió el recorrido de Ana en la **interfaz conectada a la API**. Ya está: la versión presentada ahora es **`v8.0-final`** (commit `6b43951`). Pasan 17 de 17 pasos del recorrido conectado, 50 de 50 del v3 y 20 de 20 del servidor, todos sobre ese commit. `v7.0-final` queda como versión anterior.
 
 ## La rúbrica en una tabla (5 puntos)
 
@@ -57,7 +59,7 @@
 
 ## Decisiones tomadas
 
-- **Demostración:** los escenarios con roles se muestran en el v3; el inicio de sesión real, la persistencia y la reversión se muestran en la API. Que la interfaz web no esté conectada a la API se presenta como **pendiente**, explicando su impacto. No se intentará conectarlas antes del 10 de diciembre.
+- **Demostración (9 dic, reemplaza la decisión del 7 dic):** el recorrido de Ana se presenta en la interfaz conectada a la API (`http://localhost:3000/app/`), como pidió la clienta. La reversión ante una falla a mitad de la importación se muestra con `demo_api.mjs`.
 - **Documentos:** no hace falta cambiar el SRS ni el acta. La clienta solo pidió la versión probada y lo observado de cada caso.
 - **Git:** Claude solo hace commits locales; el *push* lo hace una persona del equipo.
 
@@ -69,13 +71,17 @@ Si cambia el código, la versión presentada cambia. Hay que crear un *tag* nuev
 git checkout <tag>
 node 05_Incremento_Servidor/pruebas/ejecutar.mjs
 node 04_Entrega_E3/pruebas/ejecutar_pruebas.mjs
+# copiar la evidencia antes de restaurar las carpetas de pruebas:
 cp 04_Entrega_E3/pruebas/resultados.json 06_Presentacion_Final/evidencia/v3_resultados.json
 cp 04_Entrega_E3/pruebas/resultados.md 06_Presentacion_Final/evidencia/v3_RESULTADOS.md
 cp 04_Entrega_E3/pruebas/recorrido_ana_expediente.png 06_Presentacion_Final/evidencia/
 cp 05_Incremento_Servidor/pruebas/resultados.json 06_Presentacion_Final/evidencia/servidor_resultados.json
 cp 05_Incremento_Servidor/pruebas/RESULTADOS.md 06_Presentacion_Final/evidencia/servidor_RESULTADOS.md
 cp 05_Incremento_Servidor/pruebas/persistencia.json 06_Presentacion_Final/evidencia/servidor_persistencia.json
-git checkout -- 04_Entrega_E3/pruebas 05_Incremento_Servidor/pruebas
+# guardar la evidencia copiada fuera del repositorio, restaurar y correr el recorrido conectado con el árbol limpio:
+git checkout -- 04_Entrega_E3/pruebas 05_Incremento_Servidor/pruebas 06_Presentacion_Final/evidencia
+node 06_Presentacion_Final/recorrido_conectado.mjs
+# volver a copiar la evidencia guardada del v3 y del servidor a 06_Presentacion_Final/evidencia/
 node 06_Presentacion_Final/_generar_502_A_3.mjs
 ```
 

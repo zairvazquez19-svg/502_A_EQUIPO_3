@@ -57,7 +57,7 @@ Lo que está y lo que falta para la presentación final, con la rúbrica, está 
 | E2 · Prototipos del proceso principal | 13 pantallas en baja, media y alta fidelidad (Figma), descripción de procesos, fallas y problemas identificados, en [`03_Entrega_E2/1_Prototipos_y_Procesos.pdf`](03_Entrega_E2/1_Prototipos_y_Procesos.pdf). | Entregada |
 | E3 · «3. Construir y validar» | Prototipo Figma en alta fidelidad del proceso principal (5 tareas, 15 pantallas y portada), con el v3 como aplicación parcial; historial de versiones con *tags*; pruebas, revisión con la clienta, SRS actualizado y registro de cambios y uso de IA. Se trabaja en `main`. | **Aceptada** por la clienta el 30 nov 2026 |
 | Incremento en servidor | API en NestJS sobre PostgreSQL 16 ([`05_Incremento_Servidor/`](05_Incremento_Servidor/)): cuentas de prueba, permisos en cada endpoint, importación transaccional con reversión y persistencia tras reinicios. Para repetir la evidencia: `node 05_Incremento_Servidor/pruebas/ejecutar.mjs`. | **Listo:** 20 de 20 casos en `v6.0-servidor`; falta compartirlo con la clienta |
-| Presentación final | Demostración por escenarios, pruebas de aceptación contra el SRS v1.4, versión exacta en GitHub, instrucciones de uso y pendientes conocidos, en un solo PDF ([`06_Presentacion_Final/`](06_Presentacion_Final/)). | **En curso** (10 dic 2026) |
+| Presentación final | Recorrido de Ana en la interfaz conectada a la API, pruebas de aceptación contra el SRS v1.5, versión exacta en GitHub, instrucciones de uso y pendientes conocidos, en un solo PDF ([`06_Presentacion_Final/`](06_Presentacion_Final/)). | **En curso** (10 dic 2026) |
 
 ### Por qué se hizo un prototipo v3
 
@@ -69,6 +69,11 @@ El cliente aprobó el alcance, pero **no ha respondido** a la confirmación por 
 - **Documentar el silencio del cliente:** una pestaña lista cada supuesto como «pendiente de confirmación por escrito».
 
 ## Registro de cambios
+
+### 9 dic 2026 · Interfaz conectada a la API
+
+- La clienta pidió para la entrega final el recorrido de Ana en la **interfaz conectada a la API**. La API ahora sirve la interfaz en `/app/`, con inicio de sesión real, y agrega reportes, correcciones con bitácora, confirmación de cumplimiento, aportes y consulta de bitácora.
+- **Versión presentada:** *tag* `v8.0-final` (commit `6b43951`). Sobre ese commit pasan **17 de 17** pasos del recorrido conectado (`node 06_Presentacion_Final/recorrido_conectado.mjs`), **50 de 50** casos del v3 y **20 de 20** del servidor. `502_A_3.pdf` se regeneró con esos resultados.
 
 ### 7 dic 2026 · Presentación final
 

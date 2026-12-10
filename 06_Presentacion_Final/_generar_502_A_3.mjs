@@ -1,9 +1,10 @@
 // Genera 06_Presentacion_Final/502_A_3.pdf: el documento único de la presentación final
-// (pruebas de aceptación contra el SRS v1.4, versión entregada, instrucciones de uso, pendientes y uso de IA).
+// (pruebas de aceptación contra el SRS v1.5, versión entregada, instrucciones de uso, pendientes y uso de IA).
 //
-// Uso (desde la raíz del repositorio), después de correr las dos suites sobre el tag final:
+// Uso (desde la raíz del repositorio), después de correr las tres suites sobre el tag final:
 //   node 06_Presentacion_Final/_generar_502_A_3.mjs
-// Lee evidencia/v3_resultados.json y evidencia/servidor_resultados.json (ver README de esta carpeta).
+// Lee evidencia/v3_resultados.json, evidencia/servidor_resultados.json y evidencia/conectado_resultados.json
+// (ver README de esta carpeta).
 // Requisitos: Node 22+ y Google Chrome (ruta en la variable CHROME si no es la de macOS).
 
 import { readFileSync, existsSync } from 'node:fs';
@@ -17,6 +18,11 @@ const EVID = join(AQUI, 'evidencia');
 const leer = (n) => JSON.parse(readFileSync(join(EVID, n), 'utf8'));
 const V3 = leer('v3_resultados.json');
 const SV = leer('servidor_resultados.json');
+const RC = leer('conectado_resultados.json'); // recorrido de Ana en la interfaz conectada a la API
+
+// Integrantes del equipo (la evaluación de E3 pidió identificarlos a todos). Si queda en null, el PDF lo marca como pendiente.
+const INTEGRANTES = null; // p. ej. ['Zair de Jesus Vazquez Moreno (líder)', 'Nombre Apellido', …]
+if (!INTEGRANTES) console.warn('AVISO: falta la lista de integrantes del equipo (INTEGRANTES).');
 
 const REPO = 'https://github.com/zairvazquez19-svg/502_A_EQUIPO_3';
 const APP = 'https://zairvazquez19-svg.github.io/502_A_EQUIPO_3/';
@@ -24,10 +30,10 @@ const FECHA_ENTREGA = '10 de diciembre de 2026';
 // Actividades en las que se usó Figma AI. Si queda en null, el PDF lo marca como pendiente de confirmar.
 const FIGMA_AI = 'la generación de las pantallas del prototipo en Figma';
 
-/* ---------- Versión: las dos suites deben venir del mismo commit ---------- */
-const vV3 = V3.version ?? {}, vSV = SV.version ?? {};
-const mismaVersion = vV3.commit && vV3.commit === vSV.commit && !vV3.cambiosSinCommit;
-if (!mismaVersion) console.warn('AVISO: las dos suites no se ejecutaron sobre el mismo commit limpio.', vV3, vSV);
+/* ---------- Versión: las tres suites deben venir del mismo commit ---------- */
+const vV3 = V3.version ?? {}, vSV = SV.version ?? {}, vRC = RC.version ?? {};
+const mismaVersion = vV3.commit && vV3.commit === vSV.commit && vV3.commit === vRC.commit && !vV3.cambiosSinCommit && !vRC.cambiosSinCommit;
+if (!mismaVersion) console.warn('AVISO: las tres suites no se ejecutaron sobre el mismo commit limpio.', vV3, vSV, vRC);
 const TAG = vSV.tag ?? vV3.tag ?? '(sin tag)';
 const COMMIT = vSV.commit ?? vV3.commit ?? '';
 const fechaMx = (iso) => new Date(iso).toLocaleString('es-MX', { timeZone: 'America/Mexico_City', dateStyle: 'long', timeStyle: 'short' });
@@ -37,11 +43,18 @@ const PR = new Map(V3.resultados.map((r) => [r.id, r]));
 const PS = new Map(SV.casos.map((c) => [c.id, c]));
 const API = new Map(SV.regresion.map((c) => [`API ${c.id}`, c])); // regresión de E3 en la API: «API CA-11», «API CA-16», «API P-01»
 const CAINT = new Map(V3.verificacionIntegrada.criterios.map((c) => [c.id, c]));
-const pasa = (id) => (PR.get(id) ?? PS.get(id) ?? API.get(id))?.pasa;
-const existe = (id) => PR.has(id) || PS.has(id) || API.has(id);
+const RCM = new Map(RC.pasos.map((p) => [p.id, p]));
+const pasa = (id) => (PR.get(id) ?? PS.get(id) ?? API.get(id) ?? RCM.get(id))?.pasa;
+const existe = (id) => PR.has(id) || PS.has(id) || API.has(id) || RCM.has(id);
+// Pruebas e2e de la API que solo se reportan como suite («N de N»): cuentan como cumplidas si la suite pasa completa.
+const e2eOk = (() => { const m = /^(\d+) de (\d+)$/.exec(SV.suites?.e2e ?? ''); return !!m && m[1] === m[2]; })();
 const E2E_BITACORA = 'e2e «la bitácora es de solo inserción»';
+const E2E = {
+  'RF-AUD-01': ['e2e PF-01'], 'RF-AUD-02': ['e2e PF-02'], 'RF-AUD-03': ['e2e PF-02'], 'RF-ACU-02': ['e2e PF-03'], 'RF-ACU-03': ['e2e PF-04'],
+  'RF-REP-01': ['e2e PF-06', 'e2e PF-07'], 'RF-REP-02': ['e2e PF-06'], 'RNF-03': [E2E_BITACORA, 'e2e PF-05'], 'RNF-04': ['e2e PF-07'],
+};
 
-/* ---------- Requisitos del SRS v1.4 (secciones 4, 5 y 9) ---------- */
+/* ---------- Requisitos del SRS v1.5 (secciones 4, 5 y 9; iguales a los de la v1.4) ---------- */
 const REQS = [
   ['RF-IMP-01', 'La coordinación de campus importa los CSV de estudiantes y antecedentes de su sede.'],
   ['RF-IMP-02', 'Formato y encabezados de los CSV (UTF-8, coma como separador, campos entre comillas).'],
@@ -108,17 +121,23 @@ const EXTRA_V3 = {
 };
 const nombra = (req, id) => new RegExp(`(^|[^A-Z0-9-])${id.replace(/-/g, '\\-')}(?![0-9])`).test(req);
 const pruebasV3 = (id) => [...new Set([...V3.resultados.filter((r) => nombra(r.req, id)).map((r) => r.id), ...(EXTRA_V3[id] ?? [])])];
+// Pasos del recorrido conectado que cubren un requisito dentro de un rango («RF-IMP-01 a 07», «RF-ASG-01 a 03»).
+const EXTRA_RC = {
+  'RF-IMP-02': ['RC-03', 'RC-04'], 'RF-IMP-03': ['RC-03'], 'RF-IMP-04': ['RC-03', 'RC-04'], 'RF-IMP-05': ['RC-04'], 'RF-IMP-06': ['RC-03'],
+  'RF-IMP-07': ['RC-03', 'RC-04'], 'RF-IMP-08': ['RC-03', 'RC-04'], 'RF-ASG-02': ['RC-05'], 'RF-ASG-03': ['RC-05'],
+};
+const pruebasRC = (id) => [...new Set([...RC.pasos.filter((p) => nombra(p.req, id)).map((p) => p.id), ...(EXTRA_RC[id] ?? [])])];
 // CA de la verificación integrada que nombran el requisito (por su relación con el SRS §10).
 const CA_REQ = { 'RF-AUD-02': ['CA-08'], 'RF-AUD-03': ['CA-08'], 'RF-ASG-04': ['CA-06', 'CA-07'], 'RNF-04': ['CA-14'], 'RF-REP-01': ['CA-14'], 'RF-ACU-04': ['CA-13'] };
 
 const matriz = REQS.map(([id, texto]) => {
-  const v3 = pruebasV3(id).filter(existe), api = (EN_API[id] ?? []).filter(existe), ca = CA_REQ[id] ?? [];
-  let extra = id === 'RNF-03' ? [E2E_BITACORA] : [];
-  const todas = [...v3, ...api];
+  const v3 = pruebasV3(id).filter(existe), rc = pruebasRC(id).filter(existe), api = (EN_API[id] ?? []).filter(existe), ca = CA_REQ[id] ?? [];
+  const extra = E2E[id] ?? [];
+  const todas = [...v3, ...rc, ...api];
   const okCA = ca.every((c) => CAINT.get(c)?.pass);
-  const estado = !todas.length && !ca.length && !extra.length ? 'sin' : todas.every(pasa) && okCA ? 'ok' : 'falla';
-  const donde = [v3.length || ca.length ? 'v3' : '', api.length || extra.length ? 'API' : ''].filter(Boolean).join(' y ');
-  return { id, texto, v3, api, ca, extra, estado, donde };
+  const estado = !todas.length && !ca.length && !extra.length ? 'sin' : todas.every(pasa) && okCA && (!extra.length || e2eOk) ? 'ok' : 'falla';
+  const donde = [v3.length || ca.length ? 'v3' : '', rc.length ? 'interfaz conectada' : '', api.length || extra.length ? 'API' : ''].filter(Boolean).join(', ');
+  return { id, texto, v3, rc, api, ca, extra, estado, donde };
 });
 const nOk = matriz.filter((m) => m.estado === 'ok').length, nFalla = matriz.filter((m) => m.estado === 'falla').length, sinProbar = matriz.filter((m) => m.estado === 'sin');
 
@@ -126,8 +145,9 @@ const nOk = matriz.filter((m) => m.estado === 'ok').length, nFalla = matriz.filt
 const CA_API = { 'CA-01': ['PS-I01'], 'CA-02': ['PS-I02'], 'CA-03': ['PS-I06'], 'CA-04': ['PS-I06'], 'CA-05': ['PS-P02'], 'CA-06': ['PS-P02'], 'CA-11': ['API CA-11'], 'CA-16': ['API CA-16'] };
 const criterios = V3.verificacionIntegrada.criterios.map((c) => {
   const v3 = V3.resultados.filter((r) => nombra(r.req, c.id)).map((r) => r.id), api = CA_API[c.id] ?? [];
-  const ok = c.pass && [...v3, ...api].every(pasa);
-  return { ...c, v3, api, ok };
+  const rc = RC.pasos.filter((p) => nombra(p.req, c.id)).map((p) => p.id);
+  const ok = c.pass && [...v3, ...rc, ...api].every(pasa);
+  return { ...c, v3, rc, api, ok };
 });
 const caOk = criterios.filter((c) => c.ok).length;
 
@@ -151,23 +171,21 @@ if (!FIGMA_AI) console.warn('AVISO: falta indicar en FIGMA_AI para qué se usó 
 
 /* ---------- Pendientes y limitaciones ---------- */
 const PENDIENTES = [
-  ['L-01', 'La interfaz web (v3) todavía no usa la API.', 'RNF-01 y RNF-05 en la interfaz; todo el proceso principal (T1 a T5) cuando se usa desde el navegador.',
-    'En la interfaz, «Ver como» no es un inicio de sesión real y los datos se reinician al recargar. La clienta todavía no puede poner la interfaz en manos de usuarios reales. La seguridad y la persistencia ya existen y están probadas en la API (20 de 20).', 'Conectar el v3 a la API (inicio de sesión, lectura y escritura). Es el siguiente incremento.'],
-  ['L-02', 'La API no tiene aún reportes, correcciones con bitácora, aportes del estudiante ni confirmación de cumplimiento.', 'RF-REP-01, RF-REP-02, RF-AUD-01, RF-AUD-02, RF-ACU-02, RF-ACU-03.',
-    'Esas funciones existen y pasan sus pruebas en el v3 (PR-36, PR-42, PR-43, PR-47, PR-48, CA-07, CA-08, CA-13, CA-14), pero sus datos no se guardan en PostgreSQL ni se validan en el servidor.', 'Llevar esas reglas a la API con las mismas pruebas, como se hizo con la importación y la asignación.'],
-  ['L-03', 'Los supuestos A a I no tienen confirmación por escrito de la clienta.', 'SRS v1.4 §3 (por ejemplo, periodos, fecha de referencia y reglas de cancelación).',
+  ['L-01', 'La API no está publicada en un servidor; el enlace público abre la interfaz en modo demostrativo.', 'Acceso a la aplicación; RNF-01 y RNF-05 desde el enlace público.',
+    'La interfaz conectada (inicio de sesión real, datos en PostgreSQL) funciona cuando la API se ejecuta con las instrucciones de la sección 3, en http://localhost:3000/app/. El enlace de GitHub Pages abre la misma interfaz sin servidor: ahí «Ver como» no es un inicio de sesión y los datos se reinician al recargar. Ninguna de las cinco tareas queda afectada, pero la clienta todavía no puede dar a usuarios reales un enlace público.', 'Desplegar la API con PostgreSQL en un servidor de la universidad o en un servicio de alojamiento.'],
+  ['L-02', 'La corrección de registros de un tutor anterior por la coordinación no está en el recorrido conectado automático.', 'RF-AUD-02 (y su bitácora, RF-AUD-03); CA-08.',
+    'Está en la API y en la interfaz conectada, y la comprueban la prueba e2e PF-02 de la API y CA-08 en el v3; el recorrido RC no la ejecuta desde el navegador. No afecta las cinco tareas del proceso principal.', 'Agregar ese paso al recorrido conectado.'],
+  ['L-03', 'Los supuestos A a I no tienen confirmación por escrito de la clienta.', 'SRS v1.5 §3 (por ejemplo, periodos, fecha de referencia y reglas de cancelación).',
     'El sistema aplica la decisión ejecutiva registrada en el SRS. Si la clienta decide distinto en algún supuesto, habría que ajustar la regla y su prueba.', 'Pedir a la clienta que confirme o corrija los supuestos A a I.'],
-  ['L-04', 'Las pruebas usan una fecha de referencia fija (3 nov 2026, 12:00).', 'RNF-08; reglas que dependen de «hoy» (RN-03, RN-04, RN-10, CA-16).',
-    'Así los resultados se pueden repetir igual. En uso normal, la API toma la fecha vigente (sin la variable FECHA_REFERENCIA); el v3 siempre usa la fecha fija.', 'Ninguna para la API. Al conectar el v3, que tome la fecha de la API.'],
-  ['L-05', 'La persistencia se probó con PostgreSQL 16 embebido (procesos locales), no con Docker.', 'RNF-05 (PS-D01, PS-D02).',
+  ['L-04', 'Las pruebas y la interfaz usan una fecha de referencia fija (3 nov 2026, 12:00).', 'RNF-08; reglas que dependen de «hoy» (RN-03, RN-04, RN-10, CA-16).',
+    'Así los resultados se pueden repetir igual. La API toma la fecha vigente si no se fija FECHA_REFERENCIA, pero la interfaz calcula los indicadores con la fecha fija; por eso la API se arranca con FECHA_REFERENCIA=2026-11-03T12:00, y la interfaz avisa si no coinciden.', 'Que la interfaz tome la fecha que informa la API antes de usarla con datos reales.'],
+  ['L-05', 'La persistencia se probó con PostgreSQL 16 embebido (procesos locales), no con Docker.', 'RNF-05 (PS-D01, PS-D02, RC-12, RC-13).',
     'El resultado es válido: se reiniciaron procesos reales de PostgreSQL y de la API. La variante con docker compose existe en el repositorio, pero no se ejecutó en esta versión.', 'Ejecutar persistencia.mjs en una máquina con Docker antes de desplegar.'],
   ['L-06', 'La falla a mitad de la importación es simulada.', 'RNF-02 (PS-I03).',
     'La falla se provoca con una variable que solo funciona en modo de prueba. No se probó una caída real del servidor o de la red, aunque la transacción la revertiría igual.', 'Ninguna inmediata; se puede agregar una prueba que corte la conexión.'],
   ['L-07', 'La interfaz responsiva no tiene prueba automática.', 'RNF-07.',
     'Se revisa a mano en la demostración. Podría verse mal en algún tamaño de pantalla que no se haya revisado.', 'Agregar capturas automáticas en tamaño de teléfono y de escritorio.'],
-  ['L-08', 'La API no está publicada en un servidor.', 'Acceso a la aplicación.',
-    'La API se ejecuta localmente con las instrucciones de la sección 4. El enlace público solo abre el v3, que funciona sin servidor.', 'Publicarla cuando la interfaz la use (L-01).'],
-  ['L-09', 'El volumen de 900 estudiantes solo se probó en el v3.', 'RNF-06 (PR-08).',
+  ['L-08', 'El volumen de 900 estudiantes solo se probó en el v3.', 'RNF-06 (PR-08).',
     'No se midió el tiempo de la API con 900 estudiantes. Con los datos de prueba, cada petición responde de inmediato.', 'Agregar una prueba de volumen a la API.'],
 ];
 
@@ -198,23 +216,25 @@ pre { background: #f4f7f9; padding: 6pt 8pt; font-size: 8pt; white-space: pre-wr
 
 ${tabla(['Dato', 'Valor'], [
   ['Proyecto', 'Sistema de Seguimiento de Tutorías (campus OAX, PUE y VER)'],
-  ['Equipo', 'Equipo 3 · grupo 502 A · Líder: Zair de Jesus Vazquez Moreno'],
+  ['Equipo', 'Equipo 3 · grupo 502 A'],
+  ['Integrantes', INTEGRANTES ? INTEGRANTES.map(esc).join('<br>') : 'Zair de Jesus Vazquez Moreno (líder) · <span class="falta">[FALTA: nombres de los demás integrantes]</span>'],
   ['Clienta', 'Elena Vargas'],
   ['Repositorio en GitHub', `<a href="${REPO}">${REPO}</a>`],
-  ['Aplicación (v3, en el navegador)', `<a href="${APP}">${APP}</a>`],
+  ['Aplicación conectada a la API', '<code>http://localhost:3000/app/</code> al ejecutar la API (sección 3)'],
+  ['Aplicación en línea (modo demostrativo)', `<a href="${APP}">${APP}</a>`],
   ['Versión entregada', `<i>tag</i> <code>${esc(TAG)}</code> · commit <code>${esc(COMMIT)}</code>`],
-  ['Especificación vigente', 'SRS v1.4 (16 criterios de aceptación, CA-01 a CA-16)'],
+  ['Especificación vigente', 'SRS v1.5 (mismos requisitos y 16 criterios de aceptación, CA-01 a CA-16, que la v1.4)'],
   ['Fecha', FECHA_ENTREGA],
 ], 'portada')}
 
-<div class="${mismaVersion ? 'hecho' : 'pide'}"><b>${mismaVersion ? 'La demostración y todas las pruebas corresponden a la misma versión' : 'AVISO: las pruebas no corresponden a un mismo commit limpio'}:</b> <code>${esc(TAG)}</code> (commit <code>${esc(COMMIT.slice(0, 7))}</code>). Pruebas ejecutadas el ${esc(fechaMx(V3.fecha))} (v3) y el ${esc(fechaMx(vSV.fecha))} (servidor), hora del centro de México</div>
+<div class="${mismaVersion ? 'hecho' : 'pide'}"><b>${mismaVersion ? 'La demostración y todas las pruebas corresponden a la misma versión' : 'AVISO: las pruebas no corresponden a un mismo commit limpio'}:</b> <code>${esc(TAG)}</code> (commit <code>${esc(COMMIT.slice(0, 7))}</code>). Pruebas ejecutadas el ${esc(fechaMx(RC.fecha))} (interfaz conectada), el ${esc(fechaMx(V3.fecha))} (v3) y el ${esc(fechaMx(vSV.fecha))} (servidor), hora del centro de México</div>
 
 <div class="cifras">
+  <div><b>${RC.pasan} / ${RC.total}</b><span>pasos del recorrido de Ana en la interfaz conectada</span></div>
   <div><b>${caOk} / ${criterios.length}</b><span>criterios de aceptación cumplidos</span></div>
   <div><b>${nOk} / ${matriz.length}</b><span>requisitos con pruebas que pasan</span></div>
   <div><b>${v3Pasan} / ${v3Total}</b><span>casos del v3 (interfaz y reglas)</span></div>
   <div><b>${svPasan} / ${svTotal}</b><span>casos del servidor (API y PostgreSQL)</span></div>
-  <div><b>${nFalla}</b><span>requisitos con fallas</span></div>
 </div>
 
 <h3>Contenido</h3>
@@ -227,48 +247,60 @@ ${tabla(['Evidencia de la rúbrica', 'Dónde está'], [
 ])}
 
 <h3>Qué parte del alcance quedó comprobada</h3>
-<p>El proceso principal acordado, <b>«Alta y seguimiento de un estudiante»</b> (importar estudiantes, importar antecedentes, asignar tutor, registrar sesión y acuerdo, y consultar el expediente), funciona de principio a fin con sus cuatro roles. Se comprobó de dos formas:</p>
+<p>El proceso principal acordado, <b>«Alta y seguimiento de un estudiante»</b> (importar estudiantes, importar antecedentes, asignar tutor, registrar sesión y acuerdo, y consultar el expediente), funciona de principio a fin con sus cuatro roles <b>en la interfaz conectada a la API</b>. Se comprobó de tres formas, todas sobre la misma versión:</p>
 <ul>
-<li><b>Aplicación v3 (interfaz en el navegador):</b> las reglas, los permisos y las pantallas de los 4 roles, incluidos los reportes. Cumple los <b>${caOk} de ${criterios.length}</b> criterios de aceptación del SRS v1.4.</li>
-<li><b>API con PostgreSQL 16:</b> lo que el navegador no puede garantizar por sí solo, es decir, el inicio de sesión real, los permisos validados en el servidor, la persistencia tras reinicios y la importación en una sola transacción con reversión completa. Pasan <b>${svPasan} de ${svTotal}</b> casos.</li>
+<li><b>Recorrido de Ana Cruz López en la interfaz conectada a la API:</b> Chrome maneja la interfaz como una persona. Cada perfil inicia sesión con su cuenta; se sigue el mismo expediente desde la importación y la asignación hasta la sesión, el acuerdo y el seguimiento; perfiles sin permiso intentan consultarlo y el servidor los rechaza; se reinicia la API, se vuelve a iniciar sesión y el expediente conserva lo registrado. Incluye reportes, resumen nacional, correcciones con bitácora, confirmación de cumplimiento y aportes del estudiante. Pasan <b>${RC.pasan} de ${RC.total}</b> pasos.</li>
+<li><b>API con PostgreSQL 16:</b> inicio de sesión, permisos validados en el servidor, persistencia tras reinicios e importación en una sola transacción con reversión completa. Pasan <b>${svPasan} de ${svTotal}</b> casos, más ${esc(SV.suites.e2e)} pruebas e2e.</li>
+<li><b>Reglas de la interfaz (v3):</b> las reglas de atención, los permisos y las pantallas de los 4 roles. Cumple los <b>${caOk} de ${criterios.length}</b> criterios de aceptación del SRS v1.5.</li>
 </ul>
-<p><b>Lo que no quedó comprobado</b> se explica en la sección 5. Lo principal es que la interfaz todavía no usa la API y que la API no tiene aún reportes, correcciones, aportes ni confirmación de cumplimiento.</p>
+<p><b>Lo que no quedó comprobado</b> se explica en la sección 5, con el requisito y la tarea que afecta. Ninguno de esos pendientes impide las cinco tareas del proceso principal.</p>
 
 <!-- ───────────── 1 ───────────── -->
 <h2>1. Demostración mediante escenarios</h2>
 <p>Cada escenario empieza con datos conocidos y termina en un resultado que se puede ver en pantalla. La última columna indica la prueba automática que comprueba el mismo resultado en la versión <code>${esc(TAG)}</code>.</p>
-${tabla(['#', 'Escenario', 'Roles', 'Reglas que se muestran', 'Resultado verificable', 'Pruebas'], [
-  ['1', '<b>Recorrido de Ana Cruz López</b>, tareas 1 a 5 del proceso principal, en el v3', 'Coordinación de campus OAX; tutora Lucía Herrera', 'Importación todo o nada; motivo obligatorio; tutor de la misma sede; fecha límite hoy o posterior', 'Total OAX 8 → 12 y antecedentes 13 → 17; expediente de Ana con tutora, sesión, acuerdo «Pendiente» y seguimiento al 17 nov', ids(['PR-40', 'CA-01', 'CA-02', 'CA-03', 'CA-04', 'CA-05', 'CA-16'])],
+<p>El escenario 1 es el que pidió la clienta para la entrega final y se presenta en la interfaz conectada a la API (<code>http://localhost:3000/app/</code>). Los escenarios 2 a 5 muestran reglas que el recorrido de Ana no ejercita por completo.</p>
+${tabla(['#', 'Escenario', 'Roles (cuentas)', 'Reglas que se muestran', 'Resultado verificable', 'Pruebas'], [
+  ['1', '<b>Recorrido de Ana Cruz López en la interfaz conectada a la API</b>: tareas 1 a 5, perfiles sin permiso, reinicio y seguimiento', 'Coordinación OAX (<code>coord.oax</code>); tutora Lucía Herrera (<code>lucia.herrera</code>); sin permiso: <code>raul.mendoza</code>, <code>coord.pue</code>, <code>carla.jimenez</code>; estudiante <code>carla.jimenez</code>; <code>coord.nacional</code>', 'Inicio de sesión real; importación todo o nada; motivo obligatorio; fecha límite hoy o posterior; permisos validados en el servidor; persistencia en PostgreSQL', 'Total OAX 8 → 12; expediente de Ana con tutora, sesión, acuerdo y seguimiento al 17 nov; 404 «Sin acceso» y 403 a los perfiles sin permiso; tras reiniciar la API y volver a entrar, el expediente, el historial y la bitácora se conservan; reportes, cumplimiento, corrección y aporte guardados', ids(RC.pasos.map((p) => p.id))],
   ['2', '<b>Cambio de tutor</b> de Carla y pérdida de acceso del tutor anterior', 'Coordinación OAX; tutores Raúl Mendoza y Lucía Herrera', 'Un solo tutor activo; el anterior pierde el acceso; la autoría se conserva', 'Raúl ve «Sin acceso»; Lucía ve la sesión de Raúl sin poder editarla', ids(['CA-05', 'CA-06', 'CA-07', 'PS-P02'])],
   ['3', '<b>Quién requiere atención</b>', 'Coordinación OAX', 'RN-01 a RN-10', 'Sofía con 2 motivos; Diego y Paula con evaluación incompleta; Gabriela aún no aplicable; Héctor pendiente de programación', ids(['PR-44', 'CA-09', 'CA-10', 'CA-12', 'CA-15'])],
-  ['4', '<b>Vista del estudiante</b>', 'Estudiantes Carla y Sofía', 'Solo ve lo suyo; aporta sin cambiar el estado; lenguaje respetuoso', 'Carla ve 1 expediente y su aporte queda guardado; Sofía lee sus motivos en lenguaje claro', ids(['PR-36', 'PR-37', 'PR-46'])],
-  ['5', '<b>Reportes</b> de campus y resumen nacional', 'Coordinación OAX; coordinación nacional', 'Filtros; situación actual separada de la actividad; sin identificadores', 'Con el filtro de tutora solo aparecen sus estudiantes; el resumen nacional no muestra nombres ni matrículas', ids(['PR-47', 'PR-48', 'CA-14'])],
-  ['6', '<b>Servidor:</b> inicio de sesión, permisos, importación transaccional y persistencia (<code>demo_api.mjs</code>)', 'Las 7 cuentas de prueba', 'Cada petición se valida en el servidor; una sola transacción', '401 sin sesión; 403 y 404 fuera de rol o de alcance; total 8 → 12; segunda confirmación 409; mismos datos después de reiniciar; reversión en PS-I03 y PS-I04', ids(['PS-A01', 'PS-A03', 'PS-P01', 'PS-P06', 'PS-I01', 'PS-I02', 'PS-I05', 'PS-D01', 'PS-I03', 'PS-I04'])],
+  ['4', '<b>Corrección de un registro de un tutor anterior</b>', 'Coordinación OAX', 'Justificación obligatoria; bitácora con autor original, valor anterior y nuevo', 'La corrección queda en la bitácora con su justificación; sin justificación se rechaza', ids(['CA-08', 'e2e PF-02'])],
+  ['5', '<b>Servidor sin interfaz:</b> importación con falla a mitad del proceso (<code>demo_api.mjs</code>)', 'Coordinación de campus', 'Una sola transacción con reversión completa', 'Ninguna fila queda guardada tras la falla; segunda confirmación 409', ids(['PS-I03', 'PS-I04', 'PS-I05'])],
 ])}
 
 <!-- ───────────── 2 ───────────── -->
 <h2 class="salto">2. Pruebas de aceptación contra los requerimientos</h2>
-<p>Todas las pruebas son automáticas y se ejecutaron sobre <code>${esc(TAG)}</code>. Las del v3 cargan la aplicación en Chrome y usan las mismas funciones que los botones; las del servidor hacen peticiones HTTP a la API contra PostgreSQL 16. La <b>evidencia</b> de cada prueba es su registro de ejecución en el repositorio (<code>06_Presentacion_Final/evidencia/</code>), con lo esperado y lo obtenido, y se puede repetir con los comandos de la sección 3.</p>
+<p>Todas las pruebas son automáticas y se ejecutaron sobre <code>${esc(TAG)}</code>. El recorrido conectado (RC) maneja la interfaz servida por la API en Chrome, escribiendo y pulsando botones como una persona; las del v3 cargan la aplicación en Chrome y usan las mismas funciones que los botones; las del servidor hacen peticiones HTTP a la API contra PostgreSQL 16. La <b>evidencia</b> de cada prueba es su registro de ejecución en el repositorio (<code>06_Presentacion_Final/evidencia/</code>), con lo esperado y lo obtenido, y se puede repetir con los comandos de la sección 3.</p>
 
 <h3>2.1 Resumen: qué se cumplió, qué falló y qué quedó sin probar</h3>
 ${tabla(['Qué se midió', 'Cumple', 'Falla', 'Sin prueba automática'], [
-  ['Criterios de aceptación del SRS v1.4 (CA-01 a CA-16)', `<span class="ok">${caOk}</span>`, `${criterios.length - caOk}`, '0'],
-  [`Requisitos del SRS v1.4 (${matriz.filter((m) => m.id.startsWith('RF')).length} RF, ${matriz.filter((m) => m.id.startsWith('RN-')).length} RN y ${matriz.filter((m) => m.id.startsWith('RNF')).length} RNF)`, `<span class="ok">${nOk}</span>`, `${nFalla}`, `${sinProbar.length}${sinProbar.length ? ': ' + sinProbar.map((m) => m.id).join(', ') : ''}`],
+  ['Recorrido de Ana en la interfaz conectada a la API', `<span class="ok">${RC.pasan}</span>`, `${RC.total - RC.pasan}`, '—'],
+  ['Criterios de aceptación del SRS v1.5 (CA-01 a CA-16)', `<span class="ok">${caOk}</span>`, `${criterios.length - caOk}`, '0'],
+  [`Requisitos del SRS v1.5 (${matriz.filter((m) => m.id.startsWith('RF')).length} RF, ${matriz.filter((m) => m.id.startsWith('RN-')).length} RN y ${matriz.filter((m) => m.id.startsWith('RNF')).length} RNF)`, `<span class="ok">${nOk}</span>`, `${nFalla}`, `${sinProbar.length}${sinProbar.length ? ': ' + sinProbar.map((m) => m.id).join(', ') : ''}`],
   ['Casos del v3', `<span class="ok">${v3Pasan}</span>`, `${v3Total - v3Pasan}`, '—'],
   ['Casos del servidor (tres verificaciones) y regresión de E3 en la API', `<span class="ok">${svPasan + regOk}</span>`, `${svTotal - svPasan + SV.regresion.length - regOk}`, '—'],
 ])}
-<p><b>Sin prueba automática:</b> ${sinProbar.length ? sinProbar.map((m) => `<code>${m.id}</code> (${esc(m.texto)})`).join('; ') + '. Se revisa a mano durante la demostración y queda como pendiente L-07.' : 'ninguno.'} Además, varios requisitos se cumplen en el v3 pero todavía no en la API; se indica en la columna «Dónde» y en los pendientes L-01 y L-02.</p>
+<p><b>Sin prueba automática:</b> ${sinProbar.length ? sinProbar.map((m) => `<code>${m.id}</code> (${esc(m.texto)})`).join('; ') + '. Se revisa a mano durante la demostración y queda como pendiente L-07.' : 'ninguno.'} La columna «Dónde» de la matriz indica si cada requisito se comprobó en las reglas de la interfaz (v3), en la interfaz conectada a la API o directamente en la API.</p>
 
-<h3>2.2 Criterios de aceptación del SRS v1.4</h3>
+<h3>2.2 Criterios de aceptación del SRS v1.5</h3>
 ${tabla(['CA', 'Caso', 'Resultado esperado (SRS)', 'Resultado obtenido', 'Evidencia (pruebas)', 'Estado'],
-  criterios.map((c) => [`<b>${c.id}</b>`, esc(c.caso), esc(c.esp), esc(limpio(c.obt)), ids(['Verificación v3', ...c.v3, ...c.api]), c.ok ? '<span class="ok">Cumple</span>' : '<span class="alta">Falla</span>']), 'chica')}
+  criterios.map((c) => [`<b>${c.id}</b>`, esc(c.caso), esc(c.esp), esc(limpio(c.obt)), ids(['Verificación v3', ...c.v3, ...c.rc, ...c.api]), c.ok ? '<span class="ok">Cumple</span>' : '<span class="alta">Falla</span>']), 'chica')}
 
 <h3 class="salto">2.3 Matriz de requisitos</h3>
-<p>Cada requisito del SRS v1.4 con las pruebas que lo verifican. «Cumple» significa que todas sus pruebas pasan. «Dónde» indica si se comprobó en la interfaz (v3), en la API o en ambas.</p>
+<p>Cada requisito del SRS v1.5 con las pruebas que lo verifican. «Cumple» significa que todas sus pruebas pasan. Las pruebas «e2e PF-…» son de la suite e2e de la API (${esc(SV.suites.e2e)}).</p>
 ${tabla(['ID', 'Requisito', 'Pruebas', 'Dónde', 'Estado'],
-  matriz.map((m) => [`<b>${m.id}</b>`, esc(m.texto), ids([...m.v3, ...m.ca, ...m.api]) + (m.extra.length ? ' ' + m.extra.map(esc).join(' ') : '') || '—', m.donde || '—', est(m.estado)]), 'chica')}
+  matriz.map((m) => [`<b>${m.id}</b>`, esc(m.texto), ids([...m.rc, ...m.v3, ...m.ca, ...m.api, ...m.extra]) || '—', m.donde || '—', est(m.estado)]), 'chica')}
 
-<h3 class="salto">2.4 Casos del v3: esperado, obtenido y resultado</h3>
+<h3 class="salto">2.4 Recorrido de Ana Cruz López en la interfaz conectada a la API</h3>
+<p>Fuente: <code>evidencia/conectado_resultados.json</code>, generado por <code>06_Presentacion_Final/recorrido_conectado.mjs</code> sobre <code>${esc(TAG)}</code>. Base de datos limpia; fecha de referencia del servidor ${esc(String(RC.fechaReferencia).replace('T', ' '))}. <b>Entre RC-11 y RC-12 se detuvo y se volvió a arrancar la API</b>, y cada perfil volvió a iniciar sesión.</p>
+${tabla(['ID', 'Perfil', 'Acción', 'Requisito', 'Esperado', 'Obtenido', 'Resultado'],
+  RC.pasos.map((p) => [`<b>${p.id}</b>`, esc(p.perfil), esc(p.accion), esc(p.req), esc(p.esperado), esc(limpio(p.obtenido)), res(p.pasa)]), 'chica')}
+
+<figure><img src="${pathToFileURL(join(EVID, 'conectado_sin_acceso.png')).href}" alt="El servidor rechaza la consulta del tutor sin permiso">
+<figcaption>Evidencia de RC-10: el tutor Raúl Mendoza abre el expediente de Ana y la interfaz muestra el rechazo del servidor (404 «Sin acceso»).</figcaption></figure>
+<figure><img src="${pathToFileURL(join(EVID, 'conectado_expediente_ana.png')).href}" alt="Expediente de Ana después de reiniciar la API">
+<figcaption>Evidencia de RC-12: expediente de Ana Cruz López después de reiniciar la API y volver a iniciar sesión como Lucía Herrera.</figcaption></figure>
+
+<h3 class="salto">2.5 Casos del v3: esperado, obtenido y resultado</h3>
 <p>Fuente: <code>evidencia/v3_resultados.json</code>. Los casos PR-42 a PR-48 se agregaron para la presentación final y cubren requisitos que antes no tenían una prueba directa.</p>
 ${tabla(['ID', 'Requisito', 'Caso', 'Esperado', 'Obtenido', 'Resultado'],
   V3.resultados.map((r) => [`<b>${r.id}</b>`, esc(r.req), esc(r.caso), esc(r.esperado), esc(limpio(r.obtenido)), res(r.pasa)]), 'chica')}
@@ -276,7 +308,7 @@ ${tabla(['ID', 'Requisito', 'Caso', 'Esperado', 'Obtenido', 'Resultado'],
 <figure><img src="${pathToFileURL(join(EVID, 'recorrido_ana_expediente.png')).href}" alt="Expediente de Ana al terminar el recorrido">
 <figcaption>Evidencia de PR-40: expediente de Ana Cruz López al cerrar la tarea 5, capturado por el ejecutor de pruebas en la versión ${esc(TAG)}.</figcaption></figure>
 
-<h3 class="salto">2.5 Casos del servidor: las tres verificaciones</h3>
+<h3 class="salto">2.6 Casos del servidor: las tres verificaciones</h3>
 <p>Fuente: <code>evidencia/servidor_resultados.json</code>. Suites completas: unitarias ${esc(SV.suites.unitarias)}; e2e ${esc(SV.suites.e2e)}. Persistencia probada con: ${esc(SV.entornoPersistencia)}.</p>
 <h3>Autenticación (RNF-01)</h3>${tabla(['ID', 'Caso', 'Esperado', 'Obtenido', 'Resultado'], filasSV(svPor('Autenticación')), 'chica')}
 <h3>Permisos por perfil (RNF-01, SRS §7)</h3>${tabla(['ID', 'Caso', 'Esperado', 'Obtenido', 'Resultado'], filasSV(svPor('Permisos')), 'chica')}
@@ -290,8 +322,9 @@ ${tabla(['Dato', 'Valor'], [
   ['Repositorio', `<a href="${REPO}">${REPO}</a> (público)`],
   ['Versión presentada', `<i>tag</i> <code>${esc(TAG)}</code> · commit <code>${esc(COMMIT)}</code>`],
   ['Ver esa versión en GitHub', `<a href="${REPO}/tree/${esc(TAG)}">${REPO}/tree/${esc(TAG)}</a>`],
-  ['Aplicación en línea (v3)', `<a href="${APP}">${APP}</a>`],
-  ['Aplicación v3 (código)', '<code>02_Prototipos/v3_actual/</code>: <code>prototipo_v3.html</code>, <code>.css</code> y <code>.js</code>'],
+  ['Aplicación conectada a la API', '<code>http://localhost:3000/app/</code>, al ejecutar la API como se indica abajo'],
+  ['Aplicación en línea (modo demostrativo, sin servidor)', `<a href="${APP}">${APP}</a>`],
+  ['Interfaz (código)', '<code>02_Prototipos/v3_actual/</code>: <code>prototipo_v3.html</code>, <code>.css</code>, <code>.js</code> y <code>conectado.js</code> (modo conectado a la API)'],
   ['API (código)', '<code>05_Incremento_Servidor/servidor/</code>: NestJS 11, TypeScript, PostgreSQL 16 con node-postgres'],
   ['Pruebas', '<code>04_Entrega_E3/pruebas/</code> (v3) y <code>05_Incremento_Servidor/servidor/test/</code> (API)'],
 ])}
@@ -299,9 +332,7 @@ ${tabla(['Dato', 'Valor'], [
 <pre>git clone ${REPO}.git
 cd 502_A_EQUIPO_3
 git checkout ${esc(TAG)}</pre>
-<h3>Cómo ejecutar la aplicación v3</h3>
-<p>No requiere instalar nada. Abre el enlace en línea, o haz doble clic en <code>02_Prototipos/v3_actual/prototipo_v3.html</code> (deben estar junto a él <code>prototipo_v3.css</code> y <code>prototipo_v3.js</code>). Funciona en Chrome, Edge, Firefox y Safari recientes.</p>
-<h3>Cómo ejecutar la API</h3>
+<h3>Cómo ejecutar la aplicación conectada a la API</h3>
 <p>Requiere Node 22 o superior. No requiere Docker: si no hay PostgreSQL, el proyecto descarga un PostgreSQL 16 embebido. Con Docker también se puede usar <code>docker compose up -d db</code> en <code>05_Incremento_Servidor</code>.</p>
 <pre># Terminal 1 (base de datos)
 cd 05_Incremento_Servidor/servidor
@@ -313,8 +344,14 @@ cd 05_Incremento_Servidor/servidor
 export DATABASE_URL=postgres://tutorias:tutorias@localhost:5432/tutorias JWT_SECRETO=demo FECHA_REFERENCIA=2026-11-03T12:00
 npm run db:preparar      # crea las tablas, las 7 cuentas de prueba y los datos ficticios
 npm run build && npm start</pre>
+<p>Después abre <code>http://localhost:3000/app/</code> en el navegador e inicia sesión con una de las cuentas de la sección 4.2.</p>
+<h3>Cómo abrir la interfaz sin servidor (modo demostrativo)</h3>
+<p>No requiere instalar nada. Abre el enlace en línea, o haz doble clic en <code>02_Prototipos/v3_actual/prototipo_v3.html</code> (deben estar junto a él <code>prototipo_v3.css</code> y <code>prototipo_v3.js</code>). En este modo no hay inicio de sesión real y los datos se reinician al recargar.</p>
 <h3>Cómo repetir las pruebas</h3>
-<pre># v3: ${v3Total} casos y 16 criterios (requiere Google Chrome)
+<pre># Recorrido de Ana en la interfaz conectada: ${RC.total} pasos (requiere Google Chrome; el árbol de trabajo debe estar limpio)
+node 06_Presentacion_Final/recorrido_conectado.mjs
+
+# v3: ${v3Total} casos y 16 criterios (requiere Google Chrome)
 node 04_Entrega_E3/pruebas/ejecutar_pruebas.mjs
 
 # Servidor: ${svTotal} casos, pruebas unitarias, e2e y persistencia (el árbol de trabajo debe estar limpio)
@@ -322,8 +359,9 @@ node 05_Incremento_Servidor/pruebas/ejecutar.mjs</pre>
 
 <!-- ───────────── 4 ───────────── -->
 <h2>4. Instrucciones básicas de uso</h2>
-<h3>4.1 Aplicación v3 (en el navegador)</h3>
-<p>Arriba de la pantalla se elige <b>«Ver como»</b> (el rol) y <b>«Usuario»</b> (la persona o el campus). En el v3 esto no es un inicio de sesión: sirve para revisar cada perfil. Los datos son ficticios, la fecha del sistema es el 3 de noviembre de 2026 y todo regresa al estado inicial al recargar la página.</p>
+<h3>4.1 Interfaz en el navegador</h3>
+<p><b>Conectada a la API</b> (<code>http://localhost:3000/app/</code>): se inicia sesión con correo y contraseña (cuentas en la sección 4.2). La pantalla muestra solo lo que el servidor permite ver a ese perfil, y cada acción la valida y la guarda el servidor en PostgreSQL; lo registrado se conserva al cerrar sesión, al recargar y al reiniciar la API. Para cambiar de perfil se usa el botón <b>Cerrar sesión</b>.</p>
+<p><b>Sin servidor</b> (enlace en línea o archivo local): arriba se elige <b>«Ver como»</b> (el rol) y <b>«Usuario»</b>. No es un inicio de sesión y todo regresa al estado inicial al recargar. En los dos modos los datos son ficticios, la fecha del sistema es el 3 de noviembre de 2026 y las pantallas son las mismas:</p>
 ${tabla(['Rol', 'Qué puede hacer', 'Cómo'], [
   ['Coordinación de campus', 'Importar estudiantes y antecedentes de su sede; asignar o cambiar tutor; corregir registros de tutores anteriores; reportes y bitácora de su sede', '<b>Importar CSV:</b> cargar o pegar el archivo → <b>Validar archivo</b> → si no hay errores, <b>Confirmar e importar</b>. Primero estudiantes y después antecedentes. <b>Estudiantes:</b> elegir a alguien → <b>Asignar tutor</b> o <b>Cambiar tutor</b>, con el motivo. <b>Reportes:</b> filtros de tutor y de periodo.'],
   ['Tutor', 'Ver solo a sus estudiantes activos; registrar sesiones, acuerdos y la próxima fecha de seguimiento; confirmar cumplimientos; corregir sus propios registros', '<b>Mis estudiantes:</b> elegir a alguien → <b>Registrar sesión</b> (fecha, hora, resultado, modalidad, tema). <b>Agregar acuerdo</b> con una fecha límite de hoy en adelante. <b>Guardar fecha</b> de seguimiento. <b>Confirmar cumplimiento</b> con evidencia breve.'],
@@ -341,13 +379,18 @@ ${tabla(['Petición', 'Para qué', 'Quién'], [
   ['<code>POST /importaciones/:validacionId/confirmar</code>', 'Importar lo validado en una sola transacción', 'Coordinación de campus'],
   ['<code>GET /tutores</code> y <code>POST /estudiantes/:campus/:matricula/asignacion</code>', 'Tutores disponibles y asignación con motivo', 'Coordinación de campus'],
   ['<code>POST …/sesiones</code>, <code>POST …/acuerdos</code>, <code>PUT …/seguimiento</code>', 'Seguimiento del estudiante', 'Tutor activo'],
+  ['<code>PUT …/sesiones/:id/observaciones</code> <code>{observaciones, justificacion}</code>', 'Corregir un registro; queda en la bitácora con valores anterior y nuevo', 'Tutor activo (lo suyo); coordinación de campus (tutores anteriores, con justificación)'],
+  ['<code>POST …/acuerdos/:id/cumplimiento</code> <code>{evidencia}</code>', 'Confirmar el cumplimiento de un acuerdo', 'Tutor activo'],
+  ['<code>POST …/acuerdos/:id/aportes</code> <code>{texto}</code>', 'Aportar información a un acuerdo sin cambiar su estado', 'Estudiante'],
+  ['<code>GET /reportes/campus</code> y <code>GET /reportes/nacional</code>', 'Reporte de campus (filtros de tutor y periodo) y resumen nacional sin identificadores', 'Coordinación de campus; coordinación nacional'],
+  ['<code>GET /bitacora</code>', 'Bitácora según el alcance', 'Coordinación de campus y nacional'],
   ['<code>GET /salud</code>', 'Comprobar que la API y PostgreSQL responden', 'Público'],
 ])}
 <p>Envía el token en el encabezado <code>Authorization: Bearer &lt;token&gt;</code>. Para un recorrido completo sin escribir peticiones: <code>node 06_Presentacion_Final/demo_api.mjs</code>.</p>
 
 <!-- ───────────── 5 ───────────── -->
 <h2 class="salto">5. Limitaciones y pendientes conocidos</h2>
-<p>Para cada pendiente se indica el requisito o el proceso que afecta, el impacto para la clienta y lo que se propone. Ninguno impide el proceso principal acordado en la aplicación v3. Los pendientes L-01 y L-02 son los que separan esta versión de un sistema listo para usuarios reales.</p>
+<p>Para cada pendiente se indica el requisito o el proceso que afecta, el impacto para la clienta y lo que se propone. Las funciones del alcance acordado (proceso principal, reportes de campus y resumen nacional, correcciones con bitácora, confirmación de cumplimiento y aportes del estudiante) están implementadas en la API y en la interfaz conectada, y ningún pendiente impide las cinco tareas. El pendiente L-01 es el que separa esta versión de un sistema listo para usuarios reales.</p>
 ${tabla(['ID', 'Pendiente o limitación', 'Requisito o proceso que afecta', 'Impacto para la clienta', 'Qué se propone'],
   PENDIENTES.map(([id, p, r, i, q]) => [`<b>${id}</b>`, esc(p), esc(r), esc(i), esc(q)]), 'chica')}
 

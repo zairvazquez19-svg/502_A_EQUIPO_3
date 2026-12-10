@@ -1,8 +1,8 @@
 # Resultados del incremento en servidor
 
-**Versión probada:** `v7.0-final` · commit `f55b24602843c3bd1565e215087fcbf6eb205fe4` · 2026-12-07T23:08:57.573Z
+**Versión probada:** `v8.0-final` · commit `6b439519ab8d9aec886e7498bfd15f064316ba40` · 2026-12-10T01:04:23.225Z
 
-**Resultado:** 20 de 20 casos de las tres verificaciones pasan. Suites completas: unitarias 15 de 15; e2e 41 de 41.
+**Resultado:** 20 de 20 casos de las tres verificaciones pasan. Suites completas: unitarias 15 de 15; e2e 48 de 48.
 
 Generado con `node 05_Incremento_Servidor/pruebas/ejecutar.mjs`. Fecha de referencia de las pruebas: 2026-11-03T12:00 (America/Mexico_City). Persistencia: procesos locales (PostgreSQL 16 en 5433 con datos en servidor/.pgdatos-persistencia, API en 3000).
 
