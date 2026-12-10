@@ -6,6 +6,7 @@ import { evaluar, ExpedienteDatos } from '../dominio/evaluacion';
 import { ahora, hoy } from '../reloj';
 
 type Fila = Record<string, any>;
+export type Cargado = { e: Fila; antecedentes: Fila[]; sesiones: Fila[]; acuerdos: Fila[] };
 const clave = (r: Fila) => `${r.campus}|${r.matricula}`;
 const agrupar = (filas: Fila[]) => {
   const m = new Map<string, Fila[]>();
@@ -18,7 +19,7 @@ export class EstudiantesService {
   constructor(private readonly alcance: AlcanceService) {}
 
   /** Estudiantes visibles con su tutor activo, antecedentes, sesiones y acuerdos. Consultas parametrizadas. */
-  private async cargar(where: string, params: unknown[]) {
+  async cargar(where: string, params: unknown[]) {
     const { rows: est } = await pool.query(
       `SELECT e.*, u.nombre AS tutor, u.id AS tutor_id
          FROM estudiante e
@@ -36,10 +37,10 @@ export class EstudiantesService {
       pool.query(`SELECT a.*, u.nombre AS autor FROM acuerdo a JOIN usuario u ON u.id = a.autor_id WHERE ${por('a')} ORDER BY a.id`, [claves]),
     ]);
     const A = agrupar(ant.rows), S = agrupar(ses.rows), C = agrupar(acu.rows);
-    return est.map((e) => ({ e, antecedentes: A.get(clave(e)) ?? [], sesiones: S.get(clave(e)) ?? [], acuerdos: C.get(clave(e)) ?? [] }));
+    return est.map((e): Cargado => ({ e, antecedentes: A.get(clave(e)) ?? [], sesiones: S.get(clave(e)) ?? [], acuerdos: C.get(clave(e)) ?? [] }));
   }
 
-  private datos(x: Awaited<ReturnType<EstudiantesService['cargar']>>[number]): ExpedienteDatos {
+  datos(x: Cargado): ExpedienteDatos {
     return {
       periodoIngreso: x.e.periodo_ingreso,
       estado: x.e.estado,
@@ -50,18 +51,29 @@ export class EstudiantesService {
   }
 
   /** Etiquetas de badges() del v3. */
-  private situacion(x: Awaited<ReturnType<EstudiantesService['cargar']>>[number]): string[] {
+  /** pAsg() y pProg() del v3, para estudiantes activos. */
+  banderas(x: Cargado) {
     const { e, sesiones } = x;
+    const activo = e.estado === 'ACTIVO';
+    const futura = sesiones.some((s) => s.resultado === 'programada' && s.fecha_hora > ahora());
+    return {
+      activo,
+      pendienteAsignacion: activo && !e.tutor_id,
+      pendienteProgramacion: activo && !!e.tutor_id && !futura && !(e.fecha_seguimiento && e.fecha_seguimiento >= hoy()),
+    };
+  }
+
+  private situacion(x: Cargado): string[] {
+    const { e } = x;
     if (e.estado !== 'ACTIVO') return [e.estado];
-    const ev = evaluar(this.datos(x));
+    const ev = evaluar(this.datos(x)), b = this.banderas(x);
     const r: string[] = [];
     if (ev.requiereAtencion) r.push('Requiere atención');
     else if (!ev.incompleta && !ev.noAplicable) r.push('Sin motivos de atención');
     if (ev.incompleta) r.push('Evaluación incompleta');
     if (ev.noAplicable) r.push('Evaluación académica aún no aplicable');
-    if (!e.tutor_id) r.push('Pendiente de asignación');
-    const futura = sesiones.some((s) => s.resultado === 'programada' && s.fecha_hora > ahora());
-    if (e.tutor_id && !futura && !(e.fecha_seguimiento && e.fecha_seguimiento >= hoy())) r.push('Pendiente de programación');
+    if (b.pendienteAsignacion) r.push('Pendiente de asignación');
+    if (b.pendienteProgramacion) r.push('Pendiente de programación');
     return r;
   }
 
@@ -82,6 +94,8 @@ export class EstudiantesService {
       `SELECT u.nombre AS tutor, a.inicio, a.fin, a.motivo, COALESCE(c.nombre, 'Sistema') AS asigno
          FROM asignacion a JOIN usuario u ON u.id = a.tutor_id LEFT JOIN usuario c ON c.id = a.asigno_id
         WHERE a.campus = $1 AND a.matricula = $2 ORDER BY a.inicio, a.id`, [campus, matricula])).rows;
+    const aportes = x.acuerdos.length ? (await pool.query(
+      'SELECT acuerdo_id, texto, registrado_en FROM aporte WHERE acuerdo_id = ANY($1) ORDER BY id', [x.acuerdos.map((a) => a.id)])).rows : [];
     return {
       estudiante: {
         campus: e.campus, matricula: e.matricula, nombre: e.nombre, correo: e.correo, programa: e.programa,
@@ -92,11 +106,11 @@ export class EstudiantesService {
       antecedentes: x.antecedentes.map((a) => ({ periodo: a.periodo, promedio: a.promedio, cursadas: a.cursadas, reprobadas: a.reprobadas })),
       sesiones: x.sesiones.map((r) => ({
         id: r.id, fechaHora: r.fecha_hora, resultado: r.resultado, modalidad: r.modalidad, tema: r.tema,
-        observaciones: r.observaciones, autor: r.autor, aviso: r.aviso,
+        observaciones: r.observaciones, autor: r.autor, aviso: r.aviso, correccion: r.correccion,
       })),
       acuerdos: x.acuerdos.map((a) => ({
         id: a.id, descripcion: a.descripcion, fechaLimite: a.fecha_limite, registradoEn: a.registrado_en,
-        cumplidoEn: a.cumplido_en, evidencia: a.evidencia, autor: a.autor,
+        cumplidoEn: a.cumplido_en, evidencia: a.evidencia, autor: a.autor, aportes: aportes.filter((p) => p.acuerdo_id === a.id).map((p) => ({ texto: p.texto, registradoEn: p.registrado_en })),
         estado: a.cumplido_en ? 'Cumplido' : a.fecha_limite < T ? 'Vencido' : 'Pendiente',
       })),
       asignaciones,

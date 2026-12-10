@@ -10,10 +10,16 @@ import { ImportacionesService } from './importaciones/importaciones.service';
 import { SeguimientoController } from './seguimiento/seguimiento.controller';
 import { SeguimientoService } from './seguimiento/seguimiento.service';
 import { SaludController } from './salud.controller';
+import { BitacoraController } from './bitacora/bitacora.controller';
+import { RegistrosController } from './registros/registros.controller';
+import { RegistrosService } from './registros/registros.service';
+import { ReportesController } from './reportes/reportes.controller';
+import { ReportesService } from './reportes/reportes.service';
 
 @Module({
   imports: [ComunModule, AuthModule],
-  controllers: [EstudiantesController, ImportacionesController, AsignacionesController, TutoresController, SeguimientoController, SaludController],
-  providers: [EstudiantesService, ImportacionesService, AsignacionesService, SeguimientoService],
+  controllers: [EstudiantesController, ImportacionesController, AsignacionesController, TutoresController, SeguimientoController, SaludController,
+    RegistrosController, BitacoraController, ReportesController],
+  providers: [EstudiantesService, ImportacionesService, AsignacionesService, SeguimientoService, RegistrosService, ReportesService],
 })
 export class AppModule {}
