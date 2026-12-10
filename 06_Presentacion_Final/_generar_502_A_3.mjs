@@ -21,7 +21,7 @@ const SV = leer('servidor_resultados.json');
 const RC = leer('conectado_resultados.json'); // recorrido de Ana en la interfaz conectada a la API
 
 // Integrantes del equipo (la evaluación de E3 pidió identificarlos a todos). Si queda en null, el PDF lo marca como pendiente.
-const INTEGRANTES = null; // p. ej. ['Zair de Jesus Vazquez Moreno (líder)', 'Nombre Apellido', …]
+const INTEGRANTES = ['Arias Mendoza Ángel Adrian', 'Juárez Jiménez Yarelli Sinai', 'Lorenzano Sánchez Leonardo Emanuel', 'Vázquez Moreno Zair de Jesús (líder)'];
 if (!INTEGRANTES) console.warn('AVISO: falta la lista de integrantes del equipo (INTEGRANTES).');
 
 const REPO = 'https://github.com/zairvazquez19-svg/502_A_EQUIPO_3';
