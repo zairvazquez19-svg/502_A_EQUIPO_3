@@ -47,7 +47,7 @@
 | 6 | Declaración de uso de IA con el texto exacto del maestro (Claude de Anthropic y Figma AI). Figma AI se usó para generar las pantallas del prototipo | Equipo | ✅ |
 | 7 | Generar `502_A_3.pdf` y revisar la ortografía (pueden quitar hasta 2 puntos) | Claude genera (hecho, 22 páginas); **el equipo lo lee completo** | ⏳ Falta la lectura del equipo |
 | 8 | Activar GitHub Pages para tener un enlace a la aplicación: *Settings → Pages → Deploy from a branch → `main` / root* | **Zair**, porque es el dueño del repositorio | ⏳ |
-| 9 | Guion de la demostración (unos 12 minutos) y quién presenta cada parte | Claude escribe el guion (hecho); el equipo reparte las partes | ⏳ Falta el reparto |
+| 9 | Guion de la demostración (unos 12 minutos) y quién presenta cada parte | Claude escribe el guion (actualizado el 9 dic al recorrido conectado); el equipo reparte las partes | ⏳ Falta el reparto |
 | 10 | Ensayar la demostración completa al menos una vez, en la máquina con la que se presentará | Equipo | ⏳ |
 
 ### Pendientes viejos que conviene cerrar
