@@ -19,6 +19,11 @@ const leer = (n) => JSON.parse(readFileSync(join(EVID, n), 'utf8'));
 const V3 = leer('v3_resultados.json');
 const SV = leer('servidor_resultados.json');
 const RC = leer('conectado_resultados.json'); // recorrido de Ana en la interfaz conectada a la API
+const R7 = leer('rnf07_resultados.json'); // capturas y medidas de apoyo a la revisión manual de RNF-07
+
+// Revisión manual de RNF-07 en la presentación (la pidió la clienta el 9 dic 2026). Después de la presentación,
+// anotar aquí lo observado y volver a generar el PDF. Mientras quede en null, el PDF lo muestra como «se anota en la presentación».
+const RNF07_PRESENTACION = null; // p. ej. { fecha: '10 de diciembre de 2026', estrecha: '…', escritorio: '…', mensaje: '…', resultado: 'Cumple' }
 
 // Integrantes del equipo (la evaluación de E3 pidió identificarlos a todos). Si queda en null, el PDF lo marca como pendiente.
 const INTEGRANTES = ['Arias Mendoza Ángel Adrian', 'Juárez Jiménez Yarelli Sinai', 'Lorenzano Sánchez Leonardo Emanuel', 'Vázquez Moreno Zair de Jesús (líder)'];
@@ -183,8 +188,8 @@ const PENDIENTES = [
     'El resultado es válido: se reiniciaron procesos reales de PostgreSQL y de la API. La variante con docker compose existe en el repositorio, pero no se ejecutó en esta versión.', 'Ejecutar persistencia.mjs en una máquina con Docker antes de desplegar.'],
   ['L-06', 'La falla a mitad de la importación es simulada.', 'RNF-02 (PS-I03).',
     'La falla se provoca con una variable que solo funciona en modo de prueba. No se probó una caída real del servidor o de la red, aunque la transacción la revertiría igual.', 'Ninguna inmediata; se puede agregar una prueba que corte la conexión.'],
-  ['L-07', 'La interfaz responsiva no tiene prueba automática.', 'RNF-07.',
-    'Se revisa a mano en la demostración. Podría verse mal en algún tamaño de pantalla que no se haya revisado.', 'Agregar capturas automáticas en tamaño de teléfono y de escritorio.'],
+  ['L-07', 'RNF-07 no tiene prueba automática; se revisa a mano (sección 2.7). En un teléfono, la pantalla «Importar CSV» queda más ancha que la pantalla.', 'RNF-07.',
+    'En la revisión previa, a 390 px de ancho la ayuda de importación muestra la lista de encabezados del CSV en una sola línea que no se divide; esa pantalla mide unos 700 px y hay que desplazarse a lo ancho para leer la línea completa. El mensaje de error y la tabla de errores sí se leen completos. En la lista de estudiantes, la columna «Situación» se ve desplazando la tabla. En escritorio no hay desbordes. No afecta ninguna de las cinco tareas.', 'Permitir que la línea de encabezados se divida (una regla de CSS) en la siguiente versión, y repetir la revisión.'],
   ['L-08', 'El volumen de 900 estudiantes solo se probó en el v3.', 'RNF-06 (PR-08).',
     'No se midió el tiempo de la API con 900 estudiantes. Con los datos de prueba, cada petición responde de inmediato.', 'Agregar una prueba de volumen a la API.'],
 ];
@@ -240,7 +245,7 @@ ${tabla(['Dato', 'Valor'], [
 <h3>Contenido</h3>
 ${tabla(['Evidencia de la rúbrica', 'Dónde está'], [
   ['1. Demostración mediante escenarios', 'Sección 1 (escenarios y prueba que respalda cada uno). Guion detallado: <code>06_Presentacion_Final/GUION_DEMO.md</code>'],
-  ['2. Pruebas de aceptación contra los requerimientos', 'Sección 2 (criterios, matriz de requisitos, casos con esperado, obtenido y evidencia; lo que quedó sin probar)'],
+  ['2. Pruebas de aceptación contra los requerimientos', 'Sección 2 (criterios, matriz de requisitos, casos con esperado, obtenido y evidencia; lo que quedó sin probar; revisión manual de RNF-07 en 2.7)'],
   ['3. Aplicación y código de la versión entregada', 'Sección 3'],
   ['4. Documentación y pendientes conocidos', 'Sección 4 (instrucciones de uso) y sección 5 (pendientes, requisito afectado e impacto)'],
   ['Declaración de uso de IA', 'Sección 6'],
@@ -279,7 +284,7 @@ ${tabla(['Qué se midió', 'Cumple', 'Falla', 'Sin prueba automática'], [
   ['Casos del v3', `<span class="ok">${v3Pasan}</span>`, `${v3Total - v3Pasan}`, '—'],
   ['Casos del servidor (tres verificaciones) y regresión de E3 en la API', `<span class="ok">${svPasan + regOk}</span>`, `${svTotal - svPasan + SV.regresion.length - regOk}`, '—'],
 ])}
-<p><b>Sin prueba automática:</b> ${sinProbar.length ? sinProbar.map((m) => `<code>${m.id}</code> (${esc(m.texto)})`).join('; ') + '. Se revisa a mano durante la demostración y queda como pendiente L-07.' : 'ninguno.'} La columna «Dónde» de la matriz indica si cada requisito se comprobó en las reglas de la interfaz (v3), en la interfaz conectada a la API o directamente en la API.</p>
+<p><b>Sin prueba automática:</b> ${sinProbar.length ? sinProbar.map((m) => `<code>${m.id}</code> (${esc(m.texto)})`).join('; ') + '. Tiene una revisión manual en la sección 2.7 y queda como pendiente L-07.' : 'ninguno.'} La columna «Dónde» de la matriz indica si cada requisito se comprobó en las reglas de la interfaz (v3), en la interfaz conectada a la API o directamente en la API.</p>
 
 <h3>2.2 Criterios de aceptación del SRS v1.5</h3>
 ${tabla(['CA', 'Caso', 'Resultado esperado (SRS)', 'Resultado obtenido', 'Evidencia (pruebas)', 'Estado'],
@@ -315,6 +320,30 @@ ${tabla(['ID', 'Requisito', 'Caso', 'Esperado', 'Obtenido', 'Resultado'],
 <h3>Persistencia (RNF-05)</h3>${tabla(['ID', 'Caso', 'Esperado', 'Obtenido', 'Resultado'], filasSV(svPor('Persistencia')), 'chica')}
 <h3>Importación transaccional con reversión (RNF-02, RF-IMP)</h3>${tabla(['ID', 'Caso', 'Esperado', 'Obtenido', 'Resultado'], filasSV(svPor('Importación')), 'chica')}
 <h3>Regresión de E3 en la API</h3>${tabla(['ID', 'Caso', 'Esperado', 'Obtenido', 'Resultado'], SV.regresion.map((c) => [`<b>API ${c.id}</b>`, esc(c.caso), esc(c.esperado), esc(limpio(c.observado)), res(c.pasa)]), 'chica')}
+
+<h3 class="salto">2.7 Revisión manual de RNF-07 (interfaz responsiva y mensajes de error)</h3>
+<p>RNF-07 pide una interfaz web responsiva en español, con errores que indiquen qué falló y cómo corregirlo. No tiene prueba automática. La clienta pidió (9 dic 2026) mostrar en la presentación la interfaz en una pantalla estrecha y en escritorio, y un mensaje de importación que indique qué falló y cómo corregirlo, y anotar aquí el resultado observado.</p>
+<h3>Revisión previa</h3>
+<p>Para preparar la revisión, el ${esc(fechaMx(R7.fecha))} se abrió la interfaz conectada a la API en Chrome con el código de <code>${esc(TAG)}</code>${R7.version?.codigoIgualAlTag ? '' : ' <span class="alta">(el código no coincide con el tag)</span>'}, como coordinación OAX, en tamaño de teléfono (390 × 844) y de escritorio (1440 × 900), y se validó el archivo <code>estudiantes_oax_con_errores.csv</code>. Se repite con <code>node 06_Presentacion_Final/revision_rnf07.mjs</code>.</p>
+${tabla(['Qué se revisó', 'Esperado (RNF-07)', 'Observado', 'Resultado'], [
+  ['Pantalla estrecha (390 px)', 'La interfaz se adapta al ancho; se puede usar sin perder información', `Inicio de sesión, encabezado y pestañas se ajustan (las pestañas pasan a dos renglones). La lista de estudiantes mide ${R7.resultados.estrecha.estudiantes.anchoPagina} px, sin desborde; la columna «Situación» se ve desplazando la tabla (${R7.resultados.estrecha.estudiantes.tablas[0].anchoTabla} px en ${R7.resultados.estrecha.estudiantes.tablas[0].anchoDisponible} px). En «Importar CSV», la línea de encabezados del CSV no se divide y la pantalla mide ${R7.resultados.estrecha.anchoPagina} px: hay que desplazarse a lo ancho para leerla completa.`, '<span class="sinp">Cumple con observaciones</span> (L-07)'],
+  ['Escritorio (1440 px)', 'Todo el contenido cabe y se lee', `Sin desbordes: la página mide ${R7.resultados.escritorio.anchoPagina} px y la lista de estudiantes cabe completa.`, '<span class="ok">Cumple</span>'],
+  ['Mensaje de importación con errores', 'Dice qué falló y cómo corregirlo, en español', `«${esc(R7.resultados.estrecha.mensaje)}», seguido de una tabla con la fila, el campo y el motivo de cada error (por ejemplo: fila 3, campus, «Campus desconocido»). Se lee completo en las dos pantallas.`, '<span class="ok">Cumple</span>'],
+], 'chica')}
+<div style="display:flex;gap:10pt;align-items:flex-start;margin:8pt 0">
+<figure style="flex:1;margin:0"><img src="${pathToFileURL(join(EVID, 'rnf07_estrecha_estudiantes.png')).href}" alt="Lista de estudiantes en pantalla estrecha"><figcaption>Teléfono (390 px): lista de estudiantes de la coordinación OAX.</figcaption></figure>
+<figure style="flex:1;margin:0"><img src="${pathToFileURL(join(EVID, 'rnf07_estrecha_error.png')).href}" alt="Mensaje de importación con errores en pantalla estrecha"><figcaption>Teléfono (390 px): mensaje de importación con errores y tabla de errores. Arriba se ve la línea de encabezados cortada en el borde.</figcaption></figure>
+</div>
+<figure><img src="${pathToFileURL(join(EVID, 'rnf07_escritorio_error.png')).href}" alt="Mensaje de importación con errores en escritorio">
+<figcaption>Escritorio (1440 px): el mismo mensaje de importación con errores.</figcaption></figure>
+<h3>Resultado observado en la presentación</h3>
+${RNF07_PRESENTACION ? tabla(['Qué se revisó', 'Observado en la presentación'], [
+  ['Pantalla estrecha', esc(RNF07_PRESENTACION.estrecha)],
+  ['Escritorio', esc(RNF07_PRESENTACION.escritorio)],
+  ['Mensaje de importación', esc(RNF07_PRESENTACION.mensaje)],
+  ['<b>Resultado</b>', `<b>${esc(RNF07_PRESENTACION.resultado)}</b>`],
+]) + `<p>Revisión hecha el ${esc(RNF07_PRESENTACION.fecha)}, frente a la clienta, con la versión <code>${esc(TAG)}</code>.</p>`
+  : '<p class="sinp">Se anota después de la revisión en la presentación del 10 de diciembre de 2026, con la versión ' + esc(TAG) + '.</p>'}
 
 <!-- ───────────── 3 ───────────── -->
 <h2 class="salto">3. Aplicación y código de la versión entregada</h2>

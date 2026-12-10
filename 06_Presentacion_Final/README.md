@@ -6,6 +6,8 @@
 **Entregable:** un solo PDF, `502_A_3.pdf`, más la demostración en vivo.
 **Actualizado:** 9 de diciembre de 2026.
 
+> **9 dic, noche:** la clienta **aceptó funcionalmente `v8.0-final`** en el entorno local. Registrado en el acta (revisión 5, sección 12). Pidió revisar RNF-07 a mano en la presentación (paso 2b del guion) y anotar lo observado en `502_A_3.pdf` §2.7 (constante `RNF07_PRESENTACION`).
+>
 > **Cambio del 9 dic:** la clienta pidió el recorrido de Ana en la **interfaz conectada a la API**. Ya está: la versión presentada ahora es **`v8.0-final`** (commit `6b43951`). Pasan 17 de 17 pasos del recorrido conectado, 50 de 50 del v3 y 20 de 20 del servidor, todos sobre ese commit. `v7.0-final` queda como versión anterior.
 
 ## La rúbrica en una tabla (5 puntos)

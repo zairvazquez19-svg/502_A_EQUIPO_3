@@ -1,0 +1,52 @@
+{
+  "fecha": "2026-12-10T05:25:01.656Z",
+  "version": {
+    "tag": "v8.0-final",
+    "commit": "d6ad3ceffb61fac81c2d1627b8e3f0e298e3e0c4",
+    "codigoIgualAlTag": true
+  },
+  "resultados": {
+    "estrecha": {
+      "anchoVentana": 700,
+      "anchoPagina": 700,
+      "desbordaHorizontal": false,
+      "mensaje": "Archivo rechazado con 7 errores. No se incorporó ninguna fila. Total antes: 8; total después del intento: 8. Corrige las filas indicadas y vuelve a validar.",
+      "primerosErrores": [
+        "3campusCampus desconocido",
+        "4nombre_completoCampo vacío",
+        "5correo_institucionalCorreo inválido"
+      ],
+      "estudiantes": {
+        "anchoPagina": 390,
+        "tablas": [
+          {
+            "anchoTabla": 401,
+            "anchoDisponible": 348,
+            "desplazamientoPropio": true
+          }
+        ]
+      }
+    },
+    "escritorio": {
+      "anchoVentana": 1440,
+      "anchoPagina": 1440,
+      "desbordaHorizontal": false,
+      "mensaje": "Archivo rechazado con 7 errores. No se incorporó ninguna fila. Total antes: 8; total después del intento: 8. Corrige las filas indicadas y vuelve a validar.",
+      "primerosErrores": [
+        "3campusCampus desconocido",
+        "4nombre_completoCampo vacío",
+        "5correo_institucionalCorreo inválido"
+      ],
+      "estudiantes": {
+        "anchoPagina": 1440,
+        "tablas": [
+          {
+            "anchoTabla": 1030,
+            "anchoDisponible": 1058,
+            "desplazamientoPropio": true
+          }
+        ]
+      }
+    }
+  }
+}
